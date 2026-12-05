@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="home-copy"
+  data-copy-email="{{ include.email | escape }}"
+  data-home-label="{{ include.label }}"
+  aria-label="{{ site.data.homepage[include.label].en | escape }}"
+  data-home-title="{{ include.label }}"
+  title="{{ site.data.homepage[include.label].en | escape }}"
+  hidden
+>
+  {% include ui_icon.liquid name='copy' %}
+</button>

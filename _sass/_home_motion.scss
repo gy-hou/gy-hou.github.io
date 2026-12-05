@@ -1,0 +1,117 @@
+// Keep the email disclosure above the portrait in the mobile layout.
+.home-intro {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+
+  > .home-biography,
+  > .profile {
+    position: relative;
+    z-index: 1;
+  }
+
+  > .home-biography {
+    z-index: 2;
+  }
+}
+
+body {
+  isolation: isolate;
+}
+
+.home-motion {
+  position: fixed;
+  inset: 0 clamp(8px, 1vw, 16px);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  .particles-container {
+    position: absolute;
+    // A viewport-height scene spreads the approved field too thin on tall screens.
+    top: 50%;
+    height: min(100%, 420px);
+    transform: translateY(-50%);
+    mask-composite: intersect;
+    --fade-ends: linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+  }
+
+  .home-particles-left {
+    left: 0;
+    width: var(--left-width);
+    mask-image: linear-gradient(to right, black max(50%, calc(100% - 72px)), transparent), var(--fade-ends);
+  }
+
+  .home-particles-right {
+    right: 0;
+    width: var(--right-width);
+    mask-image: linear-gradient(to left, black max(50%, calc(100% - 72px)), transparent), var(--fade-ends);
+  }
+}
+
+.home-motion-controls {
+  position: fixed;
+  z-index: 1;
+  bottom: 4.75rem;
+  inset-inline-end: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: var(--right-width);
+  background: var(--global-bg-color);
+  border-radius: 0.25rem;
+  color: var(--global-text-color-light);
+  font: 400 12px / 1.3 var(--font-primary);
+
+  [data-particle-options] {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  button {
+    border: 0;
+    border-radius: 0.25rem;
+    padding: 0.25rem 0.35rem;
+    min-height: 24px;
+    font: inherit;
+    white-space: nowrap;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover:not(:disabled),
+    &[aria-pressed="true"] {
+      color: var(--global-theme-color);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--global-card-bg-color);
+      font-weight: 600;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+
+  &[hidden],
+  [hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .home-motion-controls {
+    position: static;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1rem auto;
+  }
+}

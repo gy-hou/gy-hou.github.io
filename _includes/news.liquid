@@ -1,6 +1,7 @@
 <div class="news">
   {% if site.news != blank %}
     {% assign news_size = site.news | size %}
+    {% assign date_format = include.date_format | default: '%Y-%m-%d' %}
     <div
       class="table-responsive"
       {% if include.limit and site.announcements.scrollable and news_size > 3 %}
@@ -16,7 +17,7 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr>
-            <th scope="row" style="width: 20%">{{ item.date | date: '%b %d, %Y' }}</th>
+            <th scope="row">{{ item.date | date: date_format }}</th>
             <td>
               {% if item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
@@ -29,6 +30,6 @@
       </table>
     </div>
   {% else %}
-    <p>No news so far...</p>
+    <p>{% include bilingual.liquid en='No updates yet.' zh='暂无动态。' %}</p>
   {% endif %}
 </div>

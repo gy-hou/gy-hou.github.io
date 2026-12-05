@@ -1,0 +1,5 @@
+{%- if include.zh != blank and include.en != include.zh -%}
+  <span data-lang-only="en" lang="en">{{ include.en | escape }}</span><span data-lang-only="zh" lang="zh-CN">{{ include.zh | escape }}</span>
+{%- else -%}
+  {{- include.en | escape -}}
+{%- endif -%}

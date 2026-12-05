@@ -38,28 +38,25 @@ $code-bg-color-light: rgba($purple-color, 0.05);
 $code-bg-color-dark: #2c3237 !default;
 
 // Light mode colors
-$light-bg-color: #faf9f6 !default;
-$light-card-bg-color: #fbf8f1 !default;
-$light-text-color: #25211c !default;
-$light-text-color-light: #5d564c !default;
-$light-border-color: #d8cdba !default;
-$light-theme-color: #a9532f !default;
-$light-hover-color: #824022 !default;
+$light-bg-color: #fafaf7 !default;
+$light-card-bg-color: #fff !default;
+$light-text-color: #202826 !default;
+$light-text-color-light: #52625b !default;
+$light-border-color: #cbd6d1 !default;
+$light-theme-color: #174d41 !default;
+$light-hover-color: $light-theme-color !default;
 
 // Dark mode colors
-$dark-bg-color: #211e1a !default;
-$dark-card-bg-color: #2c2823 !default;
-$dark-text-color: #f6f1e7 !default;
-$dark-text-color-light: #c5bbac !default;
-$dark-border-color: #655c50 !default;
-$dark-theme-color: #e59b78 !default;
-$dark-hover-color: #f2b496 !default;
+$dark-bg-color: #141c19 !default;
+$dark-card-bg-color: #1e2a24 !default;
+$dark-text-color: #ecf1eb !default;
+$dark-text-color-light: #b1c0b7 !default;
+$dark-border-color: #43554d !default;
+$dark-theme-color: #acd8c4 !default;
+$dark-hover-color: #c4e9d7 !default;
 
 // Font awesome location
 $fa-font-path: "../webfonts";
-
-// Tabler icons location
-$ti-font-path: "../fonts";
 
 // Back To Top button config
 $back-to-top-z-index: 10;
@@ -70,7 +67,7 @@ $back-to-top-height: $back-to-top-diameter;
 $back-to-top-width: $back-to-top-diameter;
 
 // Font families
-$font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-primary: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !default;
 $font-serif: Georgia, "Times New Roman", Times, serif !default;
 $font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !default;
 
@@ -79,4 +76,5 @@ $font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !default;
   --font-primary: #{$font-primary};
   --font-serif: #{$font-serif};
   --font-mono: #{$font-mono};
+  --reading-copy: 400 16px / 1.65 var(--font-primary);
 }

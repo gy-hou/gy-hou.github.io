@@ -1,4 +1,7 @@
-{% if site.footer_fixed %}
+{% assign footer_text = site.footer_text | strip %}
+{% if footer_text == empty and site.impressum_path == blank and site.last_updated != true and site.newsletter.enabled != true %}
+  {% comment %}An empty fixed footer would cover the bottom of the page.{% endcomment %}
+{% elsif site.footer_fixed %}
   <footer class="fixed-bottom" role="contentinfo">
     <div class="container mt-0">
       {{ site.footer_text }}

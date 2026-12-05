@@ -1,4 +1,11 @@
-# Deployed by pasting src/index.js into the Cloudflare dashboard; all settings live in that file.
 name = "academic-ai-chat"
 main = "src/index.js"
 compatibility_date = "2024-01-01"
+
+[[durable_objects.bindings]]
+name = "CONTACT_LEDGER"
+class_name = "ContactLedger"
+
+[[migrations]]
+tag = "contact-v1"
+new_sqlite_classes = ["ContactLedger"]

@@ -1,10 +1,10 @@
 {% if paginator.total_pages > 1 %}
-  <nav aria-label="Blog page navigation">
+  <nav aria-label="Blog page navigation" data-home-label="blog_pagination">
     <ul class="pagination pagination-lg justify-content-center">
       <li class="page-item {% unless paginator.previous_page %}disabled{% endunless %}">
-        <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}" tabindex="-1" aria-disabled="{{ paginator.previous_page }}"
-          >Newer</a
-        >
+        <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}" tabindex="-1" aria-disabled="{{ paginator.previous_page }}">
+          {%- include bilingual.liquid en='Newer' zh='较新文章' -%}
+        </a>
       </li>
       {% if paginator.page_trail %}
         {% for trail in paginator.page_trail %}
@@ -14,7 +14,7 @@
         {% endfor %}
       {% endif %}
       <li class="page-item {% unless paginator.next_page %}disabled{% endunless %}">
-        <a class="page-link" href="{{ paginator.next_page_path | relative_url }}">Older</a>
+        <a class="page-link" href="{{ paginator.next_page_path | relative_url }}">{% include bilingual.liquid en='Older' zh='较早文章' %}</a>
       </li>
     </ul>
   </nav>

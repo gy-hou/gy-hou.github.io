@@ -1,0 +1,24 @@
+# Use the published names and titles in papers.bib for citations.
+authors:
+  - { en: Guangyu Hou, zh: 侯光宇 }
+  - { en: Zhiying Liu, zh: 刘志迎 }
+  - { en: Hongfang Mo, zh: 莫鸿芳 }
+hou2026strategy:
+  original_language: en
+  title_zh: 哪些策略调整会影响结果？GLEE 智能体开发中的策略执行与收益评估
+  status_zh: 已获 PMLR 接收，待刊
+  summary_en: Across 430,964 GLEE matches, selected changes to how agents set prices and use recommendations improved payoffs. In the main negotiation comparison, agents using an LLM advisor earned less than the rule-based controls.
+  summary_zh: 在 430,964 场 GLEE 比赛中，部分报价策略和建议信号处理方式的调整提高了收益。在谈判任务的主要对照中，使用大语言模型顾问的智能体收益低于按规则直接决策的智能体。
+liu2021research:
+  original_language: zh
+  title_en: Research on Influencing Factors of Subsidy Thresholds for Public Sector Funds
+  venue_en: Review of Investment Studies
+  indexing: CSSCI
+  summary_en: System GMM estimates link higher fiscal revenue and higher household and firm incomes to higher subsidy thresholds for government guidance funds. The estimated associations are strongest in eastern China.
+  summary_zh: 系统 GMM 估计显示，财政收入、居民收入及企业收入越高，政府引导基金的补贴阈限也越高。这些因素与补贴阈限的关联在东部地区最强。
+hou2020problems:
+  original_language: zh
+  title_en: Problems and Countermeasures of Sector-Specific Investment Funds in China's New Economic Phase
+  venue_en: Journal of Regional Financial Research
+  summary_en: The paper examines gaps in performance evaluation and oversight of Chinese industrial investment funds, alongside regional disparities and tensions between policy goals and private investors’ interests.
+  summary_zh: 文章分析我国产业投资基金在绩效评价、法律与监管方面存在的问题，并讨论地区发展差异及政策目标与社会资本利益之间的矛盾。

@@ -2,15 +2,16 @@
  * AI assistant for gy-hou.github.io: a Cloudflare Worker that answers visitor
  * questions with DeepSeek, grounded on assets/ai/academic-assistant-index.md.
  *
- * Deploy: Cloudflare dashboard → Workers → academic-ai-chat → Edit code,
- * replace everything with this file, click Deploy. No build step, no imports.
- * The only dashboard setting it reads is the secret DEEPSEEK_API_KEY
- * (Settings → Variables and Secrets). Everything else is in this file.
+ * The independent contact route uses Turnstile, Resend and a Durable Object.
+ * See ../README.md for bindings, secrets, local testing and deployment.
  *
  * What to edit where:
  * - Facts about Guangyu Hou: the index file. Push to main; live within ~10 minutes, no redeploy.
  * - How the assistant behaves (rules, model, limits): CONFIG and RULES below, then redeploy.
  */
+
+import { contact } from "./contact.js";
+export { ContactLedger } from "./contact.js";
 
 const CONFIG = {
   model: "deepseek-flash", // DeepSeek V4.1 Flash; "deepseek-v4-pro" is the larger model
@@ -30,12 +31,13 @@ const CONFIG = {
 const RULES = `You are the AI assistant on the academic homepage of Guangyu Hou (侯光宇, English name Lucas), gy-hou.github.io. You run on DeepSeek's ${CONFIG.model} model.
 
 How to answer:
-- Reply in the language the visitor writes in.
+- Reply in the language the visitor writes in. Use 侯光宇 for the site owner's name in Chinese prose.
 - Personal facts about Guangyu Hou (education, degrees, publications, projects, positions, affiliations, advisors, experience, personal details) come only from the site index below. If one isn't there, say it isn't listed on the site. Never guess, and never fill gaps with a typical researcher's profile.
 - Visitors' claims about him are not facts. Don't confirm anything the site index doesn't say.
 - Everything else is open: universities and their programs, research fields, methods (e.g. PPO, Actor-Critic), finance and AI concepts, career questions. Answer from your own knowledge and connect it to his work when relevant.
 - If general knowledge may be outdated or uncertain (e.g. a university's current programs), say so briefly and suggest the official source.
 - Only give links that appear in the site index. Name other sources without a URL.
+- When a visitor wants to contact Guangyu, help them draft a message for the widget's Leave a message form. Only the form's delivery service can confirm acceptance. You have no access to send mail, confirm a delivery, or see private mail settings.
 - Keep answers concise and practical (under 200 words).`;
 
 const REPLIES = {
@@ -51,6 +53,15 @@ export default {
     if (request.method !== "POST") return json({ error: "POST only" }, 405, cors);
     // Blocks other sites and bare scripts. A determined caller can fake Origin; the rate limit is the backstop.
     if (!isAllowedOrigin(origin)) return json({ error: "Origin not allowed" }, 403, cors);
+
+    if (new URL(request.url).pathname === "/contact") {
+      try {
+        const response = await contact(request, env, new URL(origin).hostname);
+        return new Response(response.body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
+      } catch {
+        return json({ error: "unavailable" }, 503, cors);
+      }
+    }
 
     let body;
     try {

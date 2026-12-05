@@ -20,24 +20,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<title>
-  {% if site.title == 'blank' %}
-    {% capture title %}{{ author_name }}{% endcapture %}
-  {% else %}
-    {% capture title %}{{ site.title }}{% endcapture %}
+{% assign title = site.title %}
+{% assign chinese_site_title = site.title %}
+{% if site.title == 'blank' %}
+  {% assign title = author_name %}
+  {% assign chinese_site_title = site.data.homepage.author_name.zh %}
+{% endif %}
+{% assign english_page_title = title %}
+{% if page.url != '/' and page.title != 'blank' %}
+  {% assign year = page.date | date: '%Y' %}
+  {% assign page_heading = page.title | default: year %}
+  {% if page_heading != blank %}
+    {% assign chinese_heading = page.title_zh | default: page_heading %}
+    {% capture english_page_title %}{{ page_heading }} | {{ title }}{% endcapture %}
+    {% capture chinese_site_title %}{{ chinese_heading }} | {{ chinese_site_title }}{% endcapture %}
   {% endif %}
-  {% if page.url == '/blog/index.html' %}
-    {{ page.title }} | {{ title }}
-  {% elsif page.title != 'blank' and page.url != '/' %}
-    {% if page.title == null or page.title == '' %}
-      {{ page.date | date: '%Y' }} | {{ title }}
-    {% else %}
-      {{ page.title }} | {{ title }}
-    {% endif %}
-  {% else %}
-    {{ title }}
-  {% endif %}
-</title>
+{% endif %}
+<title data-title-zh="{{ chinese_site_title | escape }}">{{ english_page_title | escape }}</title>
 <meta name="author" content="{{ author_name }}">
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 {% if page.keywords or site.keywords %}
@@ -58,8 +57,9 @@
   <meta property="og:title" content="{% if page.title %}{{ title }} | {{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
   <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta property="og:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  {% assign share_image = page.og_image | default: site.og_image %}
+  {% if share_image %}
+    <meta property="og:image" content="{{ share_image | absolute_url | escape }}">
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
 
@@ -67,8 +67,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  {% if page.og_image or site.og_image %}
-    <meta name="twitter:image" content="{% if page.og_image %}{{ page.og_image }}{% else %}{{ site.og_image }}{% endif %}">
+  {% if share_image %}
+    <meta name="twitter:image" content="{{ share_image | absolute_url | escape }}">
   {% endif %}
   {% if site.x_username %}
     <meta name="twitter:site" content="@{{ site.x_username }}">

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-06",
+  "captured_timezone": "Australia/Sydney",
+  "repository": "https://github.com/DavidHDev/react-bits",
+  "commit": "5427a690fb5f489113f83cbfbde0f29e7f345e0c",
+  "registry_url": "https://reactbits.dev/r/Particles-JS-CSS.json",
+  "registry_component": "Particles-JS-CSS",
+  "registry_jsx_matches_pinned_commit": true,
+  "registry_extra_dependencies": [],
+  "host_requirements": [
+    "React for the official component",
+    "A JSX-capable asset build",
+    "WebGL2 in the browser"
+  ],
+  "files": [
+    {
+      "repository_path": "src/content/Backgrounds/Particles/Particles.jsx",
+      "url": "https://raw.githubusercontent.com/DavidHDev/react-bits/5427a690fb5f489113f83cbfbde0f29e7f345e0c/src/content/Backgrounds/Particles/Particles.jsx",
+      "suggested_local_path": "vendor/react-bits/Particles/Particles.jsx",
+      "sha256": "bfce05f17509e660430009d78df5e90112250f10a8dcc7245f6915c57f3e50c9",
+      "bytes": 31753
+    },
+    {
+      "repository_path": "src/content/Backgrounds/Particles/Particles.css",
+      "url": "https://raw.githubusercontent.com/DavidHDev/react-bits/5427a690fb5f489113f83cbfbde0f29e7f345e0c/src/content/Backgrounds/Particles/Particles.css",
+      "suggested_local_path": "vendor/react-bits/Particles/Particles.css",
+      "sha256": "13108261d7541ade64a60fb850f901a80cc81329b98d1b6c07b5861dc8fa2401",
+      "bytes": 204
+    },
+    {
+      "repository_path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/DavidHDev/react-bits/5427a690fb5f489113f83cbfbde0f29e7f345e0c/LICENSE.md",
+      "suggested_local_path": "vendor/react-bits/Particles/LICENSE.md",
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02",
+      "bytes": 2060
+    }
+  ],
+  "confirmed_behavior": {
+    "render_api": "WebGL2",
+    "initial_layout": "Seeded from variation; A and B both use variation=0.",
+    "parameter_updates": "settingsRef updates preserve the animation clock in the same mounted component.",
+    "light_mode": "Official ink color mapping must be retained.",
+    "connections": "Projected screen distance with depth-difference attenuation.",
+    "pointer_events": "Window-level pointer listeners with component-container bounds.",
+    "device_pixel_ratio": "Default uses device pixel ratio, capped at 2."
+  },
+  "approved_baseline": "A",
+  "experimental_variant": "B",
+  "expected_b_override_keys": [
+    "particleColors",
+    "connectionDistance",
+    "moveParticlesOnHover",
+    "particleHoverFactor"
+  ],
+  "preview_urls": {
+    "A": "https://www.reactbits.dev/backgrounds/particles?moveParticlesOnHover=false&clickBurst=false&intro=false&lightMode=true&particleBaseSize=25&glow=0&twinkle=0&connections=true&speed=0.08",
+    "B": "https://www.reactbits.dev/backgrounds/particles?clickBurst=false&intro=false&lightMode=true&particleBaseSize=25&glow=0&twinkle=0&connections=true&speed=0.08&particleColors=397c7f,4f808c,668a99&connectionDistance=120&particleHoverFactor=0.2"
+  }
+}

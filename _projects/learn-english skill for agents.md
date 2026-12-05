@@ -1,19 +1,31 @@
 ---
-layout: page
+layout: project
 title: learn-english skill for agents
-description: A prompt-engineered framework for vocabulary memorization, sentence analysis, and collaborative corpus building.
+title_zh: 面向智能体的英语学习技能
+description: Vocabulary mnemonics, sentence analysis, and bilingual explanations for English learners.
+description_zh: 为英语学习者提供词汇助记、长难句解析和双语讲解。
+contribution:
+  en: I adapted the original Mr.G prompts into an agent skill with vocabulary review scheduling and practice based on previous mistakes.
+  zh: 我将早期的 Mr.G 提示词整理为智能体技能，加入了词汇复习安排和基于错题的练习。
+result:
+  en: Learners can generate vocabulary cards, break down complex sentences, and revisit earlier mistakes.
+  zh: 学习者可以生成词汇卡片、拆解复杂句，并复习之前的错题。
+status:
+  en: Both the original prompt collection and the packaged learn-eng skill are publicly available.
+  zh: 原始提示词库和已打包的 learn-eng 技能均已公开。
+resources:
+  - { en: Agent skill, zh: 智能体技能, url: "https://github.com/gy-hou/learn-eng-skill" }
+  - { en: Original Mr.G prompts, zh: Mr.G 原始提示词, url: "https://github.com/EmbraceAGI/Mr.G-Your-AI-English-all-language-Tutor" }
+english_notes:
+  en: Original prompt guide (English)
+  zh: 早期提示词指南（英文原文）
 importance: 4
-category: agent-skills
+category: research-agent-projects
 ---
 
-# Abstract
+## Abstract
 
-This project presents a prompt-engineered framework for agent-assisted English learning. The design objective is to improve vocabulary retention efficiency through rapid mnemonic generation, sentence-level interpretation, and bilingual explanation pipelines. The current implementation is a prompt protocol and has **not yet been packaged as a formal agent skill**.
-
-## Demonstrations
-
-- Demo: Click Here
-- Try More Advanced Prompts: Click Here
+This project presents a prompt-engineered framework for agent-assisted English learning. The design objective is to improve vocabulary retention efficiency through rapid mnemonic generation, sentence-level interpretation, and bilingual explanation pipelines. This guide describes the original prompt protocol.
 
 ## Community Contribution Protocol
 

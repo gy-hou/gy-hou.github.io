@@ -1,0 +1,145 @@
+author_name:
+  en: Guangyu Hou
+  zh: 侯光宇
+nav_about:
+  en: About
+  zh: 简介
+nav_blog:
+  en: Blog
+  zh: 博客
+nav_publications:
+  en: Publications
+  zh: 论文
+nav_projects:
+  en: Projects
+  zh: 项目
+nav_toggle:
+  en: Toggle navigation
+  zh: 展开或收起导航
+search:
+  en: Search
+  zh: 搜索
+theme:
+  en: Change theme
+  zh: 切换主题
+language:
+  en: Site language
+  zh: 网站语言
+headline:
+  en: Computer Science & Finance
+  zh: 计算机科学与金融
+email:
+  en: Email
+  zh: 邮箱
+rednote:
+  en: Rednote
+  zh: 小红书
+agent_contact:
+  en: Contact My Assistant Agent “Gary”
+  zh: 联系我的智能体助手 Gary
+copy_personal_email:
+  en: Copy Guangyu Hou’s email address
+  zh: 复制侯光宇的邮箱
+copy_agent_email:
+  en: Copy Gary’s email address
+  zh: 复制 Gary 的邮箱
+copied:
+  en: Email address copied.
+  zh: 已复制邮箱。
+copy_failed:
+  en: Select the email address to copy it manually.
+  zh: 请选择邮箱地址并手动复制。
+collaboration_title:
+  en: Research Collaboration
+  zh: 科研合作
+collaboration_text:
+  en: I welcome research collaborations on agents and AI for finance. Topics I’m interested in exploring include financial NLP, machine learning for financial problems, and reinforcement learning for decision-making. I’d be happy to exchange ideas or start with a focused research question, a shared task, or a small exploratory project.
+  zh: 欢迎围绕 Agent 与金融 AI 开展科研合作。我希望进一步探索金融 NLP、机器学习在金融问题中的应用，以及强化学习与决策等方向。可以从交流一个具体问题、共同参加 Shared Task，或开展一个小型探索项目开始。
+get_in_touch:
+  en: Get in touch
+  zh: 留言联系
+education:
+  en: Education
+  zh: 教育背景
+computer_science:
+  en: Master of Computer Science
+  zh: 计算机科学硕士
+sydney:
+  en: University of Sydney
+  zh: 悉尼大学
+finance:
+  en: Master of Finance
+  zh: 金融硕士
+ustc:
+  en: University of Science and Technology of China
+  zh: 中国科学技术大学
+bsc:
+  en: B.Sc.
+  zh: 理学学士
+undergraduate_field:
+  en: Economic & Management Information System
+  zh: 经济学，管理信息系统
+project_sections:
+  en: Project sections
+  zh: 项目栏目
+workshops:
+  en: Workshops
+  zh: 学术工作坊
+independent-study:
+  en: Independent Study
+  zh: 自主研修
+selected_publications:
+  en: Selected Publications
+  zh: 论文精选
+paper_website:
+  en: Website
+  zh: 论文官网
+recent_updates:
+  en: Recent Updates
+  zh: 近期动态
+news_neurips_sydney:
+  en: I will be attending NeurIPS 2026 in Sydney and welcome discussions and potential research collaborations.
+  zh: 我将参加在悉尼举行的 NeurIPS 2026，欢迎交流研究想法，探讨合作机会。
+pause_motion:
+  en: Pause motion
+  zh: 暂停动效
+resume_motion:
+  en: Resume motion
+  zh: 继续动效
+particle_preview:
+  en: Particle preview
+  zh: 粒子背景预览
+particle_a:
+  en: A · Original
+  zh: A 原版
+particle_b:
+  en: B · Teal
+  zh: B 冷青灰
+particle_off:
+  en: Turn off
+  zh: 关闭背景
+particle_unavailable:
+  en: WebGL2 unavailable
+  zh: WebGL2 不可用
+publication_search:
+  en: Publication search
+  zh: 论文检索
+publication_filter:
+  en: Filter publications
+  zh: 筛选论文
+publication_placeholder:
+  en: Search by title, author, venue, or year
+  zh: 按题名、作者、发表刊物或年份搜索
+
+blog_pagination:
+  en: Blog page navigation
+  zh: 博客分页
+site_search_placeholder:
+  en: Type to start searching
+  zh: 输入关键词搜索
+author_note:
+  en: Author note
+  zh: 作者说明
+back_to_top:
+  en: Back to top
+  zh: 返回顶部

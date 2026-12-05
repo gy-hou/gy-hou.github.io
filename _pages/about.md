@@ -2,32 +2,22 @@
 layout: about
 title: about
 permalink: /
-subtitle: Economic Behaviour and Strategic Interaction of LLM-based Multi-Agent Systems
+biography:
+  en: |
+    My research interests lie broadly in LLM-based agents and multi-agent systems. I am currently exploring how agents reason, make decisions, and interact in complex environments, particularly in economic and financial settings.
 
+    My academic background spans computer science at the University of Sydney and finance at the University of Science and Technology of China (USTC).
+  zh-CN: |
+    我的研究兴趣主要围绕基于大语言模型的智能体与多智能体系统。目前，我正在探索智能体如何在复杂环境中推理、决策与交互，尤其关注经济与金融场景。
+
+    我的学术背景涵盖悉尼大学的计算机科学，以及中国科学技术大学的金融学。
 profile:
-  align: right
-  image: prof_pic1.jpg
-  image_circular: false
-
+  image: guangyu-hou-portrait.jpg
+  image_alt: Guangyu Hou
+agent_email: garyofhou@gmail.com
+rednote_url: https://www.rednote.com/user/profile/620828cf000000000202529c
+x_url: https://x.com/lucas_xmind
 news: true
 selected_papers: true
 social: false
 ---
-
-<div class="hero-links">
-  <a href="#hero-email" data-toggle="collapse" role="button" aria-expanded="false" aria-controls="hero-email"><i class="fa-solid fa-envelope"></i> Email</a>
-  <a href="https://github.com/gy-hou" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-  <div class="collapse hero-panel" id="hero-email">
-    <a href="mailto:houguangyu@ustc.edu">houguangyu@ustc.edu</a>
-  </div>
-</div>
-
-I am a researcher with graduate training in computer science at the University of Sydney and a Master of Finance from the University of Science and Technology of China. My research examines how LLM-based agents make economic decisions and interact strategically in multi-agent environments.
-
-{% include research_framework.liquid %}
-
-## Education
-
-- **Master of Computer Science**, University of Sydney
-- **Master of Finance**, University of Science and Technology of China
-- **B.Sc** (Economic & Management Information System)

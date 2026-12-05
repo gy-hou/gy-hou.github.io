@@ -1,29 +1,27 @@
 <header>
+  {% assign home_page = false %}
+  {% if page.permalink == '/' %}{% assign home_page = true %}{% endif %}
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav
+    id="navbar"
+    class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}"
+    role="navigation"
+  >
     <div class="container">
-      {% if page.permalink != '/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% include social.liquid %}</div>
-      {% endif %}
+      <a class="navbar-brand title font-weight-lighter" href="{{ '/' | relative_url }}">
+        {% if site.title == 'blank' %}
+          <span data-lang-only="en" lang="en">
+            {% if site.first_name -%}
+              <span class="font-weight-bold">{{ site.first_name }}</span>
+            {%- endif %}
+            {% if site.middle_name %}{{ site.middle_name }}{% endif %}
+            {% if site.last_name %}{{ site.last_name }}{% endif %}
+          </span>
+          <span data-lang-only="zh" lang="zh-CN">{{ site.data.homepage.author_name.zh }}</span>
+        {% else %}
+          {{- site.title -}}
+        {% endif %}
+      </a>
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed ml-auto"
@@ -33,26 +31,24 @@
         aria-controls="navbarNav"
         aria-expanded="false"
         aria-label="Toggle navigation"
+        data-home-label="nav_toggle"
       >
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
+        {% include ui_icon.liquid name='menu' %}
+        {% include ui_icon.liquid name='close' %}
       </button>
 
       <div class="collapse navbar-collapse text-right" id="navbarNav">
         <ul class="navbar-nav ml-auto flex-nowrap">
-          {% for page in site.pages %}
-            {% if page.permalink == '/' %} {% assign about_title = page.title %} {% endif %}
-          {% endfor %}
-
           <!-- About -->
           <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
-              {{- about_title }}
-              {% if page.permalink == '/' %}
-                <span class="sr-only">(current)</span>
+            <a
+              class="nav-link"
+              href="{{ '/' | relative_url }}"
+              {% if home_page %}
+                aria-current="page"
               {% endif %}
+            >
+              {% include home_text.liquid key='nav_about' %}
             </a>
           </li>
 
@@ -98,10 +94,18 @@
                 {% assign parent_link = p.permalink | remove: 'index.html' %}
                 <li class="nav-item {% if page.url contains parent_link %}active{% endif %}">
                   {% if p.permalink contains '/blog/' %}{% assign url = '/blog/' %} {% else %}{% assign url = p.url %}{% endif %}
-                  <a class="nav-link" href="{{ url | relative_url }}">
-                    {{- p.title }}
-                    {% if page.url contains p.url %}
-                      <span class="sr-only">(current)</span>
+                  <a
+                    class="nav-link"
+                    href="{{ url | relative_url }}"
+                    {% if page.url == p.url %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    {% assign nav_key = p.title | slugify | prepend: 'nav_' %}
+                    {% if site.data.homepage[nav_key] %}
+                      {% include home_text.liquid key=nav_key %}
+                    {% else %}
+                      {{- site.data.homepage[nav_key].en | default: p.title | escape }}
                     {% endif %}
                   </a>
                 </li>
@@ -111,22 +115,40 @@
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="fas fa-search-plus"></i></span>
+              <button
+                id="search-toggle"
+                title="Search"
+                onclick="openSearchModal()"
+                aria-label="Search"
+                data-home-label="search"
+                data-home-title="search"
+              >
+                <span class="nav-link"><span data-search-shortcut>ctrl k</span> {% include ui_icon.liquid name='search' %}</span>
               </button>
             </li>
           {% endif %}
           {% if site.enable_darkmode %}
             <!-- Toggle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="fas fa-adjust" id="light-toggle-system"></i>
-                <i class="fas fa-moon" id="light-toggle-dark"></i>
-                <i class="fas fa-sun" id="light-toggle-light"></i>
+              <button
+                id="light-toggle"
+                title="Change theme"
+                aria-label="Change theme"
+                data-home-label="theme"
+                data-home-title="theme"
+              >
+                {% include ui_icon.liquid name='system' id='light-toggle-system' %}
+                {% include ui_icon.liquid name='moon' id='light-toggle-dark' %}
+                {% include ui_icon.liquid name='sun' id='light-toggle-light' %}
               </button>
             </li>
           {% endif %}
         </ul>
+      </div>
+      <div class="home-language" role="group" aria-label="{{ site.data.homepage.language.en | escape }}" data-home-label="language" hidden>
+        <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" lang="zh-CN" data-language="zh" aria-pressed="false">中文</button>
       </div>
     </div>
   </nav>

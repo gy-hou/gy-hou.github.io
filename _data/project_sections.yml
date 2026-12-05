@@ -1,0 +1,9 @@
+- id: workshops
+  title: Workshops
+  homepage: true
+- id: independent-study
+  title: Independent Study
+  homepage: true
+- id: research-agent-projects
+  title: Research & Agent Projects
+  title_zh: 研究与智能体项目

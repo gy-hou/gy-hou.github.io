@@ -11,7 +11,11 @@ $max-content-width: {{ site.max_width }};
   "themes",
   "layout",
   "base",
-  "research",
+  "icons",
+  "projects",
+  "homepage",
+  "home_nav",
+  "home_motion",
   "distill",
   "cv",
   "tabs",
@@ -19,8 +23,5 @@ $max-content-width: {{ site.max_width }};
   "font-awesome/fontawesome",
   "font-awesome/brands",
   "font-awesome/solid",
-  "font-awesome/regular",
-  "tabler-icons/tabler-icons.scss",
-  "tabler-icons/tabler-icons-filled.scss",
-  "tabler-icons/tabler-icons-outline.scss"
+  "font-awesome/regular"
 ;

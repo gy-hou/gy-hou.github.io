@@ -2,6 +2,7 @@
 layout: default
 permalink: /blog/
 title: blog
+title_zh: 博客
 nav: true
 nav_order: 1
 pagination:
@@ -23,51 +24,18 @@ pagination:
 
 {% if blog_name_size > 0 or blog_description_size > 0 %}
 
-  <div class="header-bar">
-    <h1>{{ site.blog_name }}</h1>
-    <h2>{{ site.blog_description }}</h2>
-  </div>
-  {% endif %}
-
-{% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
-
-  <div class="tag-category-list">
-    <ul class="p-0 m-0">
-      {% for tag in site.display_tags %}
-        <li>
-          <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{% include tag_label.liquid tag=tag %}</a>
-        </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
-      {% endfor %}
-      {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
-        <p>&bull;</p>
-      {% endif %}
-      {% for category in site.display_categories %}
-        {% assign category_slug = category | slugify %}
-        {% assign category_href = category_slug | prepend: '/blog/category/' | relative_url %}
-        {% if category_slug == 'external-services' %}
-          {% assign category_href = '/openresource-wiki/' | relative_url %}
-        {% endif %}
-        <li>
-          <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category_href }}">{{ category }}</a>
-        </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
-      {% endfor %}
-    </ul>
-  </div>
+  <header class="post-header header-bar">
+    <h1 class="post-title">{% include bilingual.liquid en=site.blog_name zh='X 笔记' %}</h1>
+    <p class="post-description">{% include bilingual.liquid en=site.blog_description zh='技术笔记、行业观察与新想法' %}</p>
+  </header>
   {% endif %}
 
 {% assign featured_posts = site.posts | where: "featured", "true" %}
 {% if featured_posts.size > 0 %}
-<br>
 
 <div class="featured-posts">
 {% assign is_even = featured_posts.size | modulo: 2 %}
-<div class="row row-cols-1 row-cols-sm-{% if featured_posts.size <= 2 or is_even == 0 %}2{% else %}3{% endif %}">
+<div class="row row-cols-1{% if featured_posts.size > 1 %} row-cols-sm-{% if is_even == 0 %}2{% else %}3{% endif %}{% endif %}">
 {% for post in featured_posts %}
 <div class="col mb-4">
 <a href="{{ post.url | relative_url }}">
@@ -76,10 +44,10 @@ pagination:
 <div class="col-md-12">
 <div class="card-body">
 <div class="float-right">
-<i class="fa-solid fa-thumbtack fa-xs"></i>
+{% include ui_icon.liquid name='pin' %}
 </div>
-<p class="card-title"><strong>{{ post.title }}</strong></p>
-<p class="card-text">{{ post.description }}</p>
+<h3 class="card-title">{% include bilingual.liquid en=post.title zh=post.title_zh %}</h3>
+<p class="card-text">{% include bilingual.liquid en=post.description zh=post.description_zh %}</p>
 
                     {% if post.external_source == blank %}
                       {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
@@ -89,9 +57,8 @@ pagination:
                     {% assign year = post.date | date: "%Y" %}
 
                     <p class="post-meta">
-                      {{ read_time }} min read &nbsp; &middot; &nbsp;
-                      <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}">
-                        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+                      {% if post.body_language %}{% include article_language.liquid original=post.body_language %} &nbsp; &middot; &nbsp; {% endif %}{{ read_time }} {% include bilingual.liquid en='min read' zh='分钟阅读' %} &nbsp; &middot; &nbsp;
+                      {% include ui_icon.liquid name='calendar' %} {{ year }}
                     </p>
                   </div>
                 </div>
@@ -122,8 +89,6 @@ pagination:
       {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
     {% endif %}
     {% assign year = post.date | date: "%Y" %}
-    {% assign tags = post.tags | join: "" %}
-    {% assign categories = post.categories | join: "" %}
 
     <li>
 
@@ -134,55 +99,39 @@ pagination:
 {% endif %}
         <h3>
         {% if post.redirect == blank %}
-          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.url | relative_url }}">{% include bilingual.liquid en=post.title zh=post.title_zh %}</a>
         {% elsif post.redirect contains '://' %}
-          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
-          <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
+          <a class="post-title" href="{{ post.redirect }}" target="_blank">{% include bilingual.liquid en=post.title zh=post.title_zh %}</a>
+          {% include ui_icon.liquid name='external' %}
         {% else %}
-          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
+          <a class="post-title" href="{{ post.redirect | relative_url }}">{% include bilingual.liquid en=post.title zh=post.title_zh %}</a>
         {% endif %}
       </h3>
-      <p>{{ post.description }}</p>
+      <p>{% include bilingual.liquid en=post.description zh=post.description_zh %}</p>
       <p class="post-meta">
-        {{ read_time }} min read &nbsp; &middot; &nbsp;
-        {{ post.date | date: '%B %d, %Y' }}
+        {% if post.body_language %}{% include article_language.liquid original=post.body_language %} &nbsp; &middot; &nbsp; {% endif %}{{ read_time }} {% include bilingual.liquid en='min read' zh='分钟阅读' %} &nbsp; &middot; &nbsp;
+        {{ post.date | date: '%Y-%m-%d' }}
         {% if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}
         {% endif %}
       </p>
       <p class="post-tags">
-        <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}">
-          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-
-          {% if tags != "" %}
+        {% include ui_icon.liquid name='calendar' %} {{ year }}
+        {% if post.tags.size > 0 %}
           &nbsp; &middot; &nbsp;
-            {% for tag in post.tags %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}">
-              <i class="fa-solid fa-hashtag fa-sm"></i> {% include tag_label.liquid tag=tag %}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
-
-          {% if categories != "" %}
+          {% for tag in post.tags %}
+            {% include tag_label.liquid tag=tag %}
+            {% unless forloop.last %}&nbsp;{% endunless %}
+          {% endfor %}
+        {% endif %}
+        {% if post.categories.size > 0 %}
           &nbsp; &middot; &nbsp;
-            {% for category in post.categories %}
-            {% assign category_slug = category | slugify %}
-            {% assign category_href = category_slug | prepend: '/blog/category/' | prepend: site.baseurl %}
-            {% if category_slug == 'external-services' %}
-              {% assign category_href = '/openresource-wiki/' | prepend: site.baseurl %}
-            {% endif %}
-            <a href="{{ category_href }}">
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
-    </p>
+          {% for category in post.categories %}
+            {% include tag_label.liquid tag=category %}
+            {% unless forloop.last %}&nbsp;{% endunless %}
+          {% endfor %}
+        {% endif %}
+      </p>
 
 {% if post.thumbnail %}
 

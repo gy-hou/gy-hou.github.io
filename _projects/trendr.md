@@ -1,9 +1,34 @@
 ---
-layout: page
+layout: project
 title: TrendR
-description: Trend Research — Automated literature review + platform trend monitoring + Obsidian knowledge management.
+title_zh: TrendR
+description: An agent workflow for literature review, trend monitoring, and organising research notes in Obsidian.
+description_zh: 面向文献综述、趋势追踪与 Obsidian 研究笔记整理的智能体工作流。
+contribution:
+  en: I developed the review workflow and its command-line tools for saving progress and resuming interrupted runs.
+  zh: 我开发了综述工作流及配套命令行工具，可以保存进度并从中断处继续运行。
+result:
+  en: The workflow produces paper notes, a comparison matrix, a draft review, and BibTeX references.
+  zh: 工作流可生成论文笔记、对比表、综述草稿和 BibTeX 参考文献。
+status:
+  en: Source code and installation instructions are public. The basic setup saves locally, and the full setup supports Obsidian and Zotero.
+  zh: 代码与安装说明已公开。基础配置将结果保存在本地，完整配置支持 Obsidian 与 Zotero。
+preview: /assets/img/projects/trendr.webp
+preview_alt:
+  en: "An excerpt from TrendR’s Agentic RAG review table, reformatted to show three topics and their representative papers: HiPRAG, A-RAG, and RAGCap-Bench."
+  zh: 节选自 TrendR 的 Agentic RAG 综述对比表，重新排版展示三个研究方向及其代表工作 HiPRAG、A-RAG 和 RAGCap-Bench。
+resources:
+  - { en: Source code, zh: 源代码, url: "https://github.com/gy-hou/trendr" }
+  - {
+      en: Original review table,
+      zh: 查看原始综述对比表,
+      url: "https://github.com/gy-hou/trendr/blob/46ad92af9dd1ec5329e8c1305eee3aae6b40803e/assets/demo-result.png",
+    }
+english_notes:
+  en: Architecture and installation notes (English)
+  zh: 架构与安装说明（英文原文）
 importance: 1
-category: work
+category: research-agent-projects
 giscus_comments: true
 related_publications: false
 toc:

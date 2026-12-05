@@ -1,0 +1,129 @@
+.projects .project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-row {
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--global-divider-color);
+
+  &.has-preview {
+    display: grid;
+    grid-template-columns: clamp(180px, 19vw, 220px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .project-preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .project-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  h3 a {
+    color: var(--global-text-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+      text-decoration: underline;
+    }
+  }
+
+  .project-copy p {
+    margin: 0;
+    max-width: 74ch;
+  }
+
+  @media (max-width: 640px) {
+    &.has-preview {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.8rem;
+    }
+
+    .project-preview {
+      width: min(100%, 320px);
+    }
+  }
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+
+  a {
+    color: var(--global-theme-color);
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+}
+
+.project-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.65rem 1.2rem;
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+
+    dd + dt {
+      margin-top: 0.75rem;
+    }
+  }
+}
+
+.project-notes {
+  margin-top: 1.5rem;
+
+  summary {
+    padding-block: 0.6rem;
+    color: var(--global-theme-color);
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
+
+.project-preview-credit {
+  margin-block: 1rem;
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+}
+
+.project-row a span,
+.project-links a span,
+.project-notes summary span {
+  color: inherit;
+}

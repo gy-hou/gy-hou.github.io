@@ -1,0 +1,60 @@
+.ui-icon {
+  display: inline-block;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  flex: none;
+  vertical-align: -0.16em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navbar-toggler[aria-expanded="false"] .ui-icon:last-child,
+.navbar-toggler[aria-expanded="true"] .ui-icon:first-child {
+  display: none;
+}
+
+#navbar .navbar-toggler .ui-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--global-text-color);
+}
+
+#ai-chat-btn .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.project-links .ui-icon {
+  margin-inline-start: 0.2em;
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.08em;
+}
+
+#back-to-top {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+#back-to-top:focus-visible,
+.code-display-wrapper .copy:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+.home-motion-toggle .ui-icon {
+  width: 14px;
+  height: 14px;
+}

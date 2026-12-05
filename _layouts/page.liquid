@@ -22,12 +22,16 @@ layout: default
         <hr>
       {% endif %}
     {% else %}
-      <h1 class="post-title">{{ page.title }}</h1>
-      <p class="post-description">{{ page.description }}</p>
+      <h1 class="post-title">{% include bilingual.liquid en=page.title zh=page.title_zh %}</h1>
+      <p class="post-description">{% include bilingual.liquid en=page.description zh=page.description_zh %}</p>
     {% endif %}
   </header>
 
-  <article>
+  <article
+    {% if page.collection == 'projects' %}
+      class="reading-prose"
+    {% endif %}
+  >
     {{ content }}
   </article>
 

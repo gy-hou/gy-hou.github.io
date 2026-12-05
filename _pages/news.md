@@ -1,6 +1,7 @@
 ---
 layout: page
-title: news
+title: News
+title_zh: 近期动态
 permalink: /news/
 ---
 

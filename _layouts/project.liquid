@@ -1,0 +1,26 @@
+---
+layout: page
+---
+<dl class="project-facts" id="overview">
+  <dt>{% include bilingual.liquid en='My contribution' zh='我的工作' %}</dt>
+  <dd
+    {% if page.contribution_anchor %}
+      id="{{ page.contribution_anchor | escape }}"
+    {% endif %}
+  >
+    {% include bilingual.liquid en=page.contribution.en zh=page.contribution.zh %}
+  </dd>
+  <dt id="result">{% include bilingual.liquid en='Results' zh='成果' %}</dt>
+  <dd>{% include bilingual.liquid en=page.result.en zh=page.result.zh %}</dd>
+  <dt>{% include bilingual.liquid en='Status' zh='项目状态' %}</dt>
+  <dd>{% include bilingual.liquid en=page.status.en zh=page.status.zh %}</dd>
+</dl>
+{% include project_links.liquid links=page.resources %}
+{% if page.english_notes %}
+  <details class="post-original project-notes" data-original-language="en" open>
+    <summary>{% include bilingual.liquid en=page.english_notes.en zh=page.english_notes.zh %}</summary>
+    <div class="reading-prose" lang="en">{{ content }}</div>
+  </details>
+{% else %}
+  {{ content }}
+{% endif %}

@@ -1,0 +1,27 @@
+<div class="home-motion" id="intro-particles" aria-hidden="true"></div>
+<div id="home-motion-controls" class="home-motion-controls" hidden>
+  <div
+    data-particle-options
+    role="group"
+    data-home-label="particle_preview"
+    aria-label="{{ site.data.homepage.particle_preview.en | escape }}"
+    hidden
+  >
+    <button type="button" data-particle-variant="A" aria-controls="intro-particles">{% include home_text.liquid key='particle_a' %}</button>
+    <button type="button" data-particle-variant="B" aria-controls="intro-particles">{% include home_text.liquid key='particle_b' %}</button>
+    <button type="button" data-particle-variant="off" aria-controls="intro-particles">{% include home_text.liquid key='particle_off' %}</button>
+  </div>
+  <button type="button" class="home-motion-toggle" aria-controls="intro-particles">
+    <span class="motion-pause">
+      {%- include ui_icon.liquid name='pause' %}
+      {% include home_text.liquid key='pause_motion' -%}
+    </span>
+    <span class="motion-resume" hidden>
+      {%- include ui_icon.liquid name='play' %}
+      {% include home_text.liquid key='resume_motion' -%}
+    </span>
+  </button>
+  <span data-particle-unavailable role="status" hidden>{% include home_text.liquid key='particle_unavailable' %}</span>
+</div>
+<link rel="stylesheet" href="{{ '/assets/css/home-particles.min.css' | relative_url | bust_file_cache }}">
+<script type="module" src="{{ '/assets/js/home-motion.js' | relative_url | bust_file_cache }}"></script>

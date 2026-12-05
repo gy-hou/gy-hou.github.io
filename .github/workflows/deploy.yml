@@ -17,6 +17,12 @@ on:
       - "**.yml"
       - "Gemfile"
       - "Gemfile.lock"
+      - "package.json"
+      - "package-lock.json"
+      - ".lycheeignore"
+      - "bin/tests/site-output.rb"
+      - "bin/tests/chat-widget.test.cjs"
+      - "worker/test/contact.test.mjs"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/broken-links.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
@@ -46,6 +52,12 @@ on:
       - "**.yml"
       - "Gemfile"
       - "Gemfile.lock"
+      - "package.json"
+      - "package-lock.json"
+      - ".lycheeignore"
+      - "bin/tests/site-output.rb"
+      - "bin/tests/chat-widget.test.cjs"
+      - "worker/test/contact.test.mjs"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/broken-links.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
@@ -70,6 +82,11 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
@@ -89,14 +106,24 @@ jobs:
           value: ${{ github.repository }}
       - name: Install and Build 🔧
         run: |
+          npm ci
+          npm run build:particles
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip install jupyter nbconvert # <-- 这是唯一的修改：同时安装 jupyter 和 nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Purge unused CSS 🧹
         run: |
-          npm install -g purgecss
-          purgecss -c purgecss.config.js
+          npm run purge:css
+      - name: Check local links in the deployment
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          fail: true
+          args: --offline --root-dir "${{ github.workspace }}/_site" --verbose --no-progress '_site/**/*.html'
+      - name: Verify generated site
+        run: bundle exec ruby bin/tests/site-output.rb _site
+      - name: Test assistant and contact delivery
+        run: node --test bin/tests/chat-widget.test.cjs worker/test/contact.test.mjs
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

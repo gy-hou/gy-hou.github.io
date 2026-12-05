@@ -31,9 +31,31 @@ body.sticky-bottom-footer {
   max-width: $max-content-width;
 }
 
+:root {
+  --site-measure: calc(#{$max-content-width} - 30px);
+  --site-gutter: clamp(20px, 4.5vw, 54px);
+  --page-top-space: clamp(2.25rem, 4vw, 3.5rem);
+
+  @media (max-width: 680px) {
+    --page-top-space: 2.35rem;
+  }
+}
+
+body > .container[role="main"],
+#navbar > .container {
+  width: calc(100% - 2 * var(--site-gutter));
+  max-width: var(--site-measure);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+body:not(.academic-home) > .container[role="main"] {
+  margin-top: var(--page-top-space);
+}
+
 // Profile
 .profile {
-  img {
+  img:not(.homepage-portrait) {
     width: 70% !important;
     height: auto;
     border-radius: 30px; // 软边缘20pt
@@ -55,3 +77,25 @@ body.sticky-bottom-footer {
 *****************************************************************************/
 
 // TODO: redefine projects layout.
+
+html:lang(zh) [data-lang-only="en"],
+html:not(:lang(zh)) [data-lang-only="zh"] {
+  display: none !important;
+}
+
+.post-original > summary {
+  color: var(--global-theme-color);
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+[role="main"]:has(.post-original:not([open])) {
+  .col-sm-3:has(> #toc-sidebar) {
+    display: none;
+  }
+
+  .col-sm-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}

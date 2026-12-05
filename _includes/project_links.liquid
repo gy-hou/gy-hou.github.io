@@ -1,0 +1,18 @@
+{% if include.details_url or include.links.size > 0 %}
+  {% assign link_limit = include.limit | default: include.links.size %}
+  <ul class="project-links">
+    {% if include.details_url %}
+      <li>
+        <a href="{{ include.details_url | relative_url }}">{% include bilingual.liquid en='Project details' zh='项目详情' %}</a>
+      </li>
+    {% endif %}
+    {% for link in include.links limit: link_limit %}
+      <li>
+        <a href="{{ link.url | relative_url | escape }}">
+          {%- include bilingual.liquid en=link.en zh=link.zh -%}
+          {%- if link.url contains '://' %}{% include ui_icon.liquid name='external' %}{% endif -%}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

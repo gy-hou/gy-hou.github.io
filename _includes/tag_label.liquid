@@ -1,2 +1,7 @@
-{{- include.tag | slice: 0 | upcase | escape -}}
-{{- include.tag | slice: 1, include.tag.size | escape -}}
+{%- assign tag_key = include.tag | downcase -%}
+{%- capture tag_en -%}
+  {{- include.tag | slice: 0 | upcase -}}
+  {{- include.tag | slice: 1, include.tag.size -}}
+{%- endcapture -%}
+{%- assign tag_zh = site.data.blog_labels[tag_key] -%}
+{%- include bilingual.liquid en=tag_en zh=tag_zh -%}

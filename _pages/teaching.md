@@ -1,6 +1,7 @@
 ---
 layout: page
 permalink: /teaching/
+published: false
 title: teaching
 description: Materials for courses you taught. Replace this text with your description.
 nav: false

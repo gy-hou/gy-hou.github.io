@@ -1,70 +1,132 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+<article class="academic-profile">
+  <header class="home-intro" id="about">
+    <div class="home-biography">
+      <h1>{% include home_text.liquid key='headline' %}</h1>
+      <div class="home-bio-copy">
+        {% for translation in page.biography %}
+          <div lang="{{ translation[0] | escape }}">{{ translation[1] | markdownify }}</div>
+        {% endfor %}
+      </div>
+      <div class="home-contacts">
+        <details class="home-email" id="hero-email">
+          <summary>
+            {% include ui_icon.liquid name='mail' %}
+            {% include home_text.liquid key='email' %}
+          </summary>
+          <div class="home-email-addresses">
+            <div class="home-email-row">
+              <div>
+                {% include home_text.liquid key='author_name' -%}
+                <br>
+                <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+              </div>
+              {% include copy_email.liquid email=site.email label='copy_personal_email' %}
+            </div>
+            <div class="home-email-row">
+              <div>
+                {% include home_text.liquid key='agent_contact' -%}
+                <br>
+                <a href="mailto:{{ page.agent_email }}">{{ page.agent_email }}</a>
+              </div>
+              {% include copy_email.liquid email=page.agent_email label='copy_agent_email' %}
+            </div>
+            <div id="email-copy-status" role="status"></div>
+          </div>
+        </details>
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+        </a>
+        <a href="{{ page.rednote_url | escape }}" target="_blank" rel="noopener noreferrer">
+          <span class="rednote-icon" aria-hidden="true"></span> {% include home_text.liquid key='rednote' %}
+        </a>
+        <a href="{{ page.x_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="X (@lucas_xmind)" title="X (@lucas_xmind)">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <div class="profile">
+      {% assign profile_image = page.profile.image | prepend: 'assets/img/' %}
+      {% comment %}The landscape source fills a 4:5 frame, so its full scaled width is about twice the visible width.{% endcomment %}
+      {%
+        include figure.liquid path=profile_image alt=page.profile.image_alt alt_zh=site.data.homepage.author_name.zh class='homepage-portrait' loading='eager'
+        width='1607' height='979' sizes='(max-width: 680px) clamp(308px, 86.2vw, 370px), 411px' cache_bust=true
+      %}
+    </div>
   </header>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+  <section class="home-collaboration" aria-labelledby="research-focus-heading" id="collaboration">
+    <h2 id="research-focus-heading">
+      {% comment %}Retain links to the previous research overview at its replacement section.{% endcomment %}
+      <span id="agent-negotiation-heading"></span><span id="agent-loyalty-heading"></span><span id="agent-swarm-heading"></span
+      ><span id="agent-markets-heading"></span>
+      {% include home_text.liquid key='collaboration_title' %}
+    </h2>
+    <div class="collaboration-details">
+      <p>{% include home_text.liquid key='collaboration_text' %}</p>
+      <div class="collaboration-contact">
+        <a class="collaboration-button" data-open-contact href="mailto:{{ site.email }}?subject=Research%20Collaboration">
+          {%- include home_text.liquid key='get_in_touch' -%}
+        </a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </div>
+    </div>
+  </section>
+
+  <section class="home-section home-education" aria-labelledby="education">
+    <h2 id="education">{% include home_text.liquid key='education' %}</h2>
+    <dl class="education-list">
+      <div>
+        <dt>{% include home_text.liquid key='computer_science' %}</dt>
+        <dd>{% include home_text.liquid key='sydney' %}</dd>
+      </div>
+      <div>
+        <dt>{% include home_text.liquid key='finance' %}</dt>
+        <dd>{% include home_text.liquid key='ustc' %}</dd>
+      </div>
+      <div>
+        <dt>{% include home_text.liquid key='bsc' %}</dt>
+        <dd>{% include home_text.liquid key='undergraduate_field' %}</dd>
+      </div>
+    </dl>
+    {% if site.enable_project_categories %}
+      {% assign home_sections = site.data.project_sections | where: 'homepage', true %}
+      <nav class="project-index" aria-label="{{ site.data.homepage.project_sections.en }}" data-home-label="project_sections">
+        {% for section in home_sections %}
+          {% assign entries = site.projects | where: 'category', section.id %}
+          {% if entries.size > 0 or site.preview_empty_projects %}
+            <a class="btn btn-sm z-depth-0" href="{{ '/projects/' | relative_url }}#{{ section.id }}">
+              {% if site.data.homepage[section.id] %}{% include home_text.liquid key=section.id %}{% else %}{{ section.title | escape }}{% endif %}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
     {% endif %}
+  </section>
 
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
+  {% if page.selected_papers %}
+    <section class="home-section home-publications" aria-labelledby="selected-publications">
+      <h2 id="selected-publications">
+        <a href="{{ '/publications/' | relative_url }}">{% include home_text.liquid key='selected_publications' %}</a>
       </h2>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>Recent Updates</h2>
-      {% include news.liquid limit=page.announcements.limit %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter.enabled and site.footer_fixed %}
-      {% include scripts/newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+    </section>
+  {% endif %}
+  {% if page.news and site.announcements.enabled %}
+    <section class="home-section home-news" aria-labelledby="recent-updates">
+      <h2 id="recent-updates">{% include home_text.liquid key='recent_updates' %}</h2>
+      {% include news.liquid limit=page.announcements.limit date_format='%Y-%m-%d' %}
+    </section>
+  {% endif %}
+  {% if page.social %}
+    <div class="social">
+      <div class="contact-icons">{% include social.liquid %}</div>
+      <div class="contact-note">{{ site.contact_note }}</div>
+    </div>
+  {% endif %}
+  {% if site.newsletter.enabled and site.footer_fixed %}
+    {% include scripts/newsletter.liquid center=true %}
+  {% endif %}
+</article>

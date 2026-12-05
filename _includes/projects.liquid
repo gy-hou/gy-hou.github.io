@@ -1,35 +1,24 @@
-<div class="col">
-  <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-    <div class="card h-100 hoverable">
-      {% if project.img %}
-        {%
-          include figure.liquid
-          loading="eager"
-          path=project.img
-          sizes = "250px"
-          alt="project thumbnail"
-          class="card-img-top"
-        %}
-      {% endif %}
-      <div class="card-body">
-        <h2 class="card-title">{{ project.title }}</h2>
-        <p class="card-text">{{ project.description }}</p>
-        <div class="row ml-1 mr-1 p-0">
-          {% if project.github %}
-            <div class="github-icon">
-              <div class="icon" data-toggle="tooltip" title="Code Repository">
-                <a href="{{ project.github }}"><i class="fa-brands fa-github gh-icon"></i></a>
-              </div>
-              {% if project.github_stars %}
-                <span class="stars" data-toggle="tooltip" title="GitHub Stars">
-                  <i class="fa-solid fa-star"></i>
-                  <span id="{{ project.github_stars }}-stars"></span>
-                </span>
-              {% endif %}
-            </div>
-          {% endif %}
-        </div>
-      </div>
-    </div>
-  </a>
-</div>
+<li class="project-row{% if project.preview %} has-preview{% endif %}">
+  {% if project.preview %}
+    <figure class="project-preview">
+      <img
+        loading="lazy"
+        src="{{ project.preview | relative_url }}"
+        width="480"
+        height="300"
+        alt="{{ project.preview_alt.en | escape }}"
+        data-alt-en="{{ project.preview_alt.en | escape }}"
+        data-alt-zh="{{ project.preview_alt.zh | escape }}"
+      >
+    </figure>
+  {% endif %}
+  <div class="project-copy">
+    {% assign title_en = project.card_title | default: project.title %}
+    {% assign title_zh = project.card_title_zh | default: project.title_zh | default: title_en %}
+    <h3>
+      <a href="{{ project.url | relative_url }}">{% include bilingual.liquid en=title_en zh=title_zh %}</a>
+    </h3>
+    <p>{% include bilingual.liquid en=project.description zh=project.description_zh %}</p>
+    {% include project_links.liquid links=project.resources limit=2 details_url=project.url %}
+  </div>
+</li>

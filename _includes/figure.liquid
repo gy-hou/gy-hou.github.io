@@ -1,6 +1,7 @@
-{% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
-{% assign parts = include.path | split: '.' %}
-{% assign ext = parts.last %}
+{% assign original = include.url | default: include.path | relative_url %}
+{% if include.cache_bust and include.url == null %}
+  {% assign original = original | bust_file_cache %}
+{% endif %}
 
 <figure
   {% if include.slot %}
@@ -8,29 +9,27 @@
   {% endif %}
 >
   <picture>
-    <!-- Auto scaling with imagemagick -->
-    <!--
-      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
-      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
-    -->
-    {% if site.imagemagick.enabled %}
-      <source
-        class="responsive-img-srcset"
-        {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.tiff' or ext == '.gif' %}
-          srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{i}}w,{% endfor %}"
-          type="image/webp"
-        {% else %}
-          srcset="{{ include.path | relative_url }}"
+    {% if site.imagemagick.enabled and include.path and include.url == null %}
+      {% assign parts = include.path | split: '.' %}
+      {% assign extension = parts.last | downcase | prepend: '.' %}
+      {% if site.imagemagick.input_formats contains extension %}
+        {% assign stem = parts | pop | join: '.' | prepend: '/' | replace_first: '//', '/' %}
+        {% assign files = site.static_files | map: 'path' %}
+        {% assign candidates = '' | split: ',' %}
+        {% for width in site.imagemagick.widths %}
+          {% capture path %}{{ stem }}-{{ width }}.webp{% endcapture %}
+          {% if files contains path %}
+            {% capture candidate %}{{ path | relative_url }}{% if include.cache_bust %}?{{ original | split: '?' | last }}{% endif %} {{ width }}w{% endcapture %}
+            {% assign candidates = candidates | push: candidate %}
+          {% endif %}
+        {% endfor %}
+        {% if candidates.size > 0 %}
+          <source type="image/webp" srcset="{{ candidates | join: ', ' }}" sizes="{{ include.sizes | default: '95vw' | escape }}">
         {% endif %}
-        {% if include.sizes %}
-          sizes="{{include.sizes}}"
-        {% else %}
-          sizes="95vw"
-        {% endif %}
-      >
+      {% endif %}
     {% endif %}
     <img
-      src="{% if include.url %}{{ include.url }}{% elsif include.cache_bust %}{{ include.path | relative_url | bust_file_cache }}{% else %}{{ include.path | relative_url }}{% endif %}"
+      src="{{ original | escape }}"
       {% if include.class %}
         class="{{ include.class }}"
       {% endif %}
@@ -61,7 +60,11 @@
         "
       {% endif %}
       {% if include.alt %}
-        alt="{{ include.alt }}"
+        alt="{{ include.alt | escape }}"
+      {% endif %}
+      {% if include.alt_zh %}
+        data-alt-en="{{ include.alt | escape }}"
+        data-alt-zh="{{ include.alt_zh | escape }}"
       {% endif %}
       {% if include.title %}
         title="{{ include.title }}"
@@ -74,7 +77,9 @@
       {% elsif site.lazy_loading_images %}
         loading="lazy"
       {% endif %}
-      onerror="this.onerror=null; $('.responsive-img-srcset').remove();"
+      {% if candidates.size > 0 %}
+        onerror="this.onerror=null; this.parentElement.querySelector('source')?.remove();"
+      {% endif %}
     >
   </picture>
 

@@ -10,3 +10,7 @@ lighthouse_results/**
 _posts/2015-10-20-math.md
 _sass/font-awesome/*.scss
 _scripts/*.js
+_scripts/home-particles/vendor/
+_scripts/home-particles/particle-presets.mjs
+_scripts/home-particles/particle-source-lock.json
+assets/js/home-motion.js

@@ -1,4 +1,5 @@
 // create element for copy button in code blocks
+const copyIconsUrl = document.currentScript.dataset.iconsUrl;
 var codeBlocks = document.querySelectorAll("pre");
 codeBlocks.forEach(function (codeBlock) {
   if (
@@ -14,12 +15,14 @@ codeBlocks.forEach(function (codeBlock) {
     var copyButton = document.createElement("button");
     copyButton.className = "copy";
     copyButton.type = "button";
-    copyButton.ariaLabel = "Copy code to clipboard";
-    copyButton.innerText = "Copy";
-    copyButton.innerHTML = '<i class="fa-solid fa-clipboard"></i>';
+    copyButton.innerHTML =
+      `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${copyIconsUrl}#copy"></use></svg>` +
+      '<span class="sr-only" data-lang-only="en" lang="en">Copy code to clipboard</span>' +
+      '<span class="sr-only" data-lang-only="zh" lang="zh-CN">复制代码到剪贴板</span>';
+    const icon = copyButton.querySelector("use");
 
     // get code from code block and copy to clipboard
-    copyButton.addEventListener("click", function () {
+    copyButton.addEventListener("click", async function () {
       // check if code block has line numbers
       // i.e. `kramdown.syntax_highlighter_opts.block.line_numbers` set to true in _config.yml
       // or using `jekyll highlight` liquid tag with `linenos` option
@@ -31,14 +34,16 @@ codeBlocks.forEach(function (codeBlock) {
         // get code from code block when line numbers are not displayed
         var code = codeBlock.querySelector("code").innerText.trim();
       }
-      window.navigator.clipboard.writeText(code);
-      copyButton.innerText = "Copied";
-      copyButton.innerHTML = '<i class="fa-solid fa-clipboard-check"></i>';
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        return;
+      }
+      icon.setAttribute("href", `${copyIconsUrl}#check`);
       var waitFor = 3000;
 
       setTimeout(function () {
-        copyButton.innerText = "Copy";
-        copyButton.innerHTML = '<i class="fa-solid fa-clipboard"></i>';
+        icon.setAttribute("href", `${copyIconsUrl}#copy`);
       }, waitFor);
     });
 

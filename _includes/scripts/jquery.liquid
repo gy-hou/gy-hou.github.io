@@ -1,6 +1,3 @@
 <!-- jQuery -->
-<script
-  src="{{ site.third_party_libraries.jquery.url.js }}"
-  integrity="{{ site.third_party_libraries.jquery.integrity.js }}"
-  crossorigin="anonymous"
-></script>
+{% assign jquery_path = '/assets/js/jquery/jquery-' | append: site.third_party_libraries.jquery.version | append: '.min.js' %}
+<script src="{{ jquery_path | relative_url | bust_file_cache }}" integrity="{{ site.third_party_libraries.jquery.integrity.js }}"></script>

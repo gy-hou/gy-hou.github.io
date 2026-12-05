@@ -1,65 +1,33 @@
 ---
 layout: page
 title: Projects
+title_zh: 项目
 permalink: /projects/
-description: A collection of interesting projects.
+description: Workshop contributions, independent study projects, and tools, skills, and prompts for AI agents.
+description_zh: 学术工作坊、自主研修项目，以及面向 AI 智能体的工具、技能与提示词。
 nav: true
 nav_order: 3
-display_categories: [work, fun, agent-skills]
-horizontal: false
 ---
 
-<!-- pages/projects.md -->
 <div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
+{% if site.enable_project_categories %}
+  {% for section in site.data.project_sections %}
+    {% assign entries = site.projects | where: "category", section.id | sort: "importance" %}
+    {% if entries.size > 0 or site.preview_empty_projects %}
+      <section aria-labelledby="{{ section.id }}">
+        {% assign labels = site.data.homepage[section.id] %}
+        {% assign section_zh = labels.zh | default: section.title_zh %}
+        <h2 class="category" id="{{ section.id }}">{% include bilingual.liquid en=section.title zh=section_zh %}</h2>
+        {% if entries.size > 0 %}
+          {% include project_cards.liquid entries=entries %}
+        {% else %}
+          <p class="project-empty">{% include bilingual.liquid en='No projects published yet.' zh='暂无公开项目。' %}</p>
+        {% endif %}
+      </section>
+    {% endif %}
   {% endfor %}
-
 {% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
-    </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
+  {% assign entries = site.projects | sort: "importance" %}
+  {% include project_cards.liquid entries=entries %}
 {% endif %}
 </div>

@@ -1,6 +1,6 @@
 {% if site.search_enabled %}
   <script type="module" src="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"></script>
-  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="Type to start searching"></ninja-keys>
+  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons data-home-placeholder="site_search_placeholder" placeholder="Type to start searching"></ninja-keys>
   <script>
     let searchTheme = determineComputedTheme();
     const ninjaKeys = document.querySelector('ninja-keys');
@@ -25,13 +25,14 @@
     const ninja = document.querySelector('ninja-keys');
 
     // add the home and posts menu items
-    ninja.data = [
+    const searchEntries = [
       {%- for page in site.pages -%}
         {%- if page.permalink == '/' -%}{%- assign about_title = page.title | strip -%}{%- endif -%}
       {%- endfor -%}
       {
         id: "nav-{{ about_title | slugify }}",
-        title: "{{ about_title | truncatewords: 13 }}",
+        title: {{ site.data.homepage.nav_about.en | jsonify }},
+        titleZh: {{ site.data.homepage.nav_about.zh | jsonify }},
         section: "Navigation",
         handler: () => {
           window.location.href = "{{ '/' | relative_url }}";
@@ -63,7 +64,9 @@
               {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
               id: "nav-{{ title | slugify }}",
               title: "{{ title | truncatewords: 13 }}",
-              description: "{{ p.description | strip_html | strip_newlines | escape | strip }}",
+              description: {{ p.description | strip_html | strip | jsonify }},
+              titleZh: {{ p.title_zh | jsonify }},
+              descriptionZh: {{ p.description_zh | jsonify }},
               section: "Navigation",
               handler: () => {
                 window.location.href = "{{ url | relative_url }}";
@@ -79,11 +82,14 @@
           {% if post.redirect == blank %}
             title: "{{ title | truncatewords: 13 }}",
           {% elsif post.redirect contains '://' %}
-            title: '{{ title | truncatewords: 13 }} <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+            {% capture external_title %}{{ title | truncatewords: 13 }} {% include ui_icon.liquid name='external' %}{% endcapture %}
+            title: {{ external_title | strip_newlines | jsonify }},
           {% else %}
             title: "{{ title | truncatewords: 13 }}",
           {% endif %}
-          description: "{{ post.description | strip_html | strip_newlines | escape | strip }}",
+          description: {{ post.description | strip_html | strip | jsonify }},
+          titleZh: {{ post.title_zh | jsonify }},
+          descriptionZh: {{ post.description_zh | jsonify }},
           section: "Posts",
           handler: () => {
             {% if post.redirect == blank %}
@@ -106,8 +112,10 @@
                 {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
               {%- endif -%}
               id: "{{ collection.label }}-{{ title | slugify }}",
-              title: '{{ title | emojify | truncatewords: 13 }}',
-              description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
+              title: {{ title | emojify | truncatewords: 13 | jsonify }},
+              description: {{ item.description | strip_html | strip | jsonify }},
+              titleZh: {{ item.title_zh | jsonify }},
+              descriptionZh: {{ item.description_zh | jsonify }},
               section: "{{ collection.label | capitalize }}",
               {%- unless item.inline -%}
                 handler: () => {
@@ -122,7 +130,7 @@
         {%- if site.email -%}
           {
             id: 'socials-email',
-            title: 'Send email',
+            title: 'Send email', titleZh: '发送邮件',
             section: 'Socials',
             handler: () => {
               window.open("mailto:{{ site.email | encode_email }}", "_blank");
@@ -523,7 +531,7 @@
         {%- if site.rss_icon -%}
           {
             id: 'socials-rss',
-            title: 'RSS Feed',
+            title: 'RSS Feed', titleZh: 'RSS 订阅',
             section: 'Socials',
             handler: () => {
               window.open("{{ site.baseurl }}/feed.xml", "_blank");
@@ -547,7 +555,7 @@
       {%- if site.enable_darkmode -%}
         {
           id: 'light-theme',
-          title: 'Change theme to light',
+          title: 'Change theme to light', titleZh: '切换至浅色主题',
           description: 'Change the theme of the site to Light',
           section: 'Theme',
           handler: () => {
@@ -556,7 +564,7 @@
         },
         {
           id: 'dark-theme',
-          title: 'Change theme to dark',
+          title: 'Change theme to dark', titleZh: '切换至深色主题',
           description: 'Change the theme of the site to Dark',
           section: 'Theme',
           handler: () => {
@@ -565,7 +573,7 @@
         },
         {
           id: 'system-theme',
-          title: 'Use system default theme',
+          title: 'Use system default theme', titleZh: '跟随系统主题',
           description: 'Change the theme of the site to System Default',
           section: 'Theme',
           handler: () => {
@@ -574,6 +582,18 @@
         },
       {%- endif -%}
     ];
+    const searchSectionsZh = {Navigation: '导航', Dropdown: '导航', Posts: '博客', Projects: '项目', News: '动态', Theme: '主题', Socials: '联系方式'};
+    function translateSearch() {
+      const chinese = document.documentElement.lang.startsWith('zh');
+      ninja.data = searchEntries.map((item) => ({
+        ...item,
+        title: (chinese && item.titleZh) || item.title,
+        description: chinese ? (item.descriptionZh || (item.section === 'Theme' ? '' : item.description)) : item.description,
+        section: (chinese && searchSectionsZh[item.section]) || item.section,
+      }));
+    }
+    translateSearch();
+    document.addEventListener('site-language-change', translateSearch);
   </script>
   <script src="{{ '/assets/js/shortcut-key.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}

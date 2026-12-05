@@ -13,17 +13,19 @@ layout: default
   <div class="post">
     <header class="post-header">
       {% if page.type == 'categories' %}
-        <h1 class="post-title"><i class="fa-solid fa-tag fa-sm"></i> {{ page.title }}</h1>
-        <p class="post-description">an archive of {{ page.collection_name }} in this category</p>
+        <h1 class="post-title">{% include tag_label.liquid tag=page.title %}</h1>
+        <p class="post-description">{% include bilingual.liquid en='Posts in this category' zh='此分类下的文章' %}</p>
       {% elsif page.type == 'year' %}
-        <h1 class="post-title"><i class="fa-solid fa-calendar fa-sm"></i> {{ page.date | date: '%Y' }}</h1>
-        <p class="post-description">an archive of {{ page.collection_name }} from this year</p>
+        <h1 class="post-title">
+          {% include ui_icon.liquid name='calendar' %}
+          {{ page.date | date: '%Y' }}
+        </h1>
+        <p class="post-description">{% include bilingual.liquid en='Posts from this year' zh='本年度文章' %}</p>
       {% elsif page.type == 'tags' %}
         <h1 class="post-title">
-          <i class="fa-solid fa-hashtag fa-sm"></i>
           {% if page.url contains '/blog/' %}{% include tag_label.liquid tag=page.title %}{% else %}{{ page.title }}{% endif %}
         </h1>
-        <p class="post-description">an archive of {{ page.collection_name }} with this tag</p>
+        <p class="post-description">{% include bilingual.liquid en='Posts with this tag' zh='此标签下的文章' %}</p>
       {% endif %}
     </header>
 
@@ -32,14 +34,20 @@ layout: default
         <table class="table table-sm table-borderless">
           {% for document in page.documents %}
             <tr>
-              <th scope="row">{{ document.date | date: '%b %d, %Y' }}</th>
+              <th scope="row">{{ document.date | date: '%Y-%m-%d' }}</th>
               <td>
                 {% if document.redirect == blank %}
-                  <a class="post-link" href="{{ document.url | relative_url }}">{{ document.title }}</a>
+                  <a class="post-link" href="{{ document.url | relative_url }}">
+                    {%- include bilingual.liquid en=document.title zh=document.title_zh -%}
+                  </a>
                 {% elsif document.redirect contains '://' %}
-                  <a class="post-link" href="{{ document.redirect }}" target="_blank">{{ document.title }}</a>
+                  <a class="post-link" href="{{ document.redirect }}" target="_blank">
+                    {%- include bilingual.liquid en=document.title zh=document.title_zh -%}
+                  </a>
                 {% else %}
-                  <a class="post-link" href="{{ document.redirect | relative_url }}">{{ document.title }}</a>
+                  <a class="post-link" href="{{ document.redirect | relative_url }}">
+                    {%- include bilingual.liquid en=document.title zh=document.title_zh -%}
+                  </a>
                 {% endif %}
               </td>
             </tr>

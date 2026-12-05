@@ -1,0 +1,5 @@
+{%- if include.original == 'zh' -%}
+  {% include bilingual.liquid en='English summary · Chinese original' zh='中文原文' %}
+{%- else -%}
+  {% include bilingual.liquid en='Written in English' zh='中文摘要 · 英文原文' %}
+{%- endif -%}

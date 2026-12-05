@@ -1,8 +1,11 @@
 ---
 layout: post
 title: "From Novice to Advanced in OpenClaw: Skill Matrix Design and Custom Workflow Engineering"
+title_zh: 从入门到进阶：OpenClaw 技能矩阵与自定义工作流
+body_language: en
 date: 2026-04-04 10:00:00+0800
-description: A structured guide to memory architecture optimization, skill matrix validation, and domain-specific workflow engineering in OpenClaw.
+description: A guide to organising memory, testing skills, and connecting external tools in OpenClaw, with TrendR as a worked example of a research workflow.
+description_zh: 从整理记忆、验证技能，到接入 Obsidian 与 MCP 工具，本文以 TrendR 为例，说明如何在 OpenClaw 中搭建研究工作流。
 tags: AI workflow OpenClaw MCP systems
 categories: AI
 featured: false

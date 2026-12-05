@@ -11,3 +11,7 @@ assets/libs/
 node_modules/
 vendor
 .idea
+worker/.dev.vars*
+worker/.env*
+worker/.wrangler/
+!/_scripts/home-particles/vendor/
