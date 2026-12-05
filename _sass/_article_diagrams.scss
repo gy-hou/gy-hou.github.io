@@ -1,0 +1,311 @@
+// Live-text figures use their available article width, including inside a TOC layout.
+.article-diagram {
+  container-type: inline-size;
+  --diagram-ink: var(--global-theme-color);
+  --diagram-line: var(--global-text-color-light);
+  margin: 2rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.4rem;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  font: 400 max(16px, 1rem) / 1.45 var(--font-primary);
+  overflow-wrap: break-word;
+
+  figcaption {
+    margin: 0 0 1.3rem;
+    color: var(--diagram-ink);
+    font: 600 clamp(1.15rem, 3vw, 1.5rem) / 1.25 var(--font-primary);
+    text-align: start;
+  }
+
+  :is(dl, dd, ol, p) {
+    margin: 0;
+  }
+
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  :is(dt, strong) {
+    font-weight: 650;
+  }
+
+  :is(dd, li > span, .diagram-origin > span, .diagram-note, .diagram-branch) {
+    display: block;
+    color: var(--global-text-color-light);
+    font: 400 max(15px, 0.9375rem) / 1.45 var(--font-primary);
+  }
+
+  code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: max(15px, 0.9375rem);
+  }
+
+  .diagram-root {
+    display: block;
+    color: var(--diagram-ink);
+    font-size: max(17px, 1.075rem);
+  }
+}
+
+.diagram-execution {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem;
+
+  > div {
+    position: relative;
+    padding: 0.5rem 0 0.25rem;
+    border-top: 2px solid var(--diagram-ink);
+  }
+
+  > div + div::before {
+    content: "→";
+    position: absolute;
+    left: -1.7rem;
+    color: var(--diagram-ink);
+  }
+}
+
+.article-diagram .diagram-note {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0 0 0.8rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.diagram-tree {
+  padding-left: 1.25rem;
+
+  > div {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(9rem, 2fr) 3fr;
+    gap: 1rem;
+    padding: 0.45rem 0 0.45rem 1rem;
+    border-left: 1px solid var(--diagram-line);
+  }
+
+  > div::before {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    left: 0;
+    width: 0.7rem;
+    border-top: 1px solid var(--diagram-line);
+  }
+
+  > div:last-child {
+    border-color: transparent;
+  }
+
+  > div:last-child::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -1px;
+    height: 1.15rem;
+    border-left: 1px solid var(--diagram-line);
+  }
+}
+
+.diagram-origin {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--diagram-ink);
+  border-radius: 0.3rem;
+  text-align: center;
+}
+
+.diagram-paths {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.7rem;
+  padding-top: 1.55rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 0.8rem;
+    border-left: 1px solid var(--diagram-line);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0.8rem;
+    right: calc(25% - 0.425rem);
+    left: calc(25% - 0.425rem);
+    height: 0.65rem;
+    border: 1px solid var(--diagram-line);
+    border-bottom: 0;
+  }
+}
+
+.diagram-path {
+  min-width: 0;
+
+  > .diagram-root {
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--diagram-ink);
+  }
+}
+
+.diagram-steps li {
+  position: relative;
+  margin-left: 0.25rem;
+  padding: 0.6rem 0 0.25rem 1.2rem;
+  border-left: 1px solid var(--diagram-line);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 1.08rem;
+    left: -0.25rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--diagram-ink);
+  }
+}
+
+.article-diagram .diagram-branch {
+  margin-top: 0.45rem;
+  padding-left: 0.65rem;
+  border-left: 2px dotted var(--diagram-line);
+}
+
+.article-diagram .diagram-return {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  color: var(--diagram-ink);
+  font: 550 max(15px, 0.9375rem) / 1.45 var(--font-primary);
+
+  > span {
+    color: inherit;
+    font-size: 1.2rem;
+  }
+}
+
+.diagram-workflow {
+  counter-reset: workflow;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(8.25rem, 1fr) 2fr;
+    gap: 1rem;
+    min-height: 3rem;
+    margin-left: 0.8rem;
+    padding: 0 0 1rem 1.6rem;
+    border-left: 1px solid var(--diagram-line);
+    counter-increment: workflow;
+
+    &::before {
+      content: counter(workflow);
+      position: absolute;
+      top: 0;
+      left: -0.82rem;
+      display: grid;
+      place-items: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border: 1px solid var(--diagram-ink);
+      border-radius: 50%;
+      background: var(--global-card-bg-color);
+      color: var(--diagram-ink);
+      font: 600 max(15px, 0.875rem) / 1 var(--font-primary);
+    }
+
+    &:last-child {
+      min-height: 0;
+      padding-bottom: 0;
+      border-color: transparent;
+    }
+  }
+}
+
+.diagram-lifecycle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+
+  li {
+    position: relative;
+    padding-top: 0.45rem;
+    border-top: 2px solid var(--diagram-ink);
+  }
+
+  li + li::before {
+    content: "→";
+    position: absolute;
+    left: -1.35rem;
+    color: var(--diagram-ink);
+  }
+}
+
+@container (max-width: 32rem) {
+  .diagram-tree > div,
+  .diagram-workflow li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .diagram-tree {
+    padding-left: 0.4rem;
+  }
+
+  .diagram-paths {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-left: 0.4rem;
+    padding: 0.2rem 0 0 1rem;
+    border-left: 1px solid var(--diagram-line);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .diagram-path > .diagram-root {
+    position: relative;
+    margin-top: 0.5rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.75rem;
+      left: -1rem;
+      width: 0.7rem;
+      border-top: 1px solid var(--diagram-line);
+    }
+  }
+
+  .diagram-origin {
+    margin-left: 0;
+    text-align: start;
+  }
+
+  .diagram-lifecycle {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+
+    li + li::before {
+      content: "↓";
+      top: -1.45rem;
+      left: 0;
+    }
+  }
+}

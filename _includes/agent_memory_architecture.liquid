@@ -1,0 +1,33 @@
+<figure class="article-diagram" lang="en">
+  <figcaption>Where memory fits in the agent runtime</figcaption>
+  <dl class="diagram-execution" aria-label="Task execution">
+    <div>
+      <dt>Planner</dt>
+      <dd>Splits work into tasks and assigns them.</dd>
+    </div>
+    <div>
+      <dt>Workers</dt>
+      <dd>Call tools and update task state.</dd>
+    </div>
+  </dl>
+  <p class="diagram-note">The scheduler or a remote command can trigger work. Permissions govern tool use and sharing.</p>
+  <strong class="diagram-root">Memory system</strong>
+  <dl class="diagram-tree" aria-label="Memory subsystems">
+    <div>
+      <dt>Context and recall</dt>
+      <dd>Select relevant notes and load them into working context.</dd>
+    </div>
+    <div>
+      <dt>Extraction and maintenance</dt>
+      <dd>Save reusable decisions. Dream merges duplicates and prunes stale entries.</dd>
+    </div>
+    <div>
+      <dt>Compaction and persistence</dt>
+      <dd>Summarize long sessions. Keep durable notes in the memory directory.</dd>
+    </div>
+    <div>
+      <dt>User controls</dt>
+      <dd><code>/compact</code> condenses the session. <code>/memory</code> opens saved notes.</dd>
+    </div>
+  </dl>
+</figure>

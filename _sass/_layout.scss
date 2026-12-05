@@ -89,6 +89,33 @@ html:not(:lang(zh)) [data-lang-only="zh"] {
   margin-bottom: 1rem;
 }
 
+.article-contents {
+  margin-block: 1.5rem 2rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--global-divider-color);
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font: 600 1rem / 1.4 var(--font-primary);
+  }
+
+  ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.125rem;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  ~ .reading-prose :is(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
 [role="main"]:has(.post-original:not([open])) {
   .col-sm-3:has(> #toc-sidebar) {
     display: none;

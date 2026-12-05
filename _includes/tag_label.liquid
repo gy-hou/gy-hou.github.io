@@ -3,5 +3,7 @@
   {{- include.tag | slice: 0 | upcase -}}
   {{- include.tag | slice: 1, include.tag.size -}}
 {%- endcapture -%}
-{%- assign tag_zh = site.data.blog_labels[tag_key] -%}
+{%- unless include.original_only -%}
+  {%- assign tag_zh = site.data.blog_labels[tag_key] -%}
+{%- endunless -%}
 {%- include bilingual.liquid en=tag_en zh=tag_zh -%}

@@ -2,6 +2,11 @@
 layout: default
 ---
 {% assign year = page.date | date: '%Y' %}
+{% unless page.original_only %}
+  {% assign show_language_disclosure = page.body_language %}
+  {% assign translated_title = page.title_zh %}
+  {% assign translated_description = page.description_zh %}
+{% endunless %}
 
 {% if page._styles %}
   <!-- Page/Post style -->
@@ -10,9 +15,14 @@ layout: default
   </style>
 {% endif %}
 
-<div class="post">
+<div
+  class="post"
+  {% if page.original_only %}
+    lang="{{ page.body_language }}"
+  {% endif %}
+>
   <header class="post-header">
-    <h1 class="post-title">{% include bilingual.liquid en=page.title zh=page.title_zh %}</h1>
+    <h1 class="post-title">{% include bilingual.liquid en=page.title zh=translated_title %}</h1>
     <p class="post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
       {% if page.author -%}
@@ -31,14 +41,14 @@ layout: default
       {% if page.tags.size > 0 %}
         &nbsp; &middot; &nbsp;
         {% for tag in page.tags %}
-          {% include tag_label.liquid tag=tag %}
+          {% include tag_label.liquid tag=tag original_only=page.original_only %}
           {% unless forloop.last %}&nbsp;{% endunless %}
         {% endfor %}
       {% endif %}
       {% if page.categories.size > 0 %}
         &nbsp; &middot; &nbsp;
         {% for category in page.categories %}
-          {% include tag_label.liquid tag=category %}
+          {% include tag_label.liquid tag=category original_only=page.original_only %}
           {% unless forloop.last %}&nbsp;{% endunless %}
         {% endfor %}
       {% endif %}
@@ -46,9 +56,9 @@ layout: default
   </header>
 
   {% if page.description %}
-    <p class="post-description">{% include bilingual.liquid en=page.description zh=page.description_zh %}</p>
+    <p class="post-description">{% include bilingual.liquid en=page.description zh=translated_description %}</p>
   {% endif %}
-  {% if page.body_language %}
+  {% if show_language_disclosure %}
     <details class="post-original" data-original-language="{{ page.body_language }}" open>
       <summary>{% include article_language.liquid original=page.body_language %}</summary>
   {% endif %}
@@ -59,16 +69,16 @@ layout: default
     {% endif %}
   >
     {% if page.toc and page.toc.beginning %}
-      <div id="table-of-contents">
+      <nav id="table-of-contents" class="article-contents" aria-labelledby="article-contents-heading">
+        <h2 id="article-contents-heading">Contents</h2>
         {% toc %}
-      </div>
-      <hr>
+      </nav>
     {% endif %}
     <div id="markdown-content" class="reading-prose">
       {{ content }}
     </div>
   </article>
-  {% if page.body_language %}</details>{% endif %}
+  {% if show_language_disclosure %}</details>{% endif %}
 
   {% if page.citation %}
     {% include citation.liquid %}

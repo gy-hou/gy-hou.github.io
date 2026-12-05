@@ -1,6 +1,6 @@
 /**
- * Guangyu Hou — approved A and experimental B particle presets.
- * Captured from the React Bits live preview on 2026-12-06.
+ * The public V4 particle field and the local A/B comparison presets.
+ * A and B were captured from the React Bits live preview on 2026-12-06.
  * The renderer is supplied separately by the pinned official source.
  * Use particle-source-lock.json for the source URL and checksums.
  *
@@ -8,7 +8,7 @@
  * Keep the official lightMode color transform.
  */
 
-export const DEFAULT_PARTICLE_VARIANT = "A";
+export const DEFAULT_PARTICLE_VARIANT = "V4";
 
 export const COMMON_PARTICLE_PROPS = Object.freeze({
   particleCount: 200,
@@ -61,7 +61,15 @@ const B = Object.freeze({
   particleHoverFactor: 0.2,
 });
 
-export const PARTICLE_PRESETS = Object.freeze({ A, B });
+const V4 = Object.freeze({
+  ...A,
+  particleCount: 120,
+  particleBaseSize: 42,
+  connectionDistance: 175,
+  opacity: 0.55,
+});
+
+export const PARTICLE_PRESETS = Object.freeze({ V4, A, B });
 
 export const PARTICLE_PREVIEW_URLS = Object.freeze({
   A: "https://www.reactbits.dev/backgrounds/particles?moveParticlesOnHover=false&clickBurst=false&intro=false&lightMode=true&particleBaseSize=25&glow=0&twinkle=0&connections=true&speed=0.08",
@@ -70,14 +78,14 @@ export const PARTICLE_PREVIEW_URLS = Object.freeze({
 
 /**
  * Return fresh props without mutating the frozen baseline.
- * "off" is a view mode: render no background, not a third particle preset.
+ * "off" disables the local preview.
  * The local toolbar should keep the same Particles instance for A/B.
  */
 export function getParticlePreset(variant = DEFAULT_PARTICLE_VARIANT) {
   const key = String(variant).toUpperCase();
   if (key === "OFF") return null;
   if (!Object.prototype.hasOwnProperty.call(PARTICLE_PRESETS, key)) {
-    throw new RangeError("Particle variant must be A, B, or off.");
+    throw new RangeError("Particle variant must be V4, A, B, or off.");
   }
   const preset = PARTICLE_PRESETS[key];
   return { ...preset, particleColors: [...preset.particleColors] };

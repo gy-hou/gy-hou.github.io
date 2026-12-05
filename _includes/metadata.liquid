@@ -31,7 +31,8 @@
   {% assign year = page.date | date: '%Y' %}
   {% assign page_heading = page.title | default: year %}
   {% if page_heading != blank %}
-    {% assign chinese_heading = page.title_zh | default: page_heading %}
+    {% assign chinese_heading = page_heading %}
+    {% unless page.original_only %}{% assign chinese_heading = page.title_zh | default: page_heading %}{% endunless %}
     {% capture english_page_title %}{{ page_heading }} | {{ title }}{% endcapture %}
     {% capture chinese_site_title %}{{ chinese_heading }} | {{ chinese_site_title }}{% endcapture %}
   {% endif %}

@@ -26,7 +26,7 @@ body {
   overflow: hidden;
   pointer-events: none;
 
-  .particles-container {
+  .motion-gutter {
     position: absolute;
     // A viewport-height scene spreads the approved field too thin on tall screens.
     top: 50%;
@@ -46,6 +46,13 @@ body {
     right: 0;
     width: var(--right-width);
     mask-image: linear-gradient(to left, black max(50%, calc(100% - 72px)), transparent), var(--fade-ends);
+  }
+
+  .particles-container,
+  .motion-structure,
+  .motion-center {
+    position: absolute;
+    inset: 0;
   }
 }
 

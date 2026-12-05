@@ -13,7 +13,11 @@ npm run build:particles
 bundle exec jekyll serve --host 127.0.0.1 --port 4817
 ```
 
-Open the [local homepage](http://127.0.0.1:4817/). To compare the particle backgrounds, open [A](http://127.0.0.1:4817/?particlePreview=1&bg=A), [B](http://127.0.0.1:4817/?particlePreview=1&bg=B) or [off](http://127.0.0.1:4817/?particlePreview=1&bg=off). Use the local toolbar to switch or pause in place. All reading pages use the same fixed background. Each side shows 100 particles while scrolling if at least 24px remains between the outer inset and the 24px buffer around the reading column. Narrow screens with insufficient space omit the decoration. The pause setting carries across pages. The default is `DEFAULT_PARTICLE_VARIANT` in [the presets](_scripts/home-particles/particle-presets.mjs). Run `npm run build:particles` after editing the particle sources. The build verifies the vendored component, CSS and license against [the source lock](_scripts/home-particles/particle-source-lock.json).
+Open the [local homepage](http://127.0.0.1:4817/). Reading pages use V4 by default. It places up to 18 floating dots in clear space around the content, or eight on phones. On wider screens, it adds particles to the margins and evolving shapes wherever a margin is at least 140px wide. The pause control works on phones and desktops and remembers the choice across pages. Readers who prefer reduced motion see a static background.
+
+To compare backgrounds locally, open the [preview toolbar](http://127.0.0.1:4817/?particlePreview=1). Select V4, A, B or off. Internal reading links carry that selection during the comparison. Normal site navigation uses clean URLs.
+
+Edit the default and particle settings in [the presets](_scripts/home-particles/particle-presets.mjs). Run `npm run build:particles` after editing the particle sources. The build verifies the vendored component, CSS and license against [the source lock](_scripts/home-particles/particle-source-lock.json).
 
 To review empty project sections, create a temporary YAML file outside the repository containing `preview_empty_projects: true` and append `--config _config.yml,/path/to/preview.yml` to the serve command.
 

@@ -109,6 +109,9 @@ resume_motion:
 particle_preview:
   en: Particle preview
   zh: 粒子背景预览
+particle_v4:
+  en: V4 · Structures
+  zh: V4 结构层
 particle_a:
   en: A · Original
   zh: A 原版
