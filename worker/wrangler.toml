@@ -1,4 +1,0 @@
-# Deployed by pasting src/index.js into the Cloudflare dashboard; all settings live in that file.
-name = "academic-ai-chat"
-main = "src/index.js"
-compatibility_date = "2024-01-01"

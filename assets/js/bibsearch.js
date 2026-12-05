@@ -1,70 +1,52 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
-document.addEventListener("DOMContentLoaded", function () {
-  // actual bibsearch logic
-  const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+document.addEventListener("DOMContentLoaded", () => {
+  const field = document.getElementById("bibsearch");
+  const empty = document.getElementById("bibsearch-empty");
+  const normalize = (text) => text.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 
-    // highlight-search-term
-    if (CSS.highlights) {
-      const nonMatchingElements = highlightSearchTerm({ search: searchTerm, selector: ".bibliography > li" });
-      if (nonMatchingElements == null) {
-        return;
-      }
-      nonMatchingElements.forEach((element) => {
-        element.classList.add("unloaded");
-      });
-    } else {
-      // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
-        const text = element.innerText.toLowerCase();
-        if (text.indexOf(searchTerm) == -1) {
-          element.classList.add("unloaded");
-        }
-      });
-    }
-
-    document.querySelectorAll("h2.bibliography").forEach(function (element) {
-      let iterator = element.nextElementSibling; // get next sibling element after h2, which can be h3 or ol
-      let hideFirstGroupingElement = true;
-      // iterate until next group element (h2), which is already selected by the querySelectorAll(-).forEach(-)
-      while (iterator && iterator.tagName !== "H2") {
-        if (iterator.tagName === "OL") {
-          const ol = iterator;
-          const unloadedSiblings = ol.querySelectorAll(":scope > li.unloaded");
-          const totalSiblings = ol.querySelectorAll(":scope > li");
-
-          if (unloadedSiblings.length === totalSiblings.length) {
-            ol.previousElementSibling.classList.add("unloaded"); // Add the '.unloaded' class to the previous grouping element (e.g. year)
-            ol.classList.add("unloaded"); // Add the '.unloaded' class to the OL itself
-          } else {
-            hideFirstGroupingElement = false; // there is at least some visible entry, don't hide the first grouping element
-          }
-        }
-        iterator = iterator.nextElementSibling;
-      }
-      // Add unloaded class to first grouping element (e.g. year) if no item left in this group
-      if (hideFirstGroupingElement) {
-        element.classList.add("unloaded");
-      }
-    });
-  };
-
-  const updateInputField = () => {
-    const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
-  };
-
-  // Sensitive search. Only start searching if there's been no input for 300 ms
-  let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
-    clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+  const groups = Array.from(document.querySelectorAll(".paper-list > ol.bibliography"), (list) => {
+    const heading = list.previousElementSibling;
+    const year = heading?.matches("h2.bibliography") ? heading : null;
+    const items = Array.from(list.children, (item) => ({
+      item,
+      // Include both languages even when the reader is looking at one of them.
+      text: normalize((year?.textContent ?? "") + " " + item.textContent),
+    }));
+    return { list, year, items };
   });
 
-  window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
+  const filter = (query) => {
+    const term = normalize(query);
+    const words = term.split(" ");
+    if (window.CSS?.highlights) highlightSearchTerm({ search: term, selector: ".paper-list li" });
+    let anyMatch = false;
+    for (const { list, year, items } of groups) {
+      let groupMatches = false;
+      for (const { item, text } of items) {
+        const visible = words.every((word) => text.includes(word));
+        item.classList.toggle("unloaded", !visible);
+        if (visible) groupMatches = true;
+      }
+      list.classList.toggle("unloaded", !groupMatches);
+      year?.classList.toggle("unloaded", !groupMatches);
+      if (groupMatches) anyMatch = true;
+    }
+    empty.hidden = !term || anyMatch;
+  };
 
-  updateInputField(); // Update filter when page loads
+  const readFragment = () => {
+    let fragment = location.hash.slice(1);
+    try {
+      fragment = decodeURIComponent(fragment);
+    } catch {
+      // A literal percent sign is also a valid search term.
+    }
+    field.value = document.getElementById(fragment) ? "" : fragment;
+    filter(field.value);
+  };
+
+  field.addEventListener("input", () => filter(field.value));
+  window.addEventListener("hashchange", readFragment);
+  readFragment();
 });

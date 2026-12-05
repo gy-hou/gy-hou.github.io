@@ -6,19 +6,19 @@ Purpose: the AI assistant's only source of personal facts about Guangyu Hou. The
 
 - Name: Guangyu Hou (Chinese name: 侯光宇; English name: Lucas, also written "Lucas Hou").
 - Homepage: https://gy-hou.github.io
-- Headline: Economic Behaviour and Strategic Interaction of LLM-based Multi-Agent Systems.
+- Headline: Computer Science & Finance.
 
 ## About (homepage text)
 
-I am a researcher with graduate training in computer science at the University of Sydney and a Master of Finance from the University of Science and Technology of China. My research examines how LLM-based agents make economic decisions and interact strategically in multi-agent environments.
+My research interests lie broadly in LLM-based agents and multi-agent systems. I am currently exploring how agents reason, make decisions, and interact in complex environments, particularly in economic and financial settings.
+
+My academic background spans computer science at the University of Sydney and finance at the University of Science and Technology of China (USTC).
 
 ## Research focus
 
-Economic Behaviour and Strategic Interaction of LLM-based Multi-Agent Systems.
+I welcome research collaborations on agents and AI for finance. Topics I’m interested in exploring include financial NLP, machine learning for financial problems, and reinforcement learning for decision-making. I’d be happy to exchange ideas or start with a focused research question, a shared task, or a small exploratory project.
 
-I bring economic models and computational methods together to study decision-making, interaction, and games among LLM-based agents.
-
-The homepage summarises Agentic Economics as “Economics × LLM-based Multi-Agent Systems”, with four themes: Negotiation, Loyalty, Swarm, and Markets. The underlying research interests are:
+Specific research interests include:
 
 - Economics & Finance: game theory (strategic choices and equilibria); utility functions (preferences, payoffs, and trade-offs); information asymmetry (private information, beliefs, and signals); incentive mechanisms (rules, contracts, and reward design).
 - Computer Science: large language models (reasoning, communication, and tool use); multi-agent systems (agent architectures and interaction protocols); reinforcement learning (learning policies from rewards and feedback); algorithms (search, planning, and optimisation).
@@ -34,37 +34,56 @@ These are research interests and questions, not claims of completed experiments 
 
 - Master of Computer Science, University of Sydney
 - Master of Finance, University of Science and Technology of China
-- B.Sc (Economic & Management Information System)
+- B.Sc (Economic & Management Information System). Chinese field wording: 经济学，管理信息系统。
 
 ## Publications (3 listed: https://gy-hou.github.io/publications/)
 
-1. Guangyu Hou (侯光宇), Khanh Chi Giang, Huaduo Li. "Which Strategy Changes Matter? Evaluating Execution and Payoffs in GLEE Agent Development." NeurIPS 2026 IAB Workshop, GLEE Competition Track, 2026. Accepted for publication in PMLR; not listed as already published in the proceedings.
-2. Zhiying Liu (刘志迎), Guangyu Hou (侯光宇), Hongfang Mo (莫鸿芳). "Research on Influencing Factors of Subsidy Thresholds for Public Sector Funds." Review of Investment Studies, 40(9), 2021. CSSCI.
-3. Guangyu Hou (侯光宇). "Problems and Countermeasures of Sector-Specific Investment Funds in China's New Economic Phase." Journal of Regional Financial Research, (2), 2020.
+Use the author's English titles and romanized author names in English.
+
+1. Guangyu Hou, Khanh Chi Giang, Huaduo Li. "Which Strategy Changes Matter? Evaluating Execution and Payoffs in GLEE Agent Development." NeurIPS 2026 IAB Workshop, GLEE Competition Track, 2026. Accepted for publication in PMLR; not listed as already published in the proceedings.
+2. Zhiying Liu, Guangyu Hou, Hongfang Mo. "Research on Influencing Factors of Subsidy Thresholds for Public Sector Funds." Review of Investment Studies, 40(9), 2021, pp. 15–26. CSSCI.
+3. Guangyu Hou. "Problems and Countermeasures of Sector-Specific Investment Funds in China's New Economic Phase." Journal of Regional Financial Research, (2), 2020, pp. 79–84.
+
+The two Chinese journal articles have the following citations in their original language:
+
+- 刘志迎、侯光宇、莫鸿芳，《政府引导基金补贴阈限的影响因素研究——基于融资约束视角的分析》，《投资研究》，2021，40(9)，15–26。
+- 侯光宇，《新常态下产业投资基金存在的问题及对策》，《区域金融研究》，2020 年第 2 期，79–84。
 
 The GLEE paper has an official competition paper page: https://glee-competition.com/papers/2026/38, and a public OpenReview page: https://openreview.net/forum?id=ILmFfE0ZkH. Offer these links for the official paper page and OpenReview record, respectively. The author camera-ready manuscript (17 November 2026) is also available as a 13-page PDF: https://gy-hou.github.io/assets/pdf/hou2026-glee-camera-ready.pdf. GitHub copy: https://github.com/gy-hou/gy-hou.github.io/blob/main/assets/pdf/hou2026-glee-camera-ready.pdf. Offer the direct PDF link to readers and other agents requesting the full paper. This is the author manuscript, shared ahead of PMLR proceedings publication; a PMLR proceedings link is not yet listed.
 
 ## Projects (https://gy-hou.github.io/projects/)
 
+### Workshops
+
 - GLEE Agent Competition: co-developed bargaining, negotiation, and persuasion agents for the NeurIPS 2026 IAB Workshop GLEE Competition. lucas-agent4 ranked 27th on the final agent leaderboard. Evaluated agent execution and payoffs across 430,964 matches and 4.31 million decisions, leading to the first-author paper listed above. Project: https://gy-hou.github.io/projects/glee-agent/. Official competition website: https://glee-competition.com/
-- WAIC 2026 Agent Skill Competition: developed One-click Knowledge Base Skill, a reusable skill for AI agents, for the WAIC FutureTech OPC Independent Pioneer Challenge. Placed 4th in the Agent Skill contest. This ranking applies to the Agent Skill contest, not the whole WAIC event. https://gy-hou.github.io/projects/waic-agent-skill/
+
+### Independent Study
+
+Independent Study pairs a self-directed course with a project. Its first public project is pending.
+
+### Research & Agent Projects
+
 - TrendR: Trend Research. Automated literature review, platform trend monitoring, and Obsidian knowledge management. https://gy-hou.github.io/projects/trendr/
 - OpenResource Wiki: an open-source knowledge base for AI tools, prompts, and agent skills, shared via Xiaohongshu and GitHub. https://gy-hou.github.io/projects/openresource-wiki/
-- learn-english skill for agents: a prompt-engineered framework for vocabulary memorization, sentence analysis, and collaborative corpus building. https://gy-hou.github.io/projects/learn-english-skill-for-agents/
+- WAIC 2026 Agent Skill Competition: developed One-click Knowledge Base Skill, a reusable skill for AI agents, for the WAIC FutureTech OPC Independent Pioneer Challenge. Placed 4th in the Agent Skill contest. This ranking applies to the Agent Skill contest, not the whole WAIC event. https://gy-hou.github.io/projects/waic-agent-skill/
+- learn-english skill for agents: a workflow for vocabulary mnemonics, sentence analysis, and bilingual explanations. The earlier Mr.G prompt protocol and the packaged learn-eng skill are separate artifacts. Packaged skill: https://github.com/gy-hou/learn-eng-skill. https://gy-hou.github.io/projects/learn-english-skill-for-agents/
 
 ## Blog (https://gy-hou.github.io/blog/)
 
 - 2026-04-04: "From Novice to Advanced in OpenClaw: Skill Matrix Design and Custom Workflow Engineering". A structured guide to memory architecture optimization, skill matrix validation, and domain-specific workflow engineering in OpenClaw. https://gy-hou.github.io/blog/2026/openclaw-advanced/
-- 2025-07-11: "Stablecoins -- A comprimize between Cryptocurrency and Official Currency". Why stablecoins became viral. https://gy-hou.github.io/blog/2025/Stablecoin/
+- 2025-07-11: "Stablecoins — A Compromise Between Cryptocurrency and Official Currency". An English article on reserve backing, issuer credibility, payments and decentralised finance. https://gy-hou.github.io/blog/2025/Stablecoin/
 
 ## News
 
-- 2026-04-08: Redesigned the academic homepage with a clearer research focus on RL, ML, and NLP in financial markets.
+- 2026-12-08: Guangyu will be attending NeurIPS 2026 in Sydney and welcomes discussions and potential research collaborations.
 
 ## Contact
 
-- Email: houguangyu@ustc.edu
+- Personal email and research collaborations: houguangyu@ustc.edu
+- Assistant agent Gary: garyofhou@gmail.com
 - GitHub: https://github.com/gy-hou
+- Rednote (小红书): https://www.rednote.com/user/profile/620828cf000000000202529c
+- X: https://x.com/lucas_xmind
 
 ## Personal facts not on the site: say "not listed on the site", never guess
 
@@ -88,4 +107,6 @@ The assistant reads this log too, so entries must not name facts that are no lon
 - 2026-11-17: added the WAIC 2026 Agent Skill Competition project and its 4th-place result.
 - 2026-11-23: added the public OpenReview link for the GLEE paper.
 - 2026-11-23: added the official GLEE competition paper page.
-- 2026-11-26: updated the research focus and added the Agentic Economics framework with four research areas.
+- 2026-11-26: updated the research interests.
+- 2026-12-04: grouped the Projects index by workshop participation, independent study, and research and agent projects.
+- 2026-12-06: synced the bilingual homepage introduction, research collaboration invitation and contact address for Gary.
