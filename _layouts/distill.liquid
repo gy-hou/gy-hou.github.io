@@ -100,7 +100,10 @@
             </nav>
           </d-contents>
         {% endif %}
+        {% comment %}HtmlCompressor's skip markers preserve author-written whitespace in Distill code blocks.{% endcomment %}
+        {% raw %}<!-- {{{ -->{% endraw %}
         {{ content }}
+        <!-- }}} -->
       </d-article>
 
       <d-appendix>
