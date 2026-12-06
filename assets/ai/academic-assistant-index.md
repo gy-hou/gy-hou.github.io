@@ -34,7 +34,7 @@ These are research interests and questions, not claims of completed experiments 
 
 - Master of Computer Science, University of Sydney
 - Master of Finance, University of Science and Technology of China
-- B.Sc (Economic & Management Information System). Chinese field wording: 经济学，管理信息系统。
+- B.Sc. (Economics & Management Information Systems). Chinese field wording: 经济学，管理信息系统。
 
 ## Publications (3 listed: https://gy-hou.github.io/publications/)
 
@@ -70,7 +70,8 @@ Independent Study pairs a self-directed course with a project. Its first public 
 
 ## Blog (https://gy-hou.github.io/blog/)
 
-- 2026-04-04: "From Novice to Advanced in OpenClaw: Skill Matrix Design and Custom Workflow Engineering". A structured guide to memory architecture optimization, skill matrix validation, and domain-specific workflow engineering in OpenClaw. https://gy-hou.github.io/blog/2026/openclaw-advanced/
+- 2026-04-07: "Where Agent Memory Systems Are Headed". How an agent carries decisions between sessions, revises stale notes, and hands work to another agent. https://gy-hou.github.io/blog/2026/agent-memory-systems/
+- 2026-03-04: "Building a Skill Matrix and a Research Workflow in OpenClaw". A worked example of organising workspace memory and verifying literature-search results. https://gy-hou.github.io/blog/2026/openclaw-advanced/
 - 2025-07-11: "Stablecoins — A Compromise Between Cryptocurrency and Official Currency". An English article on reserve backing, issuer credibility, payments and decentralised finance. https://gy-hou.github.io/blog/2025/Stablecoin/
 
 ## News

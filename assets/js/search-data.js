@@ -30,10 +30,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
-        },{id: "news-i-will-be-attending-neurips-2026-in-sydney-and-welcome-discussions-and-potential-research-collaborations",
-          title: 'I will be attending NeurIPS 2026 in Sydney and welcome discussions and potential...',
+        },{id: "inline_news-neurips-2026-in-sydney",
+          title: 'NeurIPS 2026 in Sydney',
           description: "",
-          section: "News",},{id: "projects-glee-agent-competition",
+          section: "Inline_news",handler: () => {
+              window.location.href = "/inline_news/neurips-sydney-2026/";
+            },},{id: "projects-glee-agent-competition",
           title: 'GLEE Agent Competition',
           description: "Bargaining agents for the GLEE Competition at the NeurIPS 2026 IAB Workshop.",
           section: "Projects",handler: () => {
