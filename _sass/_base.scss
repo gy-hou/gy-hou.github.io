@@ -1570,6 +1570,10 @@ ninja-keys::part(ninja-input-wrapper) {
 
 // The announcement text uses the same reading style as the collaboration invitation.
 .news .table {
+  tr[id] {
+    scroll-margin-top: 5rem;
+  }
+
   border-block: 1px solid var(--global-divider-color);
   margin-bottom: 0;
 

@@ -1,1 +1,2 @@
-<span data-home-text="{{ include.key | escape }}">{{ site.data.homepage[include.key].en | escape }}</span>
+{%- assign label = site.data.homepage[include.key] -%}
+<span data-home-text="{{ include.key | escape }}">{% include bilingual.liquid en=label.en zh=label.zh %}</span>

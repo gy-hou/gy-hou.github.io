@@ -13,7 +13,8 @@
     }
   }
   const publicEmail = config.publicEmail;
-  const siteKey = config.turnstileSiteKey;
+  const siteKey = config.turnstileSiteKey?.trim();
+  const contactEnabled = Boolean(workerUrl && siteKey);
   const messages = [];
   let lastQuestion = "";
   let opener;
@@ -28,10 +29,15 @@
     ask: ["Ask about Guangyu", "了解侯光宇"],
     contact: ["Leave a message", "留言联系"],
     modes: ["Assistant mode", "助手模式"],
-    welcome: [
-      "Hi, I’m Guangyu’s AI assistant. I can help you explore his background, research and projects, or leave him a message.",
-      "你好，我是侯光宇的 AI 助手。你可以向我了解他的背景、研究与项目，也可以在这里给他留言。",
-    ],
+    welcome: contactEnabled
+      ? [
+          "Hi, I’m Guangyu’s AI assistant. I can help you explore his background, research and projects, or leave him a message.",
+          "你好，我是侯光宇的 AI 助手。你可以向我了解他的背景、研究与项目，也可以在这里给他留言。",
+        ]
+      : [
+          "Hi, I’m Guangyu’s AI assistant. I can help you explore his background, research and projects.",
+          "你好，我是侯光宇的 AI 助手。你可以向我了解他的背景、研究与项目。",
+        ],
     question: ["Ask a question…", "输入你的问题…"],
     send: ["Send", "发送"],
     thinking: ["Thinking…", "思考中…"],
@@ -115,6 +121,7 @@
   const retryVerify = el("ai-verify-retry");
   const publicLink = el("ai-public-email");
   el("ai-chat-preview").hidden = !(localPage && config.preview === "true");
+  el("ai-chat-modes").hidden = !contactEnabled;
   publicLink.textContent = publicEmail;
   publicLink.href = "mailto:" + publicEmail;
 
@@ -138,7 +145,7 @@
   new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   function updateDraftButton() {
-    draftButton.hidden = !(input.value.trim() || lastQuestion);
+    draftButton.hidden = !contactEnabled || !(input.value.trim() || lastQuestion);
     setText(draftButton, message.value ? "reviewDraft" : "draft");
   }
   function openMode(contact, trigger) {
@@ -166,12 +173,21 @@
     (opener || launcher).focus();
   }
   launcher.onclick = () => openMode(false, launcher);
-  document.querySelectorAll("[data-open-contact]").forEach((trigger) => {
-    trigger.onclick = (event) => {
-      event.preventDefault();
-      openMode(true, trigger);
+  if (contactEnabled) {
+    document.querySelectorAll("[data-open-contact]").forEach((trigger) => {
+      trigger.onclick = (event) => {
+        event.preventDefault();
+        openMode(true, trigger);
+      };
+    });
+    el("ai-ask-mode").onclick = () => openMode(false);
+    el("ai-contact-mode").onclick = () => openMode(true);
+    draftButton.onclick = () => {
+      if (!message.value && !message.readOnly) message.value = input.value.trim() ? input.value : lastQuestion;
+      openMode(true);
+      message.focus();
     };
-  });
+  }
   el("ai-chat-close").onclick = close;
   // Disabling a focused send button can move keyboard events to the page body.
   let lastFocusInPanel = false;
@@ -184,13 +200,6 @@
     event.preventDefault();
     close();
   });
-  el("ai-ask-mode").onclick = () => openMode(false);
-  el("ai-contact-mode").onclick = () => openMode(true);
-  draftButton.onclick = () => {
-    if (!message.value && !message.readOnly) message.value = input.value.trim() ? input.value : lastQuestion;
-    openMode(true);
-    message.focus();
-  };
   input.oninput = updateDraftButton;
   input.onkeydown = (event) => {
     if (event.key === "Enter" && !event.isComposing && !event.shiftKey) {
@@ -289,10 +298,6 @@
     }
   }
   function prepareVerification() {
-    if (!workerUrl || !siteKey) {
-      setText(status, "unavailable");
-      return;
-    }
     if (challengeLoading || challengeId != null) return;
     setText(verifyStatus, "verifying");
     retryVerify.hidden = true;

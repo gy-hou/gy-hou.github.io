@@ -108,6 +108,11 @@
 .project-notes {
   margin-top: 1.5rem;
 
+  .reading-prose :is(p, li) a[href] {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
   summary {
     padding-block: 0.6rem;
     color: var(--global-theme-color);

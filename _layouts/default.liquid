@@ -2,10 +2,6 @@
 <html lang="{{ site.lang }}">
   <!-- Head -->
   <head>
-    <script id="home-translations" type="application/json">
-      {{ site.data.homepage | jsonify | replace: '</', '<\/' }}
-    </script>
-    <script defer blocking="render" src="{{ '/assets/js/home-language.js' | relative_url | bust_file_cache }}"></script>
     {% if page.redirect %}
       {% if page.redirect == true %}
         {% assign redirect = site.baseurl | append: '/' %}

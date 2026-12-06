@@ -13851,54 +13851,35 @@
   // Copyright 2018 The Distill Template Authors
 
   function renderTOC(element, headings) {
-    let ToC = `
-  <style>
+    const doc = element.ownerDocument;
+    const nav = doc.createElement("nav");
+    nav.className = "table-of-contents";
+    nav.setAttribute("aria-label", "Table of contents");
+    const title = doc.createElement("h2");
+    title.textContent = "Table of contents";
+    const list = doc.createElement("ul");
+    nav.append(title, list);
 
-  d-toc {
-    contain: layout style;
-    display: block;
-  }
-
-  d-toc ul {
-    padding-left: 0;
-  }
-
-  d-toc ul > ul {
-    padding-left: 24px;
-  }
-
-  d-toc a {
-    border-bottom: none;
-    text-decoration: none;
-  }
-
-  </style>
-  <nav role="navigation" class="table-of-contents"></nav>
-  <h2>Table of contents</h2>
-  <ul>`;
-
-    for (const el of headings) {
-      // should element be included in TOC?
-      const isInTitle = el.parentElement.tagName == "D-TITLE";
-      const isException = el.getAttribute("no-toc");
-      if (isInTitle || isException) continue;
-      // create TOC entry
-      const title = el.textContent;
-      const link = "#" + el.getAttribute("id");
-
-      let newLine = "<li>" + '<a href="' + link + '">' + title + "</a>" + "</li>";
-      if (el.tagName == "H3") {
-        newLine = "<ul>" + newLine + "</ul>";
+    let section = null;
+    let subsections = null;
+    for (const heading of headings) {
+      if (!heading.id || heading.closest("d-title, d-toc") || heading.hasAttribute("no-toc")) continue;
+      const item = doc.createElement("li");
+      const link = doc.createElement("a");
+      link.setAttribute("href", "#" + encodeURIComponent(heading.id));
+      link.textContent = heading.textContent;
+      item.appendChild(link);
+      if (heading.tagName === "H3" && section) {
+        if (!subsections) subsections = section.appendChild(doc.createElement("ul"));
+        subsections.appendChild(item);
       } else {
-        newLine += "<br>";
+        list.appendChild(item);
+        section = heading.tagName === "H2" ? item : null;
+        subsections = null;
       }
-      ToC += newLine;
     }
-
-    ToC += "</ul></nav>";
-    element.innerHTML = ToC;
+    element.replaceChildren(nav);
   }
-
   // Copyright 2018 The Distill Template Authors
 
   function TOC(dom) {
@@ -14554,4 +14535,3 @@ distill-header .nav a {
 
   Object.defineProperty(exports, "__esModule", { value: true });
 });
-//# sourceMappingURL=transforms.v2.js.map

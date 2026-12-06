@@ -1,3 +1,15 @@
+<script>
+  try {
+    if (localStorage.getItem('homepage-language') === 'zh') document.documentElement.lang = 'zh-CN';
+  } catch {
+    // Keep the default language when storage is unavailable.
+  }
+</script>
+<script id="home-translations" type="application/json">
+  {{ site.data.homepage | jsonify | replace: '</', '<\/' }}
+</script>
+<script defer src="{{ '/assets/js/home-language.js' | relative_url | bust_file_cache }}"></script>
+
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 

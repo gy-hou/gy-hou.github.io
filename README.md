@@ -21,6 +21,14 @@ Edit the default and particle settings in [the presets](_scripts/home-particles/
 
 To review empty project sections, create a temporary YAML file outside the repository containing `preview_empty_projects: true` and append `--config _config.yml,/path/to/preview.yml` to the serve command.
 
+To preview Distill citations, footnotes, and the appendix, run the following command and open the [local Distill example](http://127.0.0.1:4819/local-preview/distill/). Its article and bibliography belong to a collection enabled only by the preview configuration.
+
+```sh
+bundle exec jekyll serve --config _config.yml,_config.distill-preview.yml --host 127.0.0.1 --port 4819 --destination "${TMPDIR:-/tmp}/gy-hou-distill-preview"
+```
+
+For a new public article, use [\_distill_preview/article.md](_distill_preview/article.md) as the starting point for `_posts/YYYY-MM-DD-title.md`. Set the article title and date, keep `layout: distill`, and remove the example’s `permalink` and `sitemap: false` fields. Put the article’s own BibTeX file in `assets/bibliography/` and set `bibliography` to its filename.
+
 ## Update the site
 
 | Content                            | Where to edit                                                                                                                                                                                                                                             |

@@ -282,19 +282,34 @@ test("a failed contact keeps fields, retries with the same ID and a fresh token,
   assert.match(ui.get("ai-contact-status").textContent, /暂时不可用/);
 });
 
-test("missing service settings, unavailable proofs and invalid fields cannot dispatch contact", async () => {
+test("without a site key the email link keeps its native action and the assistant offers chat only", async () => {
   const missing = mount({ key: "" });
-  missing.openContact();
-  missing.message.value = "Hello";
-  await missing.send.onclick();
-  assert.equal(missing.send.disabled, true);
-  assert.equal(missing.requests.length, 0);
-  assert.match(missing.get("ai-contact-status").textContent, /email address below/);
+  assert.equal(missing.cta.onclick, undefined);
+  missing.openAsk();
+  assert.equal(missing.get("ai-chat-modes").hidden, true);
+  assert.equal(missing.get("ai-contact").hidden, true);
+  assert.doesNotMatch(missing.transcript()[0], /leave him a message/);
+  missing.localize("zh-CN");
+  assert.doesNotMatch(missing.transcript()[0], /留言/);
+  missing.input.value = "Tell me about the research.";
+  missing.input.oninput();
+  assert.equal(missing.get("ai-use-question").hidden, true);
+  const pending = missing.get("ai-chat-send").onclick();
+  assert.equal(missing.requests[0].url, worker + "/");
+  missing.respond(0, 200, { reply: "An example answer." });
+  await pending;
+  assert.ok(missing.transcript().includes("An example answer."));
+  assert.equal(missing.get("ai-use-question").hidden, true);
+  assert.equal(missing.scripts.length, 0);
+});
+
+test("missing services, unavailable proofs and invalid fields cannot dispatch contact", async () => {
   const local = mount({ hostname: "localhost", preview: true });
   local.openAsk();
   local.input.value = "Will not leave localhost";
   await local.get("ai-chat-send").onclick();
-  local.openContact();
+  assert.equal(local.cta.onclick, undefined);
+  assert.equal(local.get("ai-chat-modes").hidden, true);
   assert.equal(local.requests.length, 0);
   assert.equal(local.send.disabled, true);
   assert.equal(local.get("ai-chat-preview").hidden, false);

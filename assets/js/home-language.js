@@ -28,10 +28,6 @@
     for (const image of document.querySelectorAll("img[data-alt-zh]")) {
       image.alt = language === "zh" ? image.dataset.altZh : image.dataset.altEn;
     }
-    for (const node of document.querySelectorAll("[data-home-text]")) {
-      node.textContent = translations[node.dataset.homeText][language];
-      node.lang = document.documentElement.lang;
-    }
     for (const node of document.querySelectorAll("[data-home-label]")) {
       node.setAttribute("aria-label", translations[node.dataset.homeLabel][language]);
     }

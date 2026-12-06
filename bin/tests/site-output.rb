@@ -10,6 +10,15 @@ require "yaml"
 
 site = Pathname(ARGV.fetch(0))
 home = Nokogiri::HTML(site.join("index.html").read)
+unless ENV["JEKYLL_ENV"] == "development"
+  %w[local-preview/distill assets/bibliography/2018-12-22-distill.bib].each do |path|
+    abort "Distill preview appeared in production: #{path}" if site.join(path).exist?
+  end
+  %w[index.html blog/index.html feed.xml sitemap.xml assets/js/search-data.js].each do |path|
+    index = site.join(path)
+    abort "Distill preview linked from #{path}" if index.file? && index.read.include?("/local-preview/distill/")
+  end
+end
 abort "Worker files appeared in the public site" if site.join("worker").exist?
 abort "Collaboration contact entry missing" unless home.at_css('.home-collaboration a[data-open-contact][href^="mailto:"]')
 abort "Assistant binding missing" unless home.at_css('script[data-worker-url][data-public-email]')

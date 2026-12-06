@@ -16,7 +16,7 @@
           {% assign news_limit = news_size %}
         {% endif %}
         {% for item in news limit: news_limit %}
-          <tr>
+          <tr id="{{ item.id | slugify }}">
             <th scope="row">{{ item.date | date: date_format }}</th>
             <td>
               {% if item.collection == 'inline_news' or item.inline %}

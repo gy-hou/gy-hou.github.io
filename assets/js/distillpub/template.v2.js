@@ -2350,6 +2350,13 @@ d-citation-list .references .title {
     }
   }
 
+  // Only named grammars may be selected by article markup or a worker message.
+  function getPrismGrammar(registry, name) {
+    if (!Object.prototype.hasOwnProperty.call(registry, name)) return undefined;
+    const grammar = registry[name];
+    return typeof grammar === "object" && grammar !== null ? grammar : undefined;
+  }
+
   var prism = createCommonjsModule(function (module) {
     /* **********************************************
        Begin prism-core.js
@@ -2613,7 +2620,7 @@ d-citation-list .references .title {
         highlightElement: function (element, async, callback) {
           // Find language
           var language = _.util.getLanguage(element);
-          var grammar = _.languages[language];
+          var grammar = getPrismGrammar(_.languages, language);
 
           // Set language on the element, if not present
           element.className = element.className.replace(lang, "").replace(/\s+/g, " ") + " language-" + language;
@@ -2692,12 +2699,9 @@ d-citation-list .references .title {
         },
 
         tokenize: function (text, grammar) {
-          var rest = grammar.rest;
-          if (rest) {
-            for (var token in rest) {
-              grammar[token] = rest[token];
-            }
-
+          if (grammar.rest) {
+            // Expand nested rules without writing to the shared grammar object.
+            grammar = { ...grammar, ...grammar.rest };
             delete grammar.rest;
           }
 
@@ -3019,7 +3023,8 @@ d-citation-list .references .title {
                 code = message.code,
                 immediateClose = message.immediateClose;
 
-              _self.postMessage(_.highlight(code, _.languages[lang], lang));
+              var grammar = getPrismGrammar(_.languages, lang);
+              _self.postMessage(grammar ? _.highlight(code, grammar, lang) : _.util.encode(code));
               if (immediateClose) {
                 _self.close();
               }
@@ -3087,7 +3092,7 @@ d-citation-list .references .title {
       comment: /<!--[\s\S]*?-->/,
       prolog: /<\?[\s\S]+?\?>/,
       doctype: {
-        pattern: /<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:(?!<!--)[^"'\]]|"[^"]*"|'[^']*'|<!--[\s\S]*?-->)*\]\s*)?>/i,
+        pattern: /<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,
         greedy: true,
       },
       cdata: /<!\[CDATA\[[\s\S]*?]]>/i,
@@ -3170,7 +3175,7 @@ d-citation-list .references .title {
         var def = {};
         def[tagName] = {
           pattern: RegExp(
-            /(<__[\s\S]*?>)(?:<!\[CDATA\[[\s\S]*?\]\]>\s*|[\s\S])*?(?=<\/__>)/.source.replace(/__/g, function () {
+            /(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g, function () {
               return tagName;
             }),
             "i"
@@ -3330,7 +3335,7 @@ d-citation-list .references .title {
     Prism.languages.insertBefore("javascript", "keyword", {
       regex: {
         pattern:
-          /((?:^|[^$\w\xA0-\uFFFF."'\])\s])\s*)\/(?:\[(?:[^\]\\\r\n]|\\.)*]|\\.|[^/\\\[\r\n])+\/[gimyus]{0,6}(?=(?:\s|\/\*[\s\S]*?\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/,
+          /((?:^|[^$\w\xA0-\uFFFF."'\])\s])\s*)\/(?:\[(?:[^\]\\\r\n]|\\.)*]|\\.|[^/\\\[\r\n])+\/[gimyus]{0,6}(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/,
         lookbehind: true,
         greedy: true,
       },
@@ -4141,7 +4146,7 @@ d-citation-list .references .title {
         }
       }
 
-      var grammar = Prism.languages[codeLang];
+      var grammar = getPrismGrammar(Prism.languages, codeLang);
 
       if (!grammar) {
         if (codeLang && codeLang !== "none" && Prism.plugins.autoloader) {
@@ -4150,8 +4155,9 @@ d-citation-list .references .title {
 
           Prism.plugins.autoloader.loadLanguages(codeLang, function () {
             var ele = document.getElementById(id);
-            if (ele) {
-              ele.innerHTML = Prism.highlight(ele.textContent, Prism.languages[codeLang], codeLang);
+            const loadedGrammar = getPrismGrammar(Prism.languages, codeLang);
+            if (ele && loadedGrammar) {
+              ele.innerHTML = Prism.highlight(ele.textContent, loadedGrammar, codeLang);
             }
           });
         }
@@ -4224,7 +4230,7 @@ ${css}
         );
         return;
       }
-      const language = prism.languages[this.languageName];
+      const language = getPrismGrammar(prism.languages, this.languageName);
       if (language == undefined) {
         console.warn(`Distill does not yet support highlighting your code block in "${this.languageName}'.`);
         return;
@@ -4235,9 +4241,9 @@ ${css}
 
       if (this.hasAttribute("block")) {
         // normalize the tab indents
-        content = content.replace(/\n/, "");
-        const tabs = content.match(/\s*/);
-        content = content.replace(new RegExp("\n" + tabs, "g"), "\n");
+        content = content.replace(/^\r?\n/, "");
+        const indent = content.match(/^[ \t]*/)[0];
+        if (indent) content = content.split("\n" + indent).join("\n");
         content = content.trim();
         // wrap code block in pre tag if needed
         if (codeTag.parentNode instanceof ShadowRoot) {
@@ -4249,7 +4255,7 @@ ${css}
       }
 
       codeTag.className = `language-${this.languageName}`;
-      codeTag.innerHTML = prism.highlight(content, language);
+      codeTag.innerHTML = prism.highlight(content, language, this.languageName);
     }
   }
 
@@ -4623,65 +4629,49 @@ d-references {
     }
 
     connectedCallback() {
-      if (!this.getAttribute("prerendered")) {
-        window.onload = () => {
-          const article = document.querySelector("d-article");
-          const headings = article.querySelectorAll("h2, h3");
-          renderTOC(this, headings);
-        };
+      if (this.hasAttribute("prerendered")) return;
+      const render = () => {
+        const article = this.closest("d-article") || document.querySelector("d-article");
+        if (this.isConnected && article) renderTOC(this, article.querySelectorAll("h2, h3"));
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", render, { once: true });
+      } else {
+        render();
       }
     }
   }
 
   function renderTOC(element, headings) {
-    let ToC = `
-  <style>
+    const doc = element.ownerDocument;
+    const nav = doc.createElement("nav");
+    nav.className = "table-of-contents";
+    nav.setAttribute("aria-label", "Table of contents");
+    const title = doc.createElement("h2");
+    title.textContent = "Table of contents";
+    const list = doc.createElement("ul");
+    nav.append(title, list);
 
-  d-toc {
-    contain: layout style;
-    display: block;
-  }
-
-  d-toc ul {
-    padding-left: 0;
-  }
-
-  d-toc ul > ul {
-    padding-left: 24px;
-  }
-
-  d-toc a {
-    border-bottom: none;
-    text-decoration: none;
-  }
-
-  </style>
-  <nav role="navigation" class="table-of-contents"></nav>
-  <h2>Table of contents</h2>
-  <ul>`;
-
-    for (const el of headings) {
-      // should element be included in TOC?
-      const isInTitle = el.parentElement.tagName == "D-TITLE";
-      const isException = el.getAttribute("no-toc");
-      if (isInTitle || isException) continue;
-      // create TOC entry
-      const title = el.textContent;
-      const link = "#" + el.getAttribute("id");
-
-      let newLine = "<li>" + '<a href="' + link + '">' + title + "</a>" + "</li>";
-      if (el.tagName == "H3") {
-        newLine = "<ul>" + newLine + "</ul>";
+    let section = null;
+    let subsections = null;
+    for (const heading of headings) {
+      if (!heading.id || heading.closest("d-title, d-toc") || heading.hasAttribute("no-toc")) continue;
+      const item = doc.createElement("li");
+      const link = doc.createElement("a");
+      link.setAttribute("href", "#" + encodeURIComponent(heading.id));
+      link.textContent = heading.textContent;
+      item.appendChild(link);
+      if (heading.tagName === "H3" && section) {
+        if (!subsections) subsections = section.appendChild(doc.createElement("ul"));
+        subsections.appendChild(item);
       } else {
-        newLine += "<br>";
+        list.appendChild(item);
+        section = heading.tagName === "H2" ? item : null;
+        subsections = null;
       }
-      ToC += newLine;
     }
-
-    ToC += "</ul></nav>";
-    element.innerHTML = ToC;
+    element.replaceChildren(nav);
   }
-
   // Copyright 2018 The Distill Template Authors
   //
   // Licensed under the Apache License, Version 2.0 (the "License");
@@ -9601,4 +9591,3 @@ distill-header .nav a {
     Polyfills.load(window.distill.initialize);
   }
 });
-//# sourceMappingURL=template.v2.js.map

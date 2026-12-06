@@ -1,0 +1,22 @@
+{%- for collection in site.collections -%}
+  {%- if collection.label == 'posts' or collection.label == 'distill_preview' -%}{%- continue -%}{%- endif -%}
+  {%- for item in collection.docs -%}
+    {%- assign section = collection.label | capitalize -%}
+    {%- assign target = item.url | relative_url -%}
+    {%- assign title = item.title -%}
+    {%- if item.inline -%}
+      {%- assign title = item.content -%}
+      {%- assign target = null -%}
+    {%- endif -%}
+    {%- if collection.label == 'inline_news' or collection.label == 'news' and item.inline -%}
+      {%- assign section = 'News' -%}
+      {%- capture target -%}{{ '/news/' | relative_url }}#{{ item.id | slugify }}{%- endcapture -%}
+    {%- endif -%}
+    {%- assign title = title | strip_html | normalize_whitespace | strip -%}
+    { id: "{{ collection.label }}-{{ title | slugify }}", title: {{ title | escape | emojify | truncatewords: 13 | jsonify }}, description:
+    {{ item.description | strip_html | strip | jsonify }}, titleZh: {{ item.title_zh | jsonify }}, descriptionZh: {{ item.description_zh | jsonify }},
+    section: {{ section | jsonify }},
+    {% if target %}handler: () => { window.location.href = {{ target | jsonify }}; },{% endif %}
+    },
+  {%- endfor -%}
+{%- endfor -%}

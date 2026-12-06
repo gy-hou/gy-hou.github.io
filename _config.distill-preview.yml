@@ -1,0 +1,6 @@
+# Enable the example and its bibliography for an explicit local preview.
+collections:
+  distill_preview:
+    output: true
+    # The article sets its own URL. Static BibTeX files use the Distill layout's bibliography directory.
+    permalink: /assets/bibliography/:path

@@ -2,6 +2,19 @@
  * Style overrides for distill blog posts.
  ******************************************************************************/
 
+d-toc {
+  display: block;
+  contain: layout style;
+
+  ul {
+    padding-left: 0;
+  }
+
+  li > ul {
+    padding-left: 24px;
+  }
+}
+
 d-byline {
   border-top-color: var(--global-divider-color) !important;
 }
