@@ -3,6 +3,8 @@
 require "bibtex"
 require "json"
 require "date"
+require "htmlcompressor"
+require "liquid"
 require "nokogiri"
 require "pathname"
 require "uri"
@@ -10,6 +12,13 @@ require "yaml"
 
 site = Pathname(ARGV.fetch(0))
 home = Nokogiri::HTML(site.join("index.html").read)
+# Exercise the production compressor even when there are no published Distill posts.
+article_template = File.read("_layouts/distill.liquid")[%r{<d-article>.*?</d-article>}m] or abort "Distill article layout missing"
+sample_code = "def double(value):\n    return value * 2"
+article = Liquid::Template.parse(article_template).render!("content" => "<d-code block>#{sample_code}</d-code>")
+minified = Nokogiri::HTML.fragment(HtmlCompressor::Compressor.new.compress(article))
+abort "Distill code indentation lost during HTML compression" unless minified.at_css("d-code")&.text == sample_code
+
 unless ENV["JEKYLL_ENV"] == "development"
   %w[local-preview/distill assets/bibliography/2018-12-22-distill.bib].each do |path|
     abort "Distill preview appeared in production: #{path}" if site.join(path).exist?
