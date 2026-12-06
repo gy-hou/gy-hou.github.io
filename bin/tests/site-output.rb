@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
+require "bibtex"
 require "json"
+require "date"
 require "nokogiri"
 require "pathname"
 require "uri"
@@ -52,8 +54,22 @@ end
 expected = YAML.safe_load_file("_config.yml").fetch("imagemagick").fetch("widths")
 abort "Unexpected portrait widths: #{widths}" unless widths == expected.map { |width| "#{width}w" }
 
-sitemap = Nokogiri::XML(site.join("sitemap.xml").read)
-paths = sitemap.xpath("//*[local-name()='loc']").map { |loc| URI.parse(loc.text).path }
+sitemap = Nokogiri::XML(site.join("sitemap.xml").read, &:strict)
+entries = sitemap.xpath("/sm:urlset/sm:url", "sm" => "http://www.sitemaps.org/schemas/sitemap/0.9")
+abort "Empty sitemap" if entries.empty?
+paths = entries.map do |entry|
+  loc = entry.at_xpath("./sm:loc", "sm" => "http://www.sitemaps.org/schemas/sitemap/0.9").text
+  path = URI.parse(loc).path
+  target = image_path.call(loc)
+  target = target.join("index.html") if path.end_with?("/")
+  abort "Missing sitemap target: #{loc}" unless target.file?
+  page = Nokogiri::HTML(target.read)
+  abort "Noncanonical sitemap target: #{loc}" unless page.css('link[rel="canonical"]').map { |link| link["href"] } == [loc]
+  lastmod = entry.at_xpath("./sm:lastmod", "sm" => "http://www.sitemaps.org/schemas/sitemap/0.9")
+  abort "Future sitemap lastmod: #{loc}" if lastmod && DateTime.iso8601(lastmod.text) > DateTime.now
+  path
+end
+abort "Duplicate sitemap target" unless paths.uniq == paths
 retired = %w[/people/ /teaching/ /books/ /_pages/dropdown/]
 retired.each do |path|
   abort "Template page still built: #{path}" if site.join(path.delete_prefix("/"), "index.html").file?
@@ -72,6 +88,21 @@ home.css(".project-index a").each do |link|
 end
 
 publications = Nokogiri::HTML(site.join("publications/index.html").read)
+if publications.at_css("#bibsearch")
+  status = publications.at_css('#bibsearch-empty[role="status"][hidden]')
+  abort "Publication filter status should start empty" unless status && status.text.empty?
+end
+
+fields = publications.css("h1.post-title, .paper-list .author, .paper-list .title, .paper-list .paper-status, .paper-list .paper-venue")
+fields.each do |field|
+  english = field.at_xpath('./*[@data-lang-only="en"]')
+  chinese = field.at_xpath('./*[@data-lang-only="zh"]')
+  next unless english && chinese
+  abort "Missing publication language label" unless english["lang"] == "en" && chinese["lang"] == "zh-CN"
+  pair = [english, chinese].map { |node| node.text.strip }.join(" ")
+  abort "Publication translations run together" unless field.text.gsub(/[[:space:]]+/, " ").include?(pair.gsub(/[[:space:]]+/, " "))
+  abort "Duplicated author separators" if field["class"] == "author" && field.text.match?(/,[[:space:]]*(?:and[[:space:]]*)?、/)
+end
 [home, publications].each do |page|
   page.css(".paper-list ol.bibliography").each do |list|
     year = list.previous_element
@@ -87,4 +118,39 @@ if home.at_css(".home-publications")
   catalog = publications.css(".publication-content[id]").map { |paper| paper["id"] }
   abort "Selected publications missing from the catalog" unless (selected - catalog).empty?
 end
-puts "Verified homepage translations, contacts, portrait variants, routes, project links, and grouped publications."
+def metadata_graph(document)
+  scripts = document.css('head script[type="application/ld+json"]')
+  abort "Expected one canonical and one JSON-LD graph" unless document.css('head link[rel="canonical"]').one? && scripts.one?
+  JSON.parse(scripts.first.text).fetch("@graph")
+end
+
+title = home.css("head title").first&.text
+abort "Missing or duplicate homepage title" unless home.css("head title").one? && !title.to_s.empty?
+%w[meta[property="og:title"] meta[name="twitter:title"]].each do |selector|
+  tags = home.css(selector)
+  abort "Homepage #{selector} differs from its title" unless tags.one? && tags.first["content"] == title
+end
+home_graph = metadata_graph(home)
+profile = home_graph.find { |node| node["@type"] == "ProfilePage" } or abort "Missing ProfilePage"
+owner = home_graph.find { |node| node["@type"] == "Person" && node["@id"] == profile.dig("mainEntity", "@id") }
+abort "ProfilePage.mainEntity does not resolve to a named Person" unless owner && owner["@id"] && owner["name"]
+
+catalog_graph = metadata_graph(publications)
+papers = catalog_graph.select { |node| node["@type"] == "ScholarlyArticle" }.to_h { |node| [node.fetch("@id"), node] }
+collection = catalog_graph.find { |node| node["@type"] == "CollectionPage" } or abort "Missing CollectionPage"
+list = catalog_graph.find { |node| node["@type"] == "ItemList" && node["@id"] == collection.dig("mainEntity", "@id") } or abort "Missing publications ItemList"
+listed = list.fetch("itemListElement").map { |item| papers.fetch(item.dig("item", "@id")) }
+records = publications.css(".paper-list .publication-content[id]")
+catalog_url = publications.at_css('link[rel="canonical"]')["href"]
+abort "JSON-LD paper links differ from the rendered list" unless listed.map { |paper| paper["url"] } == records.map { |record| "#{catalog_url}##{record['id']}" }
+
+records.zip(listed).each do |record, paper|
+  # When a public BibTeX citation is available, check its complete author order even if the visible byline is shortened.
+  citation = record.at_css('[id$="-bibtex"] pre')
+  next unless citation
+  names = BibTeX.parse(citation.text).entries.fetch(record["id"]).author.map(&:display_order)
+  expected = names.map { |name| [owner["name"], owner["alternateName"]].include?(name) ? owner["@id"] : name }
+  actual = paper.fetch("author").map { |author| author["@id"] == owner["@id"] ? owner["@id"] : author.fetch("name") }
+  abort "JSON-LD authors differ from the displayed citation for #{record['id']}" unless actual == expected
+end
+puts "Verified homepage translations, contacts, portrait variants, routes, project links, publications, and academic metadata."

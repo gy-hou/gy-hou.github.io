@@ -5,6 +5,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const empty = document.getElementById("bibsearch-empty");
   const normalize = (text) => text.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 
+  function updateEmptyMessage() {
+    const message = document.documentElement.matches(":lang(zh)") ? "没有找到匹配的论文。" : "No matching publications.";
+    empty.textContent = empty.hidden ? "" : message;
+  }
+
   const groups = Array.from(document.querySelectorAll(".paper-list > ol.bibliography"), (list) => {
     const heading = list.previousElementSibling;
     const year = heading?.matches("h2.bibliography") ? heading : null;
@@ -33,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (groupMatches) anyMatch = true;
     }
     empty.hidden = !term || anyMatch;
+    updateEmptyMessage();
   };
 
   const readFragment = () => {
@@ -47,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   field.addEventListener("input", () => filter(field.value));
+  document.addEventListener("site-language-change", updateEmptyMessage);
   window.addEventListener("hashchange", readFragment);
   readFragment();
 });

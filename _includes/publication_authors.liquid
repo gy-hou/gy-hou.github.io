@@ -1,0 +1,49 @@
+{%- for author in entry.author_array limit: author_array_limit -%}
+  {% assign author_is_self = false %}
+  {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+  {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+  {%- capture author_full_name -%}{{ author.first }} {{ author_last_name }}{%- endcapture -%}
+  {%- assign author_full_name = author_full_name | strip -%}
+  {%- assign identity = site.data.publication_translations.authors | where: author_language, author_full_name | first -%}
+  {% if identity.en == owner_name %}
+    {% assign author_is_self = true %}
+  {% elsif site.scholar.last_name contains author_last_name %}
+    {% if site.scholar.first_name contains author.first %}
+      {% assign author_is_self = true %}
+    {% endif %}
+  {%- endif -%}
+  {% assign coauthor_url = null %}
+  {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
+  {% if site.data.coauthors[clean_last_name] %}
+    {%- for coauthor in site.data.coauthors[clean_last_name] -%}
+      {% if coauthor.firstname contains author.first %}
+        {%- assign coauthor_url = coauthor.url -%}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {%- endif -%}
+
+  {%- unless forloop.first -%}
+    {%- if include.language == 'zh' -%}
+      、
+    {%- else -%}
+      ,{% if forloop.last and author_array_limit == author_array_size %} and{% endif %}&nbsp;
+    {%- endif -%}
+  {%- endunless -%}
+  {%- capture author_name -%}
+    {%- if identity[include.language] -%}
+      {{- identity[include.language] | escape -}}
+    {%- elsif include.language != author_language -%}
+      <span lang="{{ author_language }}">{{ author.first }} {{ author_last_html }}</span>
+    {%- else -%}
+      {{ author.first }} {{ author_last_html }}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- if author_is_self -%}
+    <em class="paper-author-self">{{ author_name }}</em>
+  {%- elsif coauthor_url -%}
+    <a href="{{ coauthor_url }}">{{ author_name }}</a>
+  {%- else -%}
+    {{ author_name }}
+  {%- endif -%}
+{% endfor %}

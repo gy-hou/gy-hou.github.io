@@ -2,6 +2,9 @@
 layout: about
 title: about
 permalink: /
+research_title:
+  en: LLM-based Agents & Multi-Agent Systems
+  zh: 大语言模型智能体与多智能体系统
 biography:
   en: |
     My research interests lie broadly in LLM-based agents and multi-agent systems. I am currently exploring how agents reason, make decisions, and interact in complex environments, particularly in economic and financial settings.

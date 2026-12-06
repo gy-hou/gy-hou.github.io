@@ -51,14 +51,13 @@
   >
 {% endif %}
 
-<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="{{ '/favicon.ico' | relative_url }}">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="{{ '/favicon.ico' | relative_url }}?v=luminous-g">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/favicon/favicon-16x16.png' | relative_url | bust_file_cache }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon/favicon-32x32.png' | relative_url | bust_file_cache }}">
-<link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/favicon/favicon.svg' | relative_url | bust_file_cache }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/favicon/favicon-192x192.png' | relative_url | bust_file_cache }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/favicon/apple-touch-icon.png' | relative_url | bust_file_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/chat-widget.css' | relative_url | bust_file_cache }}">
-<link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 <!-- Dark Mode -->
 <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>

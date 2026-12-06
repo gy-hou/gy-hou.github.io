@@ -15,7 +15,7 @@ assistant:
 
 contact_note: >
 description: >
-  Guangyu Hou’s academic homepage. Research on AI agents and multi-agent systems, with a current interest in economic and financial applications.
+  Guangyu Hou’s academic homepage. Research on LLM-based agents and multi-agent systems, with a focus on reasoning and decision-making in economic and financial settings.
 
 footer_text: >
 
@@ -148,6 +148,8 @@ giscus:
 collections:
   books:
     output: true
+  inline_news:
+    output: false
   news:
     defaults:
       layout: post

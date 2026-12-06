@@ -29,12 +29,14 @@ To review empty project sections, create a temporary YAML file outside the repos
 | Workshop or project                | Add Markdown under `_projects/`. Use `layout: project`, bilingual titles and descriptions, and the contribution, result, and status fields. Pick a category from [the section list](_data/project_sections.yml). Lower `importance` numbers appear first. |
 | Independent study                  | Add a project with category `independent-study`. The section and home-page link appear when the first entry is published.                                                                                                                                 |
 | Publication                        | Add a BibTeX entry to [papers.bib](_bibliography/papers.bib). Use `selected={true}` for the home page. Locally hosted manuscripts go in `assets/pdf/`.                                                                                                    |
-| Blog or news                       | Write dated blog posts in `_posts/` and announcements in `_news/`.                                                                                                                                                                                        |
+| Blog or news                       | Write blog posts in `_posts/`, inline announcements in `_inline_news/`, and standalone news articles in `_news/`. The announcement date is the date displayed to readers.                                                                                 |
 | Academic assistant                 | Keep [the public facts index](assets/ai/academic-assistant-index.md) in sync when changing research, projects or publications.                                                                                                                            |
 
 The EN / 中文 switch remembers the reader’s choice across pages. For a blog post, set `title` and `description` for the English listing, `title_zh` and `description_zh` for the Chinese listing, and `body_language` (`en` or `zh`) for the original text. Put project translations and preview credit or source links in the project entry. Optional project previews use a 16:10 frame and show the complete image. Publication summaries and verified original titles live in [\_data/publication_translations.yml](_data/publication_translations.yml), alongside the citation source in [\_bibliography/papers.bib](_bibliography/papers.bib).
 
 ## Verify and publish
+
+The sitemap includes canonical pages and standalone articles. Set `last_modified_at` in front matter when you can document a substantive revision. It is optional.
 
 ```sh
 node --test bin/tests/chat-widget.test.cjs worker/test/contact.test.mjs

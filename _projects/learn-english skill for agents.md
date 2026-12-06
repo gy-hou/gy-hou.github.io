@@ -29,7 +29,7 @@ This project presents a prompt-engineered framework for agent-assisted English l
 
 ## Community Contribution Protocol
 
-If you have a GPT-4 Plus account, you are invited to contribute by uploading your vocabulary-list outputs to repository issues. This collaborative mechanism allows learners without GPT-4 Plus access to benefit from curated results.
+The original guide invited ChatGPT Plus subscribers to share vocabulary lists generated with GPT-4 in the repository’s issues. Learners without access to GPT-4 could then use those lists.
 
 ## System Modules
 
@@ -47,8 +47,8 @@ The demonstration output is designed for direct migration into spaced-repetition
 ## Prerequisites and Usage Boundary
 
 - Minimum learner level: A1 English proficiency.
-- Recommended model tier: GPT-4 Plus for best mnemonic relevance and linguistic accuracy.
-- If GPT-4 Plus is unavailable, use precompiled outputs stored in `/GRE`, `/TOEFL`, and related folders.
+- The original guide recommended GPT-4 for generating mnemonics and language explanations.
+- If you do not have access to GPT-4, use the examples stored in `/GRE`, `/TOEFL`, and related folders.
 - Avoid running GPT-4-specific prompts on lower-capability models when accuracy is critical.
 
 ## Quick Start
@@ -68,7 +68,7 @@ Mr.G is a prompt series for English learning with three major functions:
 3. Run the corresponding model variant:
    - Use prompts labeled for GPT-3.5 when operating on GPT-3.5.
    - Use `GPT3.5-API` versions when token conservation is required.
-   - Use GPT-4 Plus prompts for full feature access.
+   - Use the GPT-4 prompts with GPT-4.
 4. Export outputs to Anki, Notion, or Obsidian for long-term review and traceability.
 
 ### III. Extended Function

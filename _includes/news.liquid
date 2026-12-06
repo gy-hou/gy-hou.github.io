@@ -1,6 +1,7 @@
 <div class="news">
-  {% if site.news != blank %}
-    {% assign news_size = site.news | size %}
+  {% assign news = site.news | concat: site.inline_news | sort: 'date' | reverse %}
+  {% assign news_size = news | size %}
+  {% if news_size > 0 %}
     {% assign date_format = include.date_format | default: '%Y-%m-%d' %}
     <div
       class="table-responsive"
@@ -9,7 +10,6 @@
       {% endif %}
     >
       <table class="table table-sm table-borderless">
-        {% assign news = site.news | reverse %}
         {% if include.limit and site.announcements.limit %}
           {% assign news_limit = site.announcements.limit %}
         {% else %}
@@ -19,7 +19,7 @@
           <tr>
             <th scope="row">{{ item.date | date: date_format }}</th>
             <td>
-              {% if item.inline %}
+              {% if item.collection == 'inline_news' or item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
               {% else %}
                 <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
