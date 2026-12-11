@@ -34,6 +34,10 @@ ninja.data = [{
     "", titleZh: "悉尼 NeurIPS 2026", descriptionZh: null,
     section: "News",
     handler: () => { window.location.href = "/news/#inline-news-neurips-sydney-2026"; },
+    },{ id: "inline_news-contributed-talk-at-the-aaai-2027-loyal-agents-workshop", title: "Contributed Talk at the AAAI 2027 Loyal Agents Workshop", description:
+    "", titleZh: "AAAI 2027 忠诚智能体工作坊报告", descriptionZh: null,
+    section: "News",
+    handler: () => { window.location.href = "/news/#inline-news-loyal-agents-aaai-2027"; },
     },{ id: "projects-glee-agent-competition", title: "GLEE Agent Competition", description:
     "Bargaining agents for the GLEE Competition at the NeurIPS 2026 IAB Workshop.", titleZh: "GLEE 智能体竞赛", descriptionZh: "为 NeurIPS 2026 IAB 工作坊的 GLEE 竞赛开发谈判智能体。",
     section: "Projects",

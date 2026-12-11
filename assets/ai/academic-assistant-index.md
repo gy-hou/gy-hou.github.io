@@ -36,13 +36,14 @@ These are research interests and questions, not claims of completed experiments 
 - Master of Finance, University of Science and Technology of China
 - B.Sc. (Economics & Management Information Systems). Chinese field wording: 经济学，管理信息系统。
 
-## Publications (3 listed: https://gy-hou.github.io/publications/)
+## Publications (4 listed: https://gy-hou.github.io/publications/)
 
 Use the author's English titles and romanized author names in English.
 
-1. Guangyu Hou, Khanh Chi Giang, Huaduo Li. "Which Strategy Changes Matter? Evaluating Execution and Payoffs in GLEE Agent Development." NeurIPS 2026 IAB Workshop, GLEE Competition Track, 2026. Accepted for publication in PMLR; not listed as already published in the proceedings.
-2. Zhiying Liu, Guangyu Hou, Hongfang Mo. "Research on Influencing Factors of Subsidy Thresholds for Public Sector Funds." Review of Investment Studies, 40(9), 2021, pp. 15–26. CSSCI.
-3. Guangyu Hou. "Problems and Countermeasures of Sector-Specific Investment Funds in China's New Economic Phase." Journal of Regional Financial Research, (2), 2020, pp. 79–84.
+1. Guangyu Hou, Khanh Chi Giang, Yijian Mei. "Task Success Can Mask Agent Loyalty Failures: Evidence from Surplus Redistribution in LLM Negotiation." Accepted as a Contributed Talk at the AAAI 2027 Workshop on Loyal Agents, February 23, 2027, in Montréal, Canada.
+2. Guangyu Hou, Khanh Chi Giang, Huaduo Li. "Which Strategy Changes Matter? Evaluating Execution and Payoffs in GLEE Agent Development." NeurIPS 2026 IAB Workshop, GLEE Competition Track, 2026. Accepted for publication in PMLR; not listed as already published in the proceedings.
+3. Zhiying Liu, Guangyu Hou, Hongfang Mo. "Research on Influencing Factors of Subsidy Thresholds for Public Sector Funds." Review of Investment Studies, 40(9), 2021, pp. 15–26. CSSCI.
+4. Guangyu Hou. "Problems and Countermeasures of Sector-Specific Investment Funds in China's New Economic Phase." Journal of Regional Financial Research, (2), 2020, pp. 79–84.
 
 The two Chinese journal articles have the following citations in their original language:
 
@@ -76,6 +77,7 @@ Independent Study pairs a self-directed course with a project. Its first public 
 
 ## News
 
+- December 2026: The paper on agent loyalty was accepted as a Contributed Talk at the AAAI 2027 Workshop on Loyal Agents in Montréal, Canada.
 - 2026-12-08: Guangyu will be attending NeurIPS 2026 in Sydney and welcomes discussions and potential research collaborations.
 
 ## Contact
