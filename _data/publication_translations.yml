@@ -3,6 +3,9 @@ authors:
   - { en: Guangyu Hou, zh: 侯光宇 }
   - { en: Zhiying Liu, zh: 刘志迎 }
   - { en: Hongfang Mo, zh: 莫鸿芳 }
+hou2027task:
+  original_language: en
+  title_zh: 任务成功可能掩盖智能体忠诚度失效：来自大语言模型谈判中剩余重新分配的证据
 hou2026strategy:
   original_language: en
   title_zh: 哪些策略调整会影响结果？GLEE 智能体开发中的策略执行与收益评估

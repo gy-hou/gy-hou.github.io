@@ -153,10 +153,34 @@
       <div class="periodical">
         {{ entrytype | strip -}}
         {%- if entry.month %} {{ entry.month | capitalize }}{% endif %}
+        {% if entry.eventdate %}
+          · <time datetime="{{ entry.eventdate }}">{{ entry.eventdate | date: '%B %-d, %Y' }}</time>
+        {% endif %}
       </div>
     {% endif %}
-    {% if entry.note %}
+    {% if entry.conference_badge or entry.presentation %}
+      <div class="paper-labels" lang="en">
+        {% if entry.conference_badge %}
+          <span class="paper-venue">{{ entry.conference_badge | escape }}</span>
+        {% endif %}
+        {% if entry.presentation %}
+          <strong class="paper-venue paper-presentation">{{ entry.presentation | escape }}</strong>
+        {% endif %}
+        {% if entry.note %}
+          <span class="paper-venue">{{ entry.note | escape }}</span>
+        {% endif %}
+      </div>
+    {% elsif entry.note %}
       <div class="paper-status">{% include bilingual.liquid en=entry.note zh=translation.status_zh %}</div>
+    {% endif %}
+
+    {% if entry.keywords %}
+      {% assign paper_topics = entry.keywords | split: ',' %}
+      <div class="paper-labels" lang="en">
+        {% for topic in paper_topics %}
+          <span class="paper-topic">{{ topic | strip | escape }}</span>
+        {% endfor %}
+      </div>
     {% endif %}
 
     <!-- Links/Buttons -->

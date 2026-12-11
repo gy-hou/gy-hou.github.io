@@ -1,5 +1,8 @@
 <div class="news">
   {% assign news = site.news | concat: site.inline_news | sort: 'date' | reverse %}
+  {% assign pinned_news = news | where: 'pinned', true %}
+  {% assign other_news = news | where_exp: 'item', 'item.pinned != true' %}
+  {% assign news = pinned_news | concat: other_news %}
   {% assign news_size = news | size %}
   {% if news_size > 0 %}
     {% assign date_format = include.date_format | default: '%Y-%m-%d' %}
@@ -17,7 +20,8 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr id="{{ item.id | slugify }}">
-            <th scope="row">{{ item.date | date: date_format }}</th>
+            {% assign item_date_format = item.date_format | default: date_format %}
+            <th scope="row">{{ item.date | date: item_date_format }}</th>
             <td>
               {% if item.collection == 'inline_news' or item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}

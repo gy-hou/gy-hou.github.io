@@ -967,6 +967,27 @@ html[data-theme="dark"] .repo .repo-img-dark {
       overflow-wrap: anywhere;
     }
 
+    .paper-labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font: 400 13px / 1.5 var(--font-primary);
+    }
+
+    .paper-presentation {
+      background: var(--paper-accent);
+      color: var(--global-bg-color);
+      font-weight: 700;
+    }
+
+    .paper-topic {
+      padding: 1px 7px;
+      border: 1px solid var(--paper-rule);
+      border-radius: 4px;
+      color: var(--paper-secondary);
+    }
+
     .links {
       display: flex;
       gap: 6px;
