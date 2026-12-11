@@ -1,17 +1,42 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <div role="search" data-home-label="publication_search" aria-label="{{ site.data.homepage.publication_search.en | escape }}">
-    <input
-      type="search"
-      id="bibsearch"
-      spellcheck="false"
-      autocomplete="off"
-      class="search bibsearch-form-input"
-      data-home-label="publication_filter"
-      aria-label="{{ site.data.homepage.publication_filter.en | escape }}"
-      data-home-placeholder="publication_placeholder"
-      placeholder="{{ site.data.homepage.publication_placeholder.en | escape }}"
-    >
+  <div class="publication-filters" data-publication-filters role="search" aria-label="Publication search" data-label-zh="论文检索" hidden>
+    <div class="publication-query">
+      {% include ui_icon.liquid name='search' %}
+      <input
+        type="search"
+        id="bibsearch"
+        spellcheck="false"
+        autocomplete="off"
+        aria-label="Search publications"
+        data-label-zh="搜索论文"
+        placeholder="Search publications…"
+      >
+    </div>
+    <div class="publication-toolbar">
+      <div class="publication-filter-group" role="group" aria-label="Publication scope" data-label-zh="论文范围">
+        <button type="button" data-publication-scope="all" aria-pressed="true">
+          {% include bilingual.liquid en='All' zh='全部' %}
+        </button>
+        <button type="button" data-publication-scope="selected" aria-pressed="false">
+          {% include bilingual.liquid en='Selected' zh='精选' %}
+        </button>
+      </div>
+      <div class="publication-filter-group" role="group" aria-label="Research topics" data-label-zh="研究方向" data-publication-topics hidden>
+        <button type="button" data-publication-topic="agents" aria-pressed="false" hidden>
+          {% include bilingual.liquid en='Agents' zh='智能体' %}
+        </button>
+        <button type="button" data-publication-topic="finance" aria-pressed="false" hidden>
+          {% include bilingual.liquid en='Finance' zh='金融' %}
+        </button>
+      </div>
+      <select id="publication-year" aria-label="Year" data-label-zh="年份" hidden>
+        <option value="">All years</option>
+      </select>
+      <button type="button" id="publication-reset" hidden>
+        {% include bilingual.liquid en='Reset' zh='重置' %}
+      </button>
+    </div>
     <p role="status" id="bibsearch-empty" hidden></p>
   </div>
 {% endif %}

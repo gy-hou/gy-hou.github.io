@@ -2,7 +2,6 @@
 title: Contributed Talk at the AAAI 2027 Loyal Agents Workshop
 title_zh: AAAI 2027 忠诚智能体工作坊报告
 date: 2026-12-11 12:00:00 +1100
-date_format: "[%b %Y]"
 pinned: true
 ---
 

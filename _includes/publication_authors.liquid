@@ -40,7 +40,7 @@
     {%- endif -%}
   {%- endcapture -%}
   {%- if author_is_self -%}
-    <em class="paper-author-self">{{ author_name }}</em>
+    <strong class="paper-author-self">{{ author_name }}</strong>
   {%- elsif coauthor_url -%}
     <a href="{{ coauthor_url }}">{{ author_name }}</a>
   {%- else -%}

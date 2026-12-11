@@ -1,0 +1,110 @@
+.publication-catalogue {
+  .publication-count {
+    margin: 0;
+    color: var(--paper-secondary);
+    font: 400 15px / 1.5 var(--font-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .publication-filters {
+    margin-block: 18px 10px;
+
+    [hidden],
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  > .bibliography > li[hidden] {
+    display: none;
+  }
+
+  .publication-query {
+    position: relative;
+
+    .ui-icon {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 13px;
+      transform: translateY(-50%);
+      color: var(--paper-secondary);
+      pointer-events: none;
+    }
+
+    input {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      padding-inline-start: 38px;
+      border: 1px solid var(--paper-rule);
+      border-radius: 6px;
+      background: var(--paper-bg);
+      color: var(--paper-heading);
+      font: 400 16px / 1.5 var(--font-primary);
+
+      &::placeholder {
+        color: var(--paper-secondary);
+        opacity: 1;
+      }
+    }
+  }
+
+  .publication-toolbar,
+  .publication-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .publication-toolbar {
+    margin-top: 12px;
+
+    button,
+    select {
+      min-height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--paper-rule);
+      border-radius: 4px;
+      background: var(--paper-bg);
+      color: var(--paper-heading);
+      font: 400 14px / 1.4 var(--font-primary);
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      border-color: var(--paper-accent);
+      background: var(--paper-selected-bg);
+      color: var(--paper-accent);
+      font-weight: 600;
+    }
+
+    @media (pointer: coarse) {
+      button,
+      select {
+        min-height: 44px;
+      }
+    }
+  }
+
+  #publication-reset {
+    border-color: transparent;
+    background: transparent;
+    color: var(--paper-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .publication-filters :is(input, button, select):focus-visible {
+    outline: 2px solid var(--paper-accent);
+    outline-offset: 2px;
+  }
+
+  #bibsearch-empty {
+    margin-block: 18px 8px;
+    color: var(--paper-secondary);
+  }
+}

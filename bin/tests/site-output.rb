@@ -122,9 +122,18 @@ fields.each do |field|
   abort "Duplicated author separators" if field["class"] == "author" && field.text.match?(/,[[:space:]]*(?:and[[:space:]]*)?、/)
 end
 [home, publications].each do |page|
-  page.css(".paper-list ol.bibliography").each do |list|
-    year = list.previous_element
-    abort "Publication list missing its year" unless year&.matches?("h2.bibliography") && !year.text.strip.empty?
+  lists = page.css(".paper-list ol.bibliography")
+  abort "Expected a single flat publication list" unless lists.one?
+  rows = lists.first.element_children
+  ids = rows.map do |row|
+    records = row.css("div.publication-content[id]")
+    abort "Publication list row missing its paper anchor" unless row.name == "li" && records.one? && !records.first["id"].empty?
+    records.first["id"]
+  end
+  abort "Empty publication list or duplicate paper anchors" if ids.empty? || ids.uniq != ids
+  page.css(".paper-list details").each do |details|
+    summary = details.element_children.first
+    abort "Publication disclosure missing an accessible summary" unless summary&.name == "summary" && !summary.text.strip.empty?
   end
   page.css(".paper-list button[aria-controls]").each do |button|
     target = page.at_xpath("//*[@id=$id]", nil, id: button["aria-controls"])

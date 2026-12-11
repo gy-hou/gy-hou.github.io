@@ -1,15 +1,3 @@
-document.addEventListener("click", (event) => {
-  const button = event.target.closest(".publication-content button[aria-controls]");
-  if (!button) return;
-  const opening = button.getAttribute("aria-expanded") === "false";
-  for (const toggle of button.closest(".publication-content").querySelectorAll("button[aria-controls]")) {
-    const panel = document.getElementById(toggle.getAttribute("aria-controls"));
-    const expanded = opening && toggle === button;
-    toggle.setAttribute("aria-expanded", String(expanded));
-    panel.hidden = !expanded;
-  }
-});
-
 $(document).ready(function () {
   $("a").removeClass("waves-effect waves-light");
 

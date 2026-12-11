@@ -20,8 +20,7 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr id="{{ item.id | slugify }}">
-            {% assign item_date_format = item.date_format | default: date_format %}
-            <th scope="row">{{ item.date | date: item_date_format }}</th>
+            <th scope="row">{{ item.date | date: date_format }}</th>
             <td>
               {% if item.collection == 'inline_news' or item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}

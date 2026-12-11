@@ -107,10 +107,14 @@ layout: default
   </section>
 
   {% if page.selected_papers %}
-    <section class="home-section home-publications" aria-labelledby="selected-publications">
-      <h2 id="selected-publications">
-        <a href="{{ '/publications/' | relative_url }}">{% include home_text.liquid key='selected_publications' %}</a>
-      </h2>
+    <section class="home-section home-publications publications paper-list publication-featured" aria-labelledby="selected-publications">
+      <div class="publication-heading">
+        <h2 id="selected-publications">{% include home_text.liquid key='selected_publications' %}</h2>
+        <a class="publication-view-all" href="{{ '/publications/' | relative_url }}">
+          {% include bilingual.liquid en='View all publications' zh='查看全部论文' %}
+          {% include ui_icon.liquid name='external' %}
+        </a>
+      </div>
       {% include selected_papers.liquid %}
     </section>
   {% endif %}
