@@ -33,7 +33,7 @@ These are research interests and questions, not claims of completed experiments 
 ## Education
 
 - Master of Computer Science, University of Sydney
-- Master of Finance, University of Science and Technology of China
+- Master of Finance, University of Science and Technology of China. Supervisor: [Prof. Zhiying Liu (刘志迎)](https://bs.ustc.edu.cn/chinese/profile-37.html).
 - B.Sc. (Economics & Management Information Systems). Chinese field wording: 经济学，管理信息系统。
 
 ## Publications (4 listed: https://gy-hou.github.io/publications/)
@@ -90,7 +90,7 @@ Independent Study pairs a self-directed course with a project. Its first public 
 
 ## Personal facts not on the site: say "not listed on the site", never guess
 
-- No PhD program, advisor, supervisor, lab, or employer is listed.
+- No PhD program, PhD advisor, lab, or employer is listed.
 - Undergraduate institutions and all dates of study are not listed.
 - Only if asked whether he has finished the University of Sydney Master of Computer Science: say it isn't listed. Don't raise it otherwise, and never say he has graduated from it or holds it.
 - Citation counts and h-index are not listed.

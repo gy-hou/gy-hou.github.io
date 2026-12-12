@@ -300,6 +300,18 @@ html:not(:lang(zh)) .home-bio-copy > [lang="zh-CN"] {
     font-size: 16px;
     line-height: 1.5;
   }
+
+  .education-supervisor {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--global-text-color-light);
+    font-size: 0.875rem;
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
 }
 
 .home-section .project-index a.btn {

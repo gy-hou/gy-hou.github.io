@@ -84,7 +84,18 @@ layout: default
       </div>
       <div>
         <dt>{% include home_text.liquid key='finance' %}</dt>
-        <dd>{% include home_text.liquid key='ustc' %}</dd>
+        <dd>
+          {% include home_text.liquid key='ustc' %}
+          {% assign supervisor = site.data.publication_translations.authors | where: 'en', 'Zhiying Liu' | first %}
+          {% assign supervisor_name_en = supervisor.en | prepend: 'Prof. ' %}
+          {% assign supervisor_name_zh = supervisor.zh | append: '教授' %}
+          <span class="education-supervisor">
+            {% include home_text.liquid key='finance_supervisor' %}
+            <a href="{{ supervisor.profile_url | escape }}">
+              {%- include bilingual.liquid en=supervisor_name_en zh=supervisor_name_zh -%}
+            </a>
+          </span>
+        </dd>
       </div>
       <div>
         <dt>{% include home_text.liquid key='bsc' %}</dt>

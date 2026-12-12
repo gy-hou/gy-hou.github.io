@@ -73,6 +73,9 @@ finance:
 ustc:
   en: University of Science and Technology of China
   zh: 中国科学技术大学
+finance_supervisor:
+  en: "Supervisor:"
+  zh: 导师：
 bsc:
   en: B.Sc.
   zh: 理学学士
