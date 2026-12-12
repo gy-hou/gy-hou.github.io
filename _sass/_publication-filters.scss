@@ -2,13 +2,17 @@
   .publication-count {
     margin: 0;
     color: var(--paper-secondary);
-    font: 400 15px / 1.5 var(--font-primary);
+    font: 400 13px / 1.5 var(--font-primary);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+
+    span {
+      color: inherit;
+    }
   }
 
   .publication-filters {
-    margin-block: 18px 10px;
+    margin-block: 0 1.5rem;
 
     [hidden],
     &[hidden] {
@@ -16,12 +20,14 @@
     }
   }
 
-  > .bibliography > li[hidden] {
+  .paper-list > [hidden],
+  .paper-list > .bibliography > li[hidden] {
     display: none;
   }
 
   .publication-query {
     position: relative;
+    max-width: 350px;
 
     .ui-icon {
       position: absolute;
@@ -36,14 +42,14 @@
       display: block;
       box-sizing: border-box;
       width: 100%;
-      min-height: 44px;
       padding: 8px 12px;
       padding-inline-start: 38px;
-      border: 1px solid var(--paper-rule);
+      border: 1px solid var(--global-divider-color);
       border-radius: 6px;
-      background: var(--paper-bg);
-      color: var(--paper-heading);
-      font: 400 16px / 1.5 var(--font-primary);
+      background: var(--global-newsletter-bg-color);
+      color: var(--global-newsletter-text-color);
+      box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+      font: inherit;
 
       &::placeholder {
         color: var(--paper-secondary);
@@ -61,23 +67,27 @@
   }
 
   .publication-toolbar {
-    margin-top: 12px;
+    margin-top: 8px;
 
     button,
     select {
       min-height: 32px;
       padding: 4px 10px;
       border: 1px solid var(--paper-rule);
-      border-radius: 4px;
-      background: var(--paper-bg);
-      color: var(--paper-heading);
-      font: 400 14px / 1.4 var(--font-primary);
+      border-radius: 5px;
+      background: var(--global-bg-color);
+      color: var(--paper-secondary);
+      font: 400 13px / 1.5 var(--font-primary);
       cursor: pointer;
+    }
+
+    button span {
+      color: inherit;
     }
 
     button[aria-pressed="true"] {
       border-color: var(--paper-accent);
-      background: var(--paper-selected-bg);
+      background: var(--paper-tag-bg);
       color: var(--paper-accent);
       font-weight: 600;
     }

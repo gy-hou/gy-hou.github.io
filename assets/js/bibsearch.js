@@ -19,7 +19,7 @@ if (filters) {
   labels.push({ element: filters, english: filters.getAttribute("aria-label") });
 
   const normalize = (text) => text.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
-  const paperFields = ".title, .paper-translation, .author, .paper-venue, .paper-status, .paper-extra-topics .paper-topic";
+  const paperFields = ".title, .paper-translation, .author, .periodical, .paper-status, .paper-labels, .paper-extra-topics .paper-topic";
   const papers = Array.from(catalogue.querySelectorAll("[data-publication]"), (record) => {
     const { year, selected, researchArea } = record.dataset;
     // Index both languages and all topics, including those displayed in the disclosure.
@@ -32,6 +32,7 @@ if (filters) {
       text: normalize([year, researchArea, ...fields].join(" ")),
     };
   });
+  const yearLists = catalogue.querySelectorAll(".paper-list > ol.bibliography");
 
   let scope = "all";
   let topic = "";
@@ -70,6 +71,11 @@ if (filters) {
       paper.row.hidden = !visible;
       if (visible) visibleCount += 1;
     }
+    for (const list of yearLists) {
+      const emptyYear = !list.querySelector(":scope > li:not([hidden])");
+      list.hidden = emptyYear;
+      list.previousElementSibling.hidden = emptyYear;
+    }
     for (const button of scopeButtons) {
       button.setAttribute("aria-pressed", String(button.dataset.publicationScope === scope));
     }
@@ -87,7 +93,7 @@ if (filters) {
     updateLanguage();
 
     if (window.CSS?.highlights) {
-      highlightSearchTerm({ search: query, selector: "[data-publication-catalogue] > .bibliography > li:not([hidden])" });
+      highlightSearchTerm({ search: query, selector: "[data-publication-catalogue] .paper-list > ol > li:not([hidden])" });
     }
   }
 

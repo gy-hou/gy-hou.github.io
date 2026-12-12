@@ -42,11 +42,6 @@
     {% elsif thesis contains entry.type %}
       <span class="paper-venue">{{ entry.school }}</span>
     {% endif %}
-    {% if year != blank %}
-      {% unless entry.booktitle contains year %}
-        · <span>{{ year }}</span>
-      {%- endunless %}
-    {% endif %}
     {%- if entry.volume or entry.number %}
       · {{ entry.volume -}}
       {%- if entry.number %}({{ entry.number }}){% endif -%}
@@ -56,15 +51,23 @@
       {{- entry.pages | replace: '--', '–' -}}
     {%- endif -%}
     {%- if translation.indexing %} · {{ translation.indexing | escape }}{% endif %}
-    {% if entry.presentation %}
-      <span class="paper-status paper-talk">
-        {% if entry.note %}{{ entry.note | escape }} · {% endif -%}
-        {{- entry.presentation | escape }}
-      </span>
-    {% elsif entry.note %}
-      <span class="paper-status"> · {% include bilingual.liquid en=entry.note zh=translation.status_zh %}</span>
-    {% endif %}
+    {%- if entry.location %} · {{ entry.location | escape }}{% endif -%}
+    {% if entry.eventdate %}
+      · <time datetime="{{ entry.eventdate | escape }}">{{ entry.eventdate | date: '%B %-d, %Y' }}</time>
+    {% elsif entry.month %}
+      {{ entry.month | capitalize -}}
+    {%- endif %}
   </div>
+  {% if entry.presentation %}
+    <div class="paper-labels">
+      <span class="paper-presentation">{{ entry.presentation | escape }}</span>
+      {% if entry.note -%}
+        <span class="paper-venue">{% include bilingual.liquid en=entry.note zh=translation.status_zh %}</span>
+      {%- endif %}
+    </div>
+  {% elsif entry.note %}
+    <div class="paper-status">{% include bilingual.liquid en=entry.note zh=translation.status_zh %}</div>
+  {% endif %}
 
   {% if page.publication_mode == 'catalogue' and paper_topics.size > 0 %}
     <div class="paper-tags" lang="en">
@@ -75,6 +78,17 @@
   {% endif %}
 
   <div class="paper-actions">
+    {% if translation.summary_en %}
+      <details class="paper-disclosure">
+        <summary class="paper-control">
+          {% include ui_icon.liquid name='details' %}
+          {% include bilingual.liquid en='Summary' zh='研究简介' %}
+        </summary>
+        <div id="{{ entry.key }}-summary" class="paper-detail-body">
+          <p>{% include bilingual.liquid en=translation.summary_en zh=translation.summary_zh %}</p>
+        </div>
+      </details>
+    {% endif %}
     {% if entry.pdf %}
       {% if entry.pdf contains '://' %}
         <a href="{{ entry.pdf }}" class="paper-control">{% include ui_icon.liquid name='file' %}PDF</a>
@@ -91,7 +105,12 @@
     {% if entry.openreview %}
       <a href="{{ entry.openreview }}" class="paper-control">{% include ui_icon.liquid name='external' %}OpenReview</a>
     {% endif %}
-    {% assign article_url = entry.html | default: entry.url %}
+    {% if entry.website %}
+      <a href="{{ entry.website | escape }}" class="paper-control">
+        {% include ui_icon.liquid name='external' %}
+        {% include bilingual.liquid en='Website' zh='论文官网' %}
+      </a>
+    {% endif %}
     {% if article_url %}
       {% if article_url contains '://' %}
         <a href="{{ article_url | escape }}" class="paper-control">
@@ -177,28 +196,11 @@
     {% endif %}
 
     {% capture paper_details %}
-      {% if translation.summary_en %}
-        <div id="{{ entry.key }}-summary">
-          <h4>{% include bilingual.liquid en='Summary' zh='研究简介' %}</h4>
-          <p>{% include bilingual.liquid en=translation.summary_en zh=translation.summary_zh %}</p>
-        </div>
-      {% endif %}
       {% if entry.abstract %}
         <div id="{{ entry.key }}-abstract">
           <h4>{% include bilingual.liquid en='Abstract' zh='摘要' %}</h4>
           <p>{{ entry.abstract }}</p>
         </div>
-      {% endif %}
-      {% if entry.location or entry.eventdate or entry.month %}
-        <p>
-          {% if entry.location %}{{ entry.location | escape }}{% endif -%}
-          {% if entry.eventdate %}
-            {% if entry.location %} · {% endif %}
-            <time datetime="{{ entry.eventdate | escape }}">{{ entry.eventdate | date: '%B %-d, %Y' }}</time>
-          {% elsif entry.month %}
-            {{ entry.month | capitalize }}
-          {% endif %}
-        </p>
       {% endif %}
       {% if paper_topics.size > 0 %}
         <div class="paper-extra-topics" lang="en">
@@ -226,12 +228,6 @@
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
           {% include figure.liquid path=entry_path sizes='200px' class='img-fluid' zoomable=true alt=entry.preview %}
         {% endif %}
-      {% endif %}
-      {% if entry.website %}
-        <a href="{{ entry.website | escape }}" class="paper-control">
-          {% include ui_icon.liquid name='external' %}
-          {% include bilingual.liquid en='Website' zh='论文官网' %}
-        </a>
       {% endif %}
     {% endcapture %}
     {% assign paper_details = paper_details | strip %}

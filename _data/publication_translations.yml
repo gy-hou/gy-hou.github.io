@@ -1,6 +1,7 @@
 # Use the published names and titles in papers.bib for citations.
 authors:
   - { en: Guangyu Hou, zh: 侯光宇 }
+  - { en: Shuo Yang, zh: 杨朔 }
   - { en: Zhiying Liu, zh: 刘志迎 }
   - { en: Hongfang Mo, zh: 莫鸿芳 }
 hou2027task:

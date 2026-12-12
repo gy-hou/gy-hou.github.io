@@ -123,12 +123,15 @@ fields.each do |field|
 end
 [home, publications].each do |page|
   lists = page.css(".paper-list ol.bibliography")
-  abort "Expected a single flat publication list" unless lists.one?
-  rows = lists.first.element_children
-  ids = rows.map do |row|
-    records = row.css("div.publication-content[id]")
-    abort "Publication list row missing its paper anchor" unless row.name == "li" && records.one? && !records.first["id"].empty?
-    records.first["id"]
+  ids = lists.flat_map do |list|
+    heading = list.previous_element
+    abort "Expected a year heading before the publication group" unless heading&.matches?("h2.bibliography")
+    list.element_children.map do |row|
+      records = row.css("div.publication-content[id]")
+      abort "Publication list row missing its paper anchor" unless row.name == "li" && records.one? && !records.first["id"].empty?
+      abort "Publication is grouped under the wrong year" unless records.first["data-year"] == heading.text.strip
+      records.first["id"]
+    end
   end
   abort "Empty publication list or duplicate paper anchors" if ids.empty? || ids.uniq != ids
   page.css(".paper-list details").each do |details|

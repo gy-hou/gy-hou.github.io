@@ -13,7 +13,7 @@ publication_mode: catalogue
 {% capture publication_count %}{% bibliography_count %}{% endcapture %}
 {% assign publication_count = publication_count | plus: 0 %}
 
-<article class="publications paper-list publication-catalogue" data-publication-catalogue>
+<article class="post publication-catalogue" data-publication-catalogue>
   <header class="post-header">
     <div class="publication-heading">
       <h1 class="post-title">{% include bilingual.liquid en=page.title zh=page.title_zh %}</h1>
@@ -23,10 +23,13 @@ publication_mode: catalogue
         <span data-lang-only="zh" lang="zh-CN">篇论文</span>
       </p>
     </div>
-    <p class="sr-only post-description">{% include bilingual.liquid en=page.description zh=page.description_zh %}</p>
+    <p class="post-description">{% include bilingual.liquid en=page.description zh=page.description_zh %}</p>
   </header>
 
 {% include bib_search.liquid %}
-{% bibliography --group_by none %}
+
+<div class="publications paper-list">
+  {% bibliography %}
+</div>
 
 </article>
