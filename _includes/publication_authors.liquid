@@ -12,9 +12,9 @@
       {% assign author_is_self = true %}
     {% endif %}
   {%- endif -%}
-  {% assign coauthor_url = null %}
+  {% assign coauthor_url = identity.profile_url %}
   {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
-  {% if site.data.coauthors[clean_last_name] %}
+  {% if coauthor_url == blank and site.data.coauthors[clean_last_name] %}
     {%- for coauthor in site.data.coauthors[clean_last_name] -%}
       {% if coauthor.firstname contains author.first %}
         {%- assign coauthor_url = coauthor.url -%}
@@ -42,7 +42,7 @@
   {%- if author_is_self -%}
     <strong class="paper-author-self">{{ author_name }}</strong>
   {%- elsif coauthor_url -%}
-    <a href="{{ coauthor_url }}">{{ author_name }}</a>
+    <a href="{{ coauthor_url | escape }}">{{ author_name }}</a>
   {%- else -%}
     {{ author_name }}
   {%- endif -%}
