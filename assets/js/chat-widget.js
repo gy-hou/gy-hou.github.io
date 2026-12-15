@@ -326,20 +326,17 @@
     if (challengeLoading || challengeId != null) return;
     setText(verifyStatus, "verifying");
     retryVerify.hidden = true;
-    if (window.turnstile) return renderVerification();
+    if (typeof window.turnstile?.render === "function") return renderVerification();
     challengeLoading = true;
     const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=academicContactTurnstileReady";
     script.async = true;
-    script.onload = () => {
-      if (window.turnstile?.ready) window.turnstile.ready(renderVerification);
-      else {
-        challengeLoading = false;
-        script.remove();
-        verificationFailed();
-      }
+    window.academicContactTurnstileReady = () => {
+      delete window.academicContactTurnstileReady;
+      renderVerification();
     };
     script.onerror = () => {
+      delete window.academicContactTurnstileReady;
       script.remove();
       challengeLoading = false;
       verificationFailed();
