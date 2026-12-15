@@ -4,9 +4,9 @@ author_name:
 nav_about:
   en: About
   zh: 简介
-nav_blog:
-  en: Blog
-  zh: 博客
+nav_notes:
+  en: Notes
+  zh: 笔记
 nav_publications:
   en: Publications
   zh: 论文
@@ -26,8 +26,8 @@ language:
   en: Site language
   zh: 网站语言
 headline:
-  en: Computer Science & Finance
-  zh: 计算机科学与金融
+  en: "Computer Science @ University of Sydney"
+  zh: "悉尼大学 计算机科学"
 email:
   en: Email
   zh: 邮箱
@@ -50,8 +50,11 @@ collaboration_title:
   en: Research Collaboration
   zh: 科研合作
 collaboration_text:
-  en: I welcome research collaborations on agents and AI for finance. Topics I’m interested in exploring include financial NLP, machine learning for financial problems, and reinforcement learning for decision-making. I’d be happy to exchange ideas or start with a focused research question, a shared task, or a small exploratory project.
-  zh: 欢迎围绕 Agent 与金融 AI 开展科研合作。我希望进一步探索金融 NLP、机器学习在金融问题中的应用，以及强化学习与决策等方向。可以从交流一个具体问题、共同参加 Shared Task，或开展一个小型探索项目开始。
+  en: I welcome research collaborations on AI agents, with a particular interest in agent planning, evaluation, behavior, and multi-agent interaction. I am especially interested in how principles from economics, finance, and behavioral science can inform our understanding of artificial agents and emerging agent economies.
+  zh: 欢迎围绕 AI 智能体开展科研合作，重点关注智能体规划、评估、行为与多智能体交互。我尤其感兴趣的是，如何借鉴经济学、金融学与行为科学的原理，深入理解智能体及其形成的新兴智能体经济。
+collaboration_text_2:
+  en: My research interests also include strategic decision-making, game theory, mechanism design, and AI for finance.
+  zh: 此外，我也关注策略决策、博弈论、机制设计以及金融 AI 等方向。
 get_in_touch:
   en: Get in touch
   zh: 留言联系
@@ -82,6 +85,12 @@ undergraduate_field:
 project_sections:
   en: Project sections
   zh: 项目栏目
+research-systems:
+  en: Research & Systems
+  zh: 研究与系统
+tools-resources:
+  en: Tools & Open Resources
+  zh: 工具与开放资源
 workshops:
   en: Workshops
   zh: 学术工作坊
@@ -134,9 +143,9 @@ publication_placeholder:
   en: Search by title, author, venue, or year
   zh: 按题名、作者、发表刊物或年份搜索
 
-blog_pagination:
-  en: Blog page navigation
-  zh: 博客分页
+notes_pagination:
+  en: Notes page navigation
+  zh: 笔记分页
 site_search_placeholder:
   en: Type to start searching
   zh: 输入关键词搜索

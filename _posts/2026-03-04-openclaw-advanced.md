@@ -6,8 +6,11 @@ body_language: en
 date: 2026-03-04 10:00:00+0800
 description: How to organise workspace memory, test skills on a small task, and connect research tools in OpenClaw. A worked example follows a literature search from query to verified references.
 description_zh: 从整理工作区记忆、测试技能，到将检索结果核回论文原文，本文以一次文献检索为例，说明如何在 OpenClaw 中搭建可复用的研究工作流。
-tags: AI workflow OpenClaw MCP systems
-categories: AI
+tags:
+  - Workflow
+  - Literature Review
+categories:
+  - Research Practice
 featured: false
 giscus_comments: true
 related_posts: false

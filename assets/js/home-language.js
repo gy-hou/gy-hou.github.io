@@ -8,6 +8,11 @@
   const localizedTitle = document.querySelector("title[data-title-zh]");
   const englishTitle = document.title;
   const original = document.querySelector("details[data-original-language]");
+  const projectNotes = document.querySelector("details.project-notes");
+  if (projectNotes && location.hash.length > 1) {
+    const hashTarget = document.getElementById(location.hash.slice(1));
+    if (hashTarget && projectNotes.contains(hashTarget)) projectNotes.open = true;
+  }
 
   function savedLanguage() {
     try {

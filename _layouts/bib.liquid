@@ -77,6 +77,10 @@
     </div>
   {% endif %}
 
+  {% if translation.takeaway_en %}
+    <p class="paper-takeaway">{% include bilingual.liquid en=translation.takeaway_en zh=translation.takeaway_zh %}</p>
+  {% endif %}
+
   <div class="paper-actions">
     {% if translation.summary_en %}
       <details class="paper-disclosure">

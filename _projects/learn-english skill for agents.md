@@ -1,7 +1,8 @@
 ---
 layout: project
-title: learn-english skill for agents
-title_zh: 面向智能体的英语学习技能
+permalink: /projects/learn-english-skill-for-agents/
+title: English Learning Skill
+title_zh: 英语学习 Skill
 description: Vocabulary mnemonics, sentence analysis, and bilingual explanations for English learners.
 description_zh: 为英语学习者提供词汇助记、长难句解析和双语讲解。
 contribution:
@@ -13,14 +14,45 @@ result:
 status:
   en: Both the original prompt collection and the packaged learn-eng skill are publicly available.
   zh: 原始提示词库和已打包的 learn-eng 技能均已公开。
+preview: /assets/img/projects/learn-english-skill.webp
+preview_alt:
+  en: "Sample output from the English Learning Skill showing structured definition, pronunciation, etymological mnemonic, collocations, and usage notes for 'Cosmology'."
+  zh: 英语学习 Skill 实际运行输出截图：展示 Cosmology 的释义、音标、词根助记、常见搭配与易混辨析。
 resources:
   - { en: Agent skill, zh: 智能体技能, url: "https://github.com/gy-hou/learn-eng-skill" }
   - { en: Original Mr.G prompts, zh: Mr.G 原始提示词, url: "https://github.com/EmbraceAGI/Mr.G-Your-AI-English-all-language-Tutor" }
 english_notes:
   en: Original prompt guide (English)
   zh: 早期提示词指南（英文原文）
-importance: 4
-category: research-agent-projects
+importance: 3
+category: tools-resources
+card:
+  id: english-learning-skill
+  variant: tool
+  title:
+    en: English Learning Skill
+    zh: 英语学习 Skill
+  type:
+    en: Learning tool
+    zh: 学习工具
+  status:
+    en: Code available
+    zh: 代码已公开
+  description:
+    en: Vocabulary mnemonics, sentence analysis, and bilingual explanations.
+    zh: 词汇助记、句子分析与双语解释。
+  selected_output:
+    en: A reusable agent skill for English learners.
+    zh: 面向英语学习者的可复用智能体技能。
+  preview:
+    kind: language-notes
+  credit:
+    en: "Original prompts: Mr.G"
+    zh: "原始提示词：Mr.G"
+    href: "https://github.com/EmbraceAGI/Mr.G-Your-AI-English-all-language-Tutor"
+  links:
+    - { kind: primary, en: View project, zh: 查看项目, href: /projects/learn-english-skill-for-agents/, external: false }
+    - { kind: secondary, en: Code, zh: 代码, href: "https://github.com/gy-hou/learn-eng-skill", external: true }
 ---
 
 ## Abstract

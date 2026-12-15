@@ -7,10 +7,15 @@ authors:
 hou2027task:
   original_language: en
   title_zh: 任务成功可能掩盖智能体忠诚度失效：来自大语言模型谈判中剩余重新分配的证据
+  status_zh: 已获接收
+  takeaway_en: Shows that high agreement or task-completion rates in LLM negotiation can conceal surplus redistribution away from the principal’s interests.
+  takeaway_zh: 指出大语言模型谈判中的高协议达成率或任务完成度，可能掩盖剩余价值偏离委托人利益的忠诚度失效问题。
 hou2026strategy:
   original_language: en
   title_zh: 哪些策略调整会影响结果？GLEE 智能体开发中的策略执行与收益评估
   status_zh: 已获 PMLR 接收，待刊
+  takeaway_en: Evaluates pricing and recommendation-handling strategies across 430,964 GLEE matches; targeted rule revisions improved payoffs while an LLM advisor underperformed rule-based controls.
+  takeaway_zh: 基于 430,964 场 GLEE 博弈评估定价与建议采纳策略，发现关键规则调整提升了收益，而 LLM 顾问在谈判主对照中弱于规则基线。
   summary_en: Across 430,964 GLEE matches, selected changes to how agents set prices and use recommendations improved payoffs. In the main negotiation comparison, agents using an LLM advisor earned less than the rule-based controls.
   summary_zh: 在 430,964 场 GLEE 比赛中，部分报价策略和建议信号处理方式的调整提高了收益。在谈判任务的主要对照中，使用大语言模型顾问的智能体收益低于按规则直接决策的智能体。
 liu2021research:
@@ -18,11 +23,15 @@ liu2021research:
   title_en: Research on Influencing Factors of Subsidy Thresholds for Public Sector Funds
   venue_en: Review of Investment Studies
   indexing: CSSCI
+  takeaway_en: System GMM estimates link higher fiscal revenue and household/firm incomes to higher subsidy thresholds for government guidance funds, especially in eastern China.
+  takeaway_zh: 系统 GMM 估计表明，财政收入及居民与企业收入越高，政府引导基金的补贴阈限越高，且这一关联在东部地区最强。
   summary_en: System GMM estimates link higher fiscal revenue and higher household and firm incomes to higher subsidy thresholds for government guidance funds. The estimated associations are strongest in eastern China.
   summary_zh: 系统 GMM 估计显示，财政收入、居民收入及企业收入越高，政府引导基金的补贴阈限也越高。这些因素与补贴阈限的关联在东部地区最强。
 hou2020problems:
   original_language: zh
   title_en: Problems and Countermeasures of Sector-Specific Investment Funds in China's New Economic Phase
   venue_en: Journal of Regional Financial Research
+  takeaway_en: Examines gaps in performance evaluation and oversight of Chinese industrial investment funds alongside tensions between policy goals and private investors’ interests.
+  takeaway_zh: 分析我国产业投资基金在绩效评价与监管机制上的不足，并讨论区域发展差异及政策目标与社会资本利益之间的协调。
   summary_en: The paper examines gaps in performance evaluation and oversight of Chinese industrial investment funds, alongside regional disparities and tensions between policy goals and private investors’ interests.
   summary_zh: 文章分析我国产业投资基金在绩效评价、法律与监管方面存在的问题，并讨论地区发展差异及政策目标与社会资本利益之间的矛盾。

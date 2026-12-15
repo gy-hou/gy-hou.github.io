@@ -23,7 +23,7 @@ unless ENV["JEKYLL_ENV"] == "development"
   %w[local-preview/distill assets/bibliography/2018-12-22-distill.bib].each do |path|
     abort "Distill preview appeared in production: #{path}" if site.join(path).exist?
   end
-  %w[index.html blog/index.html feed.xml sitemap.xml assets/js/search-data.js].each do |path|
+  %w[index.html notes/index.html feed.xml sitemap.xml assets/js/search-data.js].each do |path|
     index = site.join(path)
     abort "Distill preview linked from #{path}" if index.file? && index.read.include?("/local-preview/distill/")
   end
@@ -96,9 +96,11 @@ retired = %w[/people/ /teaching/ /books/ /_pages/dropdown/]
 retired.each do |path|
   abort "Template page still built: #{path}" if site.join(path.delete_prefix("/"), "index.html").file?
 end
-abort "Template or redirect still in sitemap" unless (paths & (retired + ["/repositories/"])).empty?
+abort "Template or redirect still in sitemap" unless (paths & (retired + ["/repositories/", "/blog/"])).empty?
 redirect = Nokogiri::HTML(site.join("repositories/index.html").read)
 abort "Repositories redirect missing" unless redirect.at_css('meta[http-equiv="refresh"]')&.[]("content")&.end_with?("/projects/")
+blog_redirect = Nokogiri::HTML(site.join("blog/index.html").read)
+abort "Blog redirect missing" unless blog_redirect.at_css('meta[http-equiv="refresh"]')&.[]("content")&.end_with?("/notes/")
 
 projects = Nokogiri::HTML(site.join("projects/index.html").read)
 projects.css(".project-preview img").each do |image|

@@ -1,4 +1,15 @@
-<div class="home-motion" id="intro-particles" aria-hidden="true"></div>
+{% assign full_motion = false %}
+{% if page.permalink == '/' or page.permalink == '/projects/' %}
+  {% assign full_motion = true %}
+{% endif %}
+<div
+  class="home-motion{% unless full_motion %} home-motion--calm{% endunless %}"
+  id="intro-particles"
+  {% unless full_motion %}
+    data-motion-intensity="calm"
+  {% endunless %}
+  aria-hidden="true"
+></div>
 <div id="home-motion-controls" class="home-motion-controls" hidden>
   <div
     data-particle-options

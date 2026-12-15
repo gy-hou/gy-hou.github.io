@@ -12,7 +12,11 @@
   }
 
   .publication-filters {
-    margin-block: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-block: 0 1.1rem;
 
     [hidden],
     &[hidden] {
@@ -27,12 +31,15 @@
 
   .publication-query {
     position: relative;
-    max-width: 350px;
+    flex: 0 1 215px;
+    max-width: 240px;
 
     .ui-icon {
       position: absolute;
       top: 50%;
-      inset-inline-start: 13px;
+      inset-inline-start: 10px;
+      width: 14px;
+      height: 14px;
       transform: translateY(-50%);
       color: var(--paper-secondary);
       pointer-events: none;
@@ -42,18 +49,17 @@
       display: block;
       box-sizing: border-box;
       width: 100%;
-      padding: 8px 12px;
-      padding-inline-start: 38px;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 6px;
-      background: var(--global-newsletter-bg-color);
-      color: var(--global-newsletter-text-color);
-      box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
-      font: inherit;
+      min-height: 32px;
+      padding: 4px 10px 4px 31px;
+      border: 1px solid var(--paper-rule);
+      border-radius: 5px;
+      background: transparent;
+      color: var(--global-text-color);
+      font: 400 13px / 1.5 var(--font-primary);
 
       &::placeholder {
         color: var(--paper-secondary);
-        opacity: 1;
+        opacity: 0.9;
       }
     }
   }
@@ -63,11 +69,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .publication-toolbar {
-    margin-top: 8px;
+    margin-top: 0;
 
     button,
     select {
@@ -114,7 +120,15 @@
   }
 
   #bibsearch-empty {
-    margin-block: 18px 8px;
+    flex-basis: 100%;
+    margin-block: 6px 0;
     color: var(--paper-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .publication-query {
+      flex: 1 1 100%;
+      max-width: none;
+    }
   }
 }

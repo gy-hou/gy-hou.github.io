@@ -3,17 +3,17 @@ layout: about
 title: about
 permalink: /
 research_title:
-  en: LLM-based Agents & Multi-Agent Systems
-  zh: 大语言模型智能体与多智能体系统
+  en: AI Agents & Multi-Agent Systems
+  zh: AI 智能体与多智能体系统
 biography:
   en: |
-    My research interests lie broadly in LLM-based agents and multi-agent systems. I am currently exploring how agents reason, make decisions, and interact in complex environments, particularly in economic and financial settings.
+    My research focuses on AI agents and multi-agent systems, with broader interests in AI for finance and economics. Drawing on my background in computer science, economics, and finance, I study how agents plan, make decisions, adapt, and interact.
 
-    My academic background spans computer science at the University of Sydney and finance at the University of Science and Technology of China (USTC).
+    I am particularly interested in how agents pursue their users’ objectives under uncertainty, when they should revise their strategies, and how their behavior and outcomes can be evaluated. I also co-initiated [Agent Ecology Lab](https://agent-ecology-lab.github.io/), an independent, student-led research group.
   zh-CN: |
-    我的研究兴趣主要围绕基于大语言模型的智能体与多智能体系统。目前，我正在探索智能体如何在复杂环境中推理、决策与交互，尤其关注经济与金融场景。
+    我的研究聚焦于 AI 智能体与多智能体系统，并广泛关注金融与经济领域的 AI 研究。结合计算机科学、经济学与金融学背景，我研究智能体如何进行规划、决策、适应与交互。
 
-    我的学术背景涵盖悉尼大学的计算机科学，以及中国科学技术大学的金融学。
+    我尤其关注智能体如何在不确定条件下追求用户目标、何时应当修订策略，以及如何从行为与结果评估其决策。此外，我与合作者共同发起了独立学生研究团队 [Agent Ecology Lab](https://agent-ecology-lab.github.io/zh/)。
 profile:
   image: guangyu-hou-portrait.jpg
   image_alt: Guangyu Hou

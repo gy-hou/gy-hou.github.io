@@ -271,7 +271,6 @@ test("visitors review and edit their own draft, then explicitly submit only thos
   await submission;
   assert.equal(ui.message.value, "");
   assert.equal(ui.get("ai-contact-status").textContent, "The email service accepted your message for delivery to Gary.");
-  assert.equal(ui.get("ai-public-email").href, "mailto:" + publicEmail);
   ui.localize("zh-CN");
   assert.match(ui.get("ai-contact-status").textContent, /邮件服务商已受理/);
 });
@@ -322,9 +321,9 @@ test("a missing or unusable contact endpoint never falls back to a configured ch
     { hostname: "localhost", workerUrl: localChat, contactUrl: contactEndpoint },
   ]) {
     const ui = mount(config);
-    ui.openContact();
+    assert.equal(ui.cta.onclick, undefined);
+    assert.equal(ui.get("ai-chat-modes").hidden, true);
     assert.equal(ui.get("ai-contact").hidden, true);
-    assert.equal(ui.get("ai-public-email").href, "mailto:" + publicEmail);
     assert.equal(ui.hasChallenge(), false);
     await ui.send.onclick();
     assert.equal(ui.requests.length, 0);
@@ -368,9 +367,8 @@ test("a failed contact keeps fields, retries with the same ID and a fresh token,
   assert.match(ui.get("ai-contact-status").textContent, /暂时不可用/);
 });
 
-test("without a configured email address or form the contact link keeps its native action and the assistant offers chat only", async () => {
-  const missing = mount({ key: "", address: "" });
-  assert.equal(missing.get("ai-public-email").hidden, true);
+test("without a configured form the contact link keeps its native action and the assistant offers chat only", async () => {
+  const missing = mount({ key: "" });
   assert.equal(missing.cta.onclick, undefined);
   missing.openAsk();
   assert.equal(missing.get("ai-chat-modes").hidden, true);
@@ -390,37 +388,31 @@ test("without a configured email address or form the contact link keeps its nati
   assert.equal(missing.scripts.length, 0);
 });
 
-test("contact offers one localized native email link without displaying the address", async () => {
-  for (const key of ["", "public-key"]) {
-    const ui = mount({ key });
-    ui.openContact();
-    assert.equal(ui.get("ai-contact-pane").hidden, false);
-    assert.equal(ui.get("ai-contact").hidden, !key);
-    assert.equal(ui.get("ai-chat-modes").hidden, false);
-    assert.equal(ui.get("ai-contact-mode").attrs["aria-pressed"], "true");
-    const link = ui.get("ai-public-email");
-    assert.equal(ui.active(), key ? ui.name : link);
-    assert.equal(link.hidden, false);
-    assert.equal(link.href, "mailto:" + publicEmail);
-    assert.equal(link.onclick, undefined);
-    assert.equal(link.textContent, "Email Gary");
-    assert.equal(ui.includesText(publicEmail), false);
-    assert.match(ui.text("explanation"), /Gary.*email address/);
-    ui.localize("zh-CN");
-    assert.equal(link.textContent, "给 Gary 发邮件");
-    assert.equal(ui.includesText(publicEmail), false);
-    assert.match(ui.text("explanation"), /助手 Gary 留言.*回复.*邮箱/);
-    assert.equal(ui.hasChallenge(), Boolean(key));
-    ui.get("ai-ask-mode").onclick();
-    ui.input.value = "A draft";
-    ui.input.oninput();
-    assert.equal(ui.get("ai-use-question").hidden, !key);
-    ui.get("ai-contact-mode").onclick();
-    await ui.send.onclick();
-    assert.equal(ui.requests.length, 0);
-    assert.equal(ui.escape(), true);
-    assert.equal(ui.active(), ui.cta);
-  }
+test("contact pane shows the localized form without exposing any email link or address", async () => {
+  const ui = mount({ key: "public-key" });
+  ui.openContact();
+  assert.equal(ui.get("ai-contact-pane").hidden, false);
+  assert.equal(ui.get("ai-contact").hidden, false);
+  assert.equal(ui.get("ai-chat-modes").hidden, false);
+  assert.equal(ui.get("ai-contact-mode").attrs["aria-pressed"], "true");
+  assert.equal(ui.get("ai-public-email"), undefined);
+  assert.equal(ui.active(), ui.name);
+  assert.equal(ui.includesText("Email Gary"), false);
+  assert.equal(ui.includesText(publicEmail), false);
+  assert.equal(ui.text("explanation"), undefined);
+  ui.localize("zh-CN");
+  assert.equal(ui.includesText("给 Gary 发邮件"), false);
+  assert.equal(ui.includesText(publicEmail), false);
+  assert.equal(ui.hasChallenge(), true);
+  ui.get("ai-ask-mode").onclick();
+  ui.input.value = "A draft";
+  ui.input.oninput();
+  assert.equal(ui.get("ai-use-question").hidden, false);
+  ui.get("ai-contact-mode").onclick();
+  await ui.send.onclick();
+  assert.equal(ui.requests.length, 0);
+  assert.equal(ui.escape(), true);
+  assert.equal(ui.active(), ui.cta);
 });
 
 test("missing services, unavailable proofs and invalid fields cannot dispatch contact", async () => {

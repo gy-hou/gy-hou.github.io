@@ -1,27 +1,10 @@
 {% assign repo_url = include.repository | split: '/' %}
-{% if site.data.repositories.github_users contains repo_url.first %}
-  {% assign show_owner = false %}
-{% else %}
-  {% assign show_owner = true %}
-{% endif %}
-
-{% if site.data.repositories.repo_description_lines_max %}
-  {% assign max_lines = site.data.repositories.repo_description_lines_max %}
-{% else %}
-  {% assign max_lines = 2 %}
-{% endif %}
-
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.repository }}">
-    <img
-      class="repo-img-light w-100"
-      alt="{{ include.repository }}"
-      src="https://gh-card.dev/repos/{{ include.repository }}.svg"
-    >
-    <img
-      class="repo-img-dark w-100"
-      alt="{{ include.repository }}"
-      src="https://gh-card.dev/repos/{{ include.repository }}.svg"
-    >
+<div class="repo my-2">
+  <a class="repo-card-link" href="https://github.com/{{ include.repository | escape }}" target="_blank" rel="noopener noreferrer">
+    <i class="fa-brands fa-github" aria-hidden="true"></i>
+    <span
+      ><span class="repo-card-owner">{{ repo_url.first | escape }}/</span>{{ repo_url.last | escape -}}
+    </span>
+    {% include ui_icon.liquid name='external' %}
   </a>
 </div>

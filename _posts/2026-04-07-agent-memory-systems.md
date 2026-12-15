@@ -7,8 +7,12 @@ body_language: en
 original_only: true
 description: A research assistant can remember every version of a search query and still run the wrong one. I use the leaked Claude Code build to examine how an agent carries decisions between sessions, revises stale notes, and hands work to another agent.
 description_zh: 研究助手可能记住了每一版检索式，却选错该用的那一版。我结合 Claude Code 泄漏版中的调度工具、记忆架构和 Dream System，讨论如何传承决策、修订旧记录，以及向另一个智能体交接任务。
-tags: technology
-categories: ideas
+tags:
+  - Agent Memory
+  - Multi-Agent
+categories:
+  - Agents & Systems
+featured: true
 related_posts: false
 toc:
   beginning: true

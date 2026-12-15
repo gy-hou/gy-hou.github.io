@@ -118,6 +118,17 @@
     color: var(--paper-secondary);
   }
 
+  .paper-takeaway {
+    max-width: 76ch;
+    margin: 7px 0 2px;
+    color: var(--global-text-color);
+    font: 400 14.5px / 1.56 var(--font-primary);
+
+    span {
+      color: inherit;
+    }
+  }
+
   .paper-actions {
     display: flex;
     flex-wrap: wrap;

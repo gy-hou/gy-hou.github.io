@@ -1,9 +1,14 @@
-- id: workshops
-  title: Workshops
+- id: research-systems
+  title: Research & Systems
+  title_zh: 研究与系统
+  variant: research
   homepage: true
+- id: tools-resources
+  title: Tools & Open Resources
+  title_zh: 工具与开放资源
+  variant: tool
 - id: independent-study
   title: Independent Study
+  title_zh: 自主研修
+  variant: tool
   homepage: true
-- id: research-agent-projects
-  title: Research & Agent Projects
-  title_zh: 研究与智能体项目

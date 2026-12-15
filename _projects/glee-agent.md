@@ -30,8 +30,46 @@ resources:
       zh: GitHub 上的定稿,
       url: "https://github.com/gy-hou/gy-hou.github.io/blob/main/assets/pdf/hou2026-glee-camera-ready.pdf",
     }
-importance: 0
-category: workshops
+importance: 1
+category: research-systems
+card:
+  id: glee-agents
+  variant: research
+  title:
+    en: GLEE Agents
+    zh: GLEE Agents
+  subtitle:
+    en: Strategy & payoff evaluation
+    zh: 策略与收益评估
+  type:
+    en: Research project
+    zh: 研究项目
+  status:
+    en: Paper accepted
+    zh: 论文已接收
+  description:
+    en: How agent strategies shape execution and payoffs in economic games.
+    zh: 研究经济博弈中智能体的策略如何影响执行与收益。
+  my_contribution:
+    en: Co-developed bargaining and persuasion agents and evaluated execution and payoffs.
+    zh: 共同开发谈判与说服智能体，评估其执行表现与收益。
+  selected_output:
+    en: "430,964 matches · 4.31M decisions"
+    zh: "430,964 场比赛 · 431 万次决策"
+  summary_line:
+    en: "430,964 matches · NeurIPS 2026 IAB (PMLR)"
+    zh: "430,964 场对局 · NeurIPS 2026 IAB（PMLR 接收）"
+  output_qualifier:
+    en: Project evaluation scale
+    zh: 项目总体评估规模
+  context:
+    en: "NeurIPS 2026 IAB Workshop · Paper accepted for publication in PMLR"
+    zh: "NeurIPS 2026 IAB Workshop · 论文已获接收，将收录于 PMLR"
+  preview:
+    kind: game-role-tiles
+  links:
+    - { kind: primary, en: View project, zh: 查看项目, href: /projects/glee-agent/, external: false }
+    - { kind: secondary, en: Paper, zh: 论文, href: /assets/pdf/hou2026-glee-camera-ready.pdf, external: false }
 ---
 
 <h2 id="related-publication">{% include bilingual.liquid en='Related publication' zh='相关论文' %}</h2>

@@ -16,8 +16,22 @@ layout: page
   <dd>{% include bilingual.liquid en=page.status.en zh=page.status.zh %}</dd>
 </dl>
 {% include project_links.liquid links=page.resources %}
+{% if page.preview %}
+  <figure class="project-detail-output">
+    <img
+      loading="eager"
+      src="{{ page.preview | relative_url }}"
+      alt="{{ page.preview_alt.en | escape }}"
+      data-alt-en="{{ page.preview_alt.en | escape }}"
+      data-alt-zh="{{ page.preview_alt.zh | escape }}"
+    >
+    {% if page.preview_alt %}
+      <figcaption>{% include bilingual.liquid en=page.preview_alt.en zh=page.preview_alt.zh %}</figcaption>
+    {% endif %}
+  </figure>
+{% endif %}
 {% if page.english_notes %}
-  <details class="post-original project-notes" data-original-language="en" open>
+  <details class="post-original project-notes">
     <summary>{% include bilingual.liquid en=page.english_notes.en zh=page.english_notes.zh %}</summary>
     <div class="reading-prose" lang="en">{{ content }}</div>
   </details>

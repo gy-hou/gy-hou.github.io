@@ -6,17 +6,19 @@ Purpose: the AI assistant's only source of personal facts about Guangyu Hou. The
 
 - Name: Guangyu Hou (Chinese name: 侯光宇; English name: Lucas, also written "Lucas Hou").
 - Homepage: https://gy-hou.github.io
-- Headline: Computer Science & Finance.
+- Headline: Computer Science @ University of Sydney.
 
 ## About (homepage text)
 
-My research interests lie broadly in LLM-based agents and multi-agent systems. I am currently exploring how agents reason, make decisions, and interact in complex environments, particularly in economic and financial settings.
+My research focuses on AI agents and multi-agent systems, with broader interests in AI for finance and economics. Drawing on my background in computer science, economics, and finance, I study how agents plan, make decisions, adapt, and interact.
 
-My academic background spans computer science at the University of Sydney and finance at the University of Science and Technology of China (USTC).
+I am particularly interested in how agents pursue their users’ objectives under uncertainty, when they should revise their strategies, and how their behavior and outcomes can be evaluated. I also co-initiated Agent Ecology Lab (https://agent-ecology-lab.github.io/; Chinese site: https://agent-ecology-lab.github.io/zh/; GitHub: https://github.com/Agent-Ecology-Lab), an independent, student-led research group.
 
 ## Research focus
 
-I welcome research collaborations on agents and AI for finance. Topics I’m interested in exploring include financial NLP, machine learning for financial problems, and reinforcement learning for decision-making. I’d be happy to exchange ideas or start with a focused research question, a shared task, or a small exploratory project.
+I welcome research collaborations on AI agents, with a particular interest in agent planning, evaluation, behavior, and multi-agent interaction. I am especially interested in how principles from economics, finance, and behavioral science can inform our understanding of artificial agents and emerging agent economies.
+
+My research interests also include strategic decision-making, game theory, mechanism design, and AI for finance.
 
 Specific research interests include:
 
@@ -54,31 +56,32 @@ The GLEE paper has an official competition paper page: https://glee-competition.
 
 ## Projects (https://gy-hou.github.io/projects/)
 
-### Workshops
+### Research & Systems
 
-- GLEE Agent Competition: co-developed bargaining, negotiation, and persuasion agents for the NeurIPS 2026 IAB Workshop GLEE Competition. lucas-agent4 ranked 27th on the final agent leaderboard. Evaluated agent execution and payoffs across 430,964 matches and 4.31 million decisions, leading to the first-author paper listed above. Project: https://gy-hou.github.io/projects/glee-agent/. Official competition website: https://glee-competition.com/
+- GLEE Agents (Strategy & payoff evaluation): co-developed bargaining, negotiation, and persuasion agents for the NeurIPS 2026 IAB Workshop GLEE Competition. lucas-agent4 ranked 27th on the final agent leaderboard. Evaluated agent execution and payoffs across 430,964 matches and 4.31 million decisions (overall project evaluation scale), leading to the first-author paper listed above. Project: https://gy-hou.github.io/projects/glee-agent/. Official competition website: https://glee-competition.com/
+- TrendR (Literature review workflows): an agent workflow for literature review, platform trend monitoring, and Obsidian research notes, with CLI tools for saving progress and resuming interrupted runs. Produces paper notes, comparison matrices, review drafts, and BibTeX. https://gy-hou.github.io/projects/trendr/
+
+### Tools & Open Resources
+
+- OpenResource Wiki: an open knowledge base of practical tool guides, curated prompts, and reusable agent skills. Wiki: https://gy-hou.github.io/openresource-wiki/. Details: https://gy-hou.github.io/projects/openresource-wiki/
+- One-click Knowledge Base: developed One-click Knowledge Base Skill, a reusable skill for AI agents, for the WAIC FutureTech OPC Independent Pioneer Challenge (2026). Placed 4th in the Agent Skill contest (specific to the Agent Skill contest, not the whole WAIC event). https://gy-hou.github.io/projects/waic-agent-skill/
+- English Learning Skill: a workflow for vocabulary mnemonics, sentence analysis, and bilingual explanations, adapted from the original Mr.G prompts (https://github.com/EmbraceAGI/Mr.G-Your-AI-English-all-language-Tutor). Packaged skill: https://github.com/gy-hou/learn-eng-skill. Details: https://gy-hou.github.io/projects/learn-english-skill-for-agents/
 
 ### Independent Study
 
 Independent Study pairs a self-directed course with a project. Its first public project is pending.
 
-### Research & Agent Projects
+## Notes & Essays (https://gy-hou.github.io/notes/)
 
-- TrendR: Trend Research. Automated literature review, platform trend monitoring, and Obsidian knowledge management. https://gy-hou.github.io/projects/trendr/
-- OpenResource Wiki: an open-source knowledge base for AI tools, prompts, and agent skills, shared via Xiaohongshu and GitHub. https://gy-hou.github.io/projects/openresource-wiki/
-- WAIC 2026 Agent Skill Competition: developed One-click Knowledge Base Skill, a reusable skill for AI agents, for the WAIC FutureTech OPC Independent Pioneer Challenge. Placed 4th in the Agent Skill contest. This ranking applies to the Agent Skill contest, not the whole WAIC event. https://gy-hou.github.io/projects/waic-agent-skill/
-- learn-english skill for agents: a workflow for vocabulary mnemonics, sentence analysis, and bilingual explanations. The earlier Mr.G prompt protocol and the packaged learn-eng skill are separate artifacts. Packaged skill: https://github.com/gy-hou/learn-eng-skill. https://gy-hou.github.io/projects/learn-english-skill-for-agents/
-
-## Blog (https://gy-hou.github.io/blog/)
-
-- 2026-04-07: "Where Agent Memory Systems Are Headed". How an agent carries decisions between sessions, revises stale notes, and hands work to another agent. https://gy-hou.github.io/blog/2026/agent-memory-systems/
-- 2026-03-04: "Building a Skill Matrix and a Research Workflow in OpenClaw". A worked example of organising workspace memory and verifying literature-search results. https://gy-hou.github.io/blog/2026/openclaw-advanced/
-- 2025-07-11: "Stablecoins — A Compromise Between Cryptocurrency and Official Currency". An English article on reserve backing, issuer credibility, payments and decentralised finance. https://gy-hou.github.io/blog/2025/Stablecoin/
+- 2026-04-07: "Where Agent Memory Systems Are Headed". How an agent carries decisions between sessions, revises stale notes, and hands work to another agent. https://gy-hou.github.io/notes/2026/agent-memory-systems/
+- 2026-03-04: "Building a Skill Matrix and a Research Workflow in OpenClaw". A worked example of organising workspace memory and verifying literature-search results. https://gy-hou.github.io/notes/2026/openclaw-advanced/
+- 2025-07-11: "Stablecoins — A Compromise Between Cryptocurrency and Official Currency". An English article on reserve backing, issuer credibility, payments and decentralised finance. https://gy-hou.github.io/notes/2025/Stablecoin/
 
 ## News
 
 - December 2026: The paper on agent loyalty was accepted as a Contributed Talk at the AAAI 2027 Workshop on Loyal Agents in Montréal, Canada.
 - 2026-12-08: Guangyu will be attending NeurIPS 2026 in Sydney and welcomes discussions and potential research collaborations.
+- October 2026: Together with collaborators, Guangyu founded Agent Ecology Lab (https://agent-ecology-lab.github.io/), an independent, student-led research group on LLM agents, multi-agent systems, and simulated economies.
 
 ## Contact
 
@@ -89,7 +92,7 @@ Independent Study pairs a self-directed course with a project. Its first public 
 
 ## Personal facts not on the site: say "not listed on the site", never guess
 
-- No PhD program, PhD advisor, lab, or employer is listed.
+- No PhD program, PhD advisor, university-affiliated faculty lab, or employer is listed (Agent Ecology Lab is an independent, student-led research group, not an official institutional laboratory).
 - Undergraduate institutions and all dates of study are not listed.
 - Only if asked whether he has finished the University of Sydney Master of Computer Science: say it isn't listed. Don't raise it otherwise, and never say he has graduated from it or holds it.
 - Citation counts and h-index are not listed.
@@ -112,3 +115,4 @@ The assistant reads this log too, so entries must not name facts that are no lon
 - 2026-11-26: updated the research interests.
 - 2026-12-04: grouped the Projects index by workshop participation, independent study, and research and agent projects.
 - 2026-12-06: synced the bilingual homepage introduction, research collaboration invitation and contact address for Gary.
+- 2026-12-15: updated the homepage introduction with concrete research questions and Agent Ecology Lab (October 2026 founding), and updated the Research Collaboration summary.

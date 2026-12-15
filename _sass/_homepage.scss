@@ -19,7 +19,8 @@ html[data-theme="dark"] .academic-home {
     outline-offset: 4px;
   }
 
-  [data-home-text] {
+  [data-home-text],
+  [data-lang-only] {
     color: inherit;
   }
 }
@@ -68,7 +69,10 @@ html[data-theme="dark"] .academic-home {
 
 .home-biography {
   h1 {
-    margin: 0 0 1rem;
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.12rem, 1.7vw, 1.25rem);
+    font-weight: 650;
+    line-height: 1.38;
   }
 }
 
@@ -228,6 +232,10 @@ html:not(:lang(zh)) .home-bio-copy > [lang="zh-CN"] {
     font: var(--reading-copy);
   }
 
+  .collaboration-copy p + p {
+    margin-top: 0.75rem;
+  }
+
   .collaboration-contact {
     display: flex;
     flex-direction: column;
@@ -248,10 +256,18 @@ html:not(:lang(zh)) .home-bio-copy > [lang="zh-CN"] {
     font-size: 1rem;
     font-weight: 650;
     line-height: 1.45;
+    white-space: nowrap;
+
+    span {
+      color: inherit;
+    }
 
     &:hover,
-    &:focus-visible {
+    &:focus,
+    &:focus-visible,
+    &:active {
       background: #f8faf5;
+      border-color: #f8faf5;
       color: var(--home-banner);
       text-decoration: none;
       outline-color: #f8faf5;
@@ -325,10 +341,17 @@ html:not(:lang(zh)) .home-bio-copy > [lang="zh-CN"] {
   line-height: 1.4;
   text-transform: none;
 
+  span {
+    color: inherit;
+  }
+
   &:hover,
-  &:focus-visible {
+  &:focus,
+  &:focus-visible,
+  &:active {
     background: var(--global-theme-color);
-    color: var(--global-bg-color);
+    border-color: var(--global-theme-color);
+    color: var(--global-hover-text-color);
   }
 }
 

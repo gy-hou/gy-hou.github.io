@@ -26,6 +26,10 @@ body {
   overflow: hidden;
   pointer-events: none;
 
+  &.home-motion--calm {
+    opacity: 0.58;
+  }
+
   .motion-gutter {
     position: absolute;
     // A viewport-height scene spreads the approved field too thin on tall screens.

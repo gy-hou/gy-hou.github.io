@@ -1,5 +1,86 @@
-<ul class="project-list">
+<div class="pr-grid">
   {% for project in include.entries %}
-    {% include projects.liquid %}
+    {% assign card = project.card %}
+    {% assign card_id = card.id | default: project.slug | slugify %}
+    {% assign title_en = card.title.en | default: project.card_title | default: project.title %}
+    {% assign title_zh = card.title.zh | default: project.card_title_zh | default: project.title_zh | default: title_en %}
+    {% assign desc_en = card.description.en | default: project.description %}
+    {% assign desc_zh = card.description.zh | default: project.description_zh | default: desc_en %}
+    <article class="pr-card" aria-labelledby="title-{{ card_id }}" data-project-id="{{ card_id }}">
+      {% if card.type or card.status %}
+        <div class="pr-meta">
+          {% if card.type %}
+            <span class="pr-type">{% include bilingual.liquid en=card.type.en zh=card.type.zh %}</span>
+          {% endif %}
+          {% if card.status %}
+            <span class="pr-status">{% include bilingual.liquid en=card.status.en zh=card.status.zh %}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <h3 id="title-{{ card_id }}">
+        <a class="pr-title-link" href="{{ project.url | relative_url }}">{% include bilingual.liquid en=title_en zh=title_zh %}</a>
+      </h3>
+
+      <p class="pr-description">{% include bilingual.liquid en=desc_en zh=desc_zh %}</p>
+
+      {% if project.preview %}
+        <figure class="pr-preview project-preview">
+          <img
+            loading="lazy"
+            src="{{ project.preview | relative_url }}"
+            width="896"
+            height="560"
+            alt="{{ project.preview_alt.en | escape }}"
+            data-alt-en="{{ project.preview_alt.en | escape }}"
+            data-alt-zh="{{ project.preview_alt.zh | escape }}"
+          >
+        </figure>
+      {% elsif card.preview %}
+        {% include project_card_preview.liquid preview=card.preview %}
+      {% endif %}
+
+      {% if card.credit %}
+        <a class="pr-credit" href="{{ card.credit.href | escape }}" target="_blank" rel="noopener noreferrer">
+          {% include bilingual.liquid en=card.credit.en zh=card.credit.zh %}
+        </a>
+      {% elsif card.summary_line %}
+        <p class="pr-tool-output">{% include bilingual.liquid en=card.summary_line.en zh=card.summary_line.zh %}</p>
+      {% elsif card.selected_output %}
+        <p class="pr-tool-output">{% include bilingual.liquid en=card.selected_output.en zh=card.selected_output.zh %}</p>
+      {% endif %}
+
+      {% if card.links.size > 0 %}
+        <div class="pr-card-footer-wrap">
+          <div class="pr-card-footer">
+            {% for link in card.links %}
+              {% assign btn_class = 'pr-button' %}
+              {% if link.kind == 'primary' %}
+                {% assign btn_class = 'pr-button pr-button--primary' %}
+              {% elsif link.kind == 'text' %}
+                {% assign btn_class = 'pr-button pr-button--text' %}
+              {% endif %}
+              {% if link.external %}
+                <a class="{{ btn_class }}" href="{{ link.href | escape }}" target="_blank" rel="noopener noreferrer">
+                  {% include bilingual.liquid en=link.en zh=link.zh %}
+                </a>
+              {% else %}
+                <a class="{{ btn_class }}" href="{{ link.href | relative_url }}">
+                  {% include bilingual.liquid en=link.en zh=link.zh %}
+                </a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="pr-card-footer-wrap">
+          <div class="pr-card-footer">
+            <a class="pr-button pr-button--primary" href="{{ project.url | relative_url }}">
+              {% include bilingual.liquid en='View project' zh='查看项目' %}
+            </a>
+          </div>
+        </div>
+      {% endif %}
+    </article>
   {% endfor %}
-</ul>
+</div>

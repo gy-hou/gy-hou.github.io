@@ -4,7 +4,7 @@
   left: 1.5rem;
   z-index: 3;
   color: var(--global-text-color);
-  font: 400 1rem / 1.5 var(--font-primary);
+  font: 400 0.875rem / 1.5 var(--font-primary);
 }
 
 #ai-chat-wrapper:has(#ai-chat-panel:not([hidden])) {
@@ -45,11 +45,11 @@
 
 #ai-chat-btn {
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border-radius: 50%;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.17);
 }
 
 #ai-chat-panel {
@@ -58,16 +58,16 @@
   left: 0;
   display: flex;
   flex-direction: column;
-  width: 424px;
+  width: 360px;
   max-width: calc(100vw - 3rem);
-  height: 600px;
+  height: 432px;
   max-height: calc(100vh - 5rem);
   max-height: calc(100dvh - 5rem);
   overflow: hidden;
   border: 1px solid var(--global-divider-color);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--global-bg-color);
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.18);
 }
 
 #ai-chat-header,
@@ -80,7 +80,7 @@
 #ai-chat-header {
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.45rem 0.8rem 0.45rem 1rem;
+  padding: 0.36rem 0.65rem 0.36rem 0.9rem;
   background: var(--global-theme-color);
 }
 
@@ -90,15 +90,16 @@
 }
 
 #ai-chat-header span {
-  font-weight: 650;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 #ai-chat-close {
-  min-width: 36px;
-  height: 36px;
+  min-width: 30px;
+  height: 30px;
   border: 0;
   background: none;
-  font-size: 1.55rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
@@ -108,25 +109,27 @@
 
 #ai-chat-preview {
   margin: 0;
-  padding: 0.45rem 1rem;
+  padding: 0.35rem 0.85rem;
   background: var(--global-highlight-color);
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 #ai-chat-modes {
-  gap: 0.4rem;
-  padding: 0.65rem 0.75rem;
+  gap: 0.35rem;
+  padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--global-divider-color);
 }
 
 #ai-chat-modes button {
   flex: 1;
-  min-height: 40px;
-  padding: 0.32rem;
+  min-height: 32px;
+  padding: 0.24rem 0.45rem;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
   color: var(--global-text-color-light);
+  font-size: 0.8125rem;
   line-height: 1.25;
 }
 
@@ -148,15 +151,17 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.5rem;
   overflow-y: auto;
-  padding: 0.85rem;
+  padding: 0.75rem;
 }
 
 .ai-chat-msg {
   max-width: 90%;
-  padding: 0.5rem 0.75rem;
-  border-radius: 10px;
+  padding: 0.45rem 0.68rem;
+  border-radius: 9px;
+  font-size: 0.84375rem;
+  line-height: 1.55;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -176,33 +181,36 @@
 #ai-use-question,
 #ai-verify-retry {
   align-self: flex-start;
-  padding: 0.4rem 0;
+  padding: 0.3rem 0;
   border: 0;
   background: transparent;
   color: var(--global-theme-color);
+  font-size: 0.8125rem;
   text-align: left;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 #ai-use-question {
-  margin: 0 0.85rem 0.35rem;
+  margin: 0 0.75rem 0.3rem;
 }
 
 #ai-chat-input-row {
-  gap: 0.45rem;
-  padding: 0.7rem 0.75rem;
+  gap: 0.4rem;
+  padding: 0.55rem 0.65rem;
   border-top: 1px solid var(--global-divider-color);
 }
 
 #ai-chat-wrapper input,
 #ai-chat-wrapper textarea {
   min-width: 0;
-  padding: 0.45rem 0.6rem;
+  padding: 0.36rem 0.55rem;
   border: 1px solid var(--global-divider-color);
   border-radius: 6px;
   background: var(--global-card-bg-color);
   color: var(--global-text-color);
+  font-size: 0.84375rem;
+  line-height: 1.45;
 }
 
 #ai-chat-input {
@@ -211,8 +219,10 @@
 
 #ai-chat-send,
 #ai-contact-send {
-  padding: 0.48rem 0.9rem;
-  border-radius: 7px;
+  padding: 0.38rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 #ai-contact-pane {
@@ -224,42 +234,44 @@
   height: auto;
 }
 
-#ai-public-email {
-  display: inline-block;
-  margin: 0.6rem 1rem;
-  color: var(--global-theme-color);
-  font-size: 0.9rem;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
 #ai-contact {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.35rem;
-  padding: 0.8rem 1rem 1rem;
+  gap: 0.24rem;
+  padding: 0.6rem 0.85rem 0.75rem;
 }
 
 #ai-contact label,
 #ai-contact p {
   margin: 0;
-  line-height: 1.48;
+  line-height: 1.42;
+}
+
+#ai-contact p {
+  font-size: 0.8125rem;
 }
 
 #ai-contact label {
-  margin-top: 0.5rem;
+  margin-top: 0.28rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+}
+
+#ai-contact label:first-of-type {
+  margin-top: 0;
 }
 
 #ai-contact textarea {
   flex-shrink: 0;
+  height: 4.35rem;
+  min-height: 3.6rem;
   resize: vertical;
 }
 
 #ai-contact-send {
   align-self: flex-start;
-  margin-top: 0.4rem;
+  margin-top: 0.28rem;
 }
 
 #ai-contact p:empty,

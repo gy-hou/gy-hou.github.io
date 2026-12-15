@@ -98,6 +98,7 @@ function DrawingLayer({ className, mount, seed, color, dark, paused }) {
 
 function render() {
   const v4 = variant === "V4";
+  const calm = layer.dataset.motionIntensity === "calm";
   const props = getParticlePreset(variant);
   const visibleSides = sides.filter((side) => side.visible);
   const active = v4 || Boolean(props && supported && visibleSides.length);
@@ -131,13 +132,15 @@ function render() {
             <Particles
               key={String(reduced.matches)}
               {...props}
-              particleCount={v4 ? props.particleCount : 100}
+              particleCount={v4 ? (calm ? Math.round(props.particleCount * 0.5) : props.particleCount) : 100}
+              speed={calm ? props.speed * 0.55 : props.speed}
+              opacity={calm ? props.opacity * 0.65 : props.opacity}
               variation={variation}
               paused={settings.paused}
               lightMode={!dark && props.lightMode}
             />
           )}
-          {v4 && wide && <DrawingLayer className="motion-structure" mount={mountEvolvingPolyhedron} seed={variation} {...settings} />}
+          {v4 && wide && !calm && <DrawingLayer className="motion-structure" mount={mountEvolvingPolyhedron} seed={variation} {...settings} />}
         </div>
       ))}
       {v4 && <DrawingLayer className="motion-center" mount={mountSiteCenterDots} {...settings} />}

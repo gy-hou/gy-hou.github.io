@@ -90,9 +90,9 @@ bing_site_verification:
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: X notes # blog_name will be displayed in your blog page
-blog_description: Tech notes & Industry ideas & Novel mindsets
-permalink: /blog/:year/:title/
+blog_name: Notes & Essays
+blog_description: Notes on agents, research, and financial systems.
+permalink: /notes/:year/:title/
 lsi: false # produce an index for related posts
 
 # Pagination
@@ -301,9 +301,9 @@ jekyll-archives:
   posts:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
     permalinks:
-      year: "/blog/:year/"
-      tags: "/blog/:type/:name/"
-      categories: "/blog/:type/:name/"
+      year: "/notes/:year/"
+      tags: "/notes/:type/:name/"
+      categories: "/notes/:type/:name/"
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 

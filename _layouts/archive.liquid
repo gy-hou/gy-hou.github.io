@@ -23,7 +23,7 @@ layout: default
         <p class="post-description">{% include bilingual.liquid en='Posts from this year' zh='本年度文章' %}</p>
       {% elsif page.type == 'tags' %}
         <h1 class="post-title">
-          {% if page.url contains '/blog/' %}{% include tag_label.liquid tag=page.title %}{% else %}{{ page.title }}{% endif %}
+          {% if page.url contains '/notes/' %}{% include tag_label.liquid tag=page.title %}{% else %}{{ page.title }}{% endif %}
         </h1>
         <p class="post-description">{% include bilingual.liquid en='Posts with this tag' zh='此标签下的文章' %}</p>
       {% endif %}

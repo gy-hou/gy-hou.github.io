@@ -6,9 +6,12 @@ body_language: en
 date: 2025-07-11
 description: A dollar token can trade for less than a dollar. What holds its price near the peg, and what does that mean for people using it to make payments?
 description_zh: 一枚锚定美元的代币，为什么会卖不到一美元？从储备、赎回和交易价格的关系，看稳定币在跨境支付和去中心化金融中的用途。
-tags: Fintech sidebar Industry-ideas
-categories: Ideas
-featured: true
+tags:
+  - Stablecoins
+  - Fintech
+categories:
+  - Finance & Economics
+featured: false
 giscus_comments: true
 related_posts: false
 toc:

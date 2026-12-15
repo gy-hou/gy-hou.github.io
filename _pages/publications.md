@@ -3,10 +3,10 @@ layout: default
 permalink: /publications/
 title: Publications
 title_zh: 研究论文
-description: Research on AI agents, government guidance funds, and industrial investment funds.
-description_zh: 关于人工智能体、政府引导基金与产业投资基金的研究。
+description: Research on AI agents, strategic interaction, and finance.
+description_zh: 关于 AI 智能体、策略交互与金融的研究。
 nav: true
-nav_order: 2
+nav_order: 1
 publication_mode: catalogue
 ---
 

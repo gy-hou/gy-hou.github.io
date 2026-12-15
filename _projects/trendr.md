@@ -15,8 +15,8 @@ status:
   zh: 代码与安装说明已公开。基础配置将结果保存在本地，完整配置支持 Obsidian 与 Zotero。
 preview: /assets/img/projects/trendr.webp
 preview_alt:
-  en: "An excerpt from TrendR’s Agentic RAG review table, reformatted to show three topics and their representative papers: HiPRAG, A-RAG, and RAGCap-Bench."
-  zh: 节选自 TrendR 的 Agentic RAG 综述对比表，重新排版展示三个研究方向及其代表工作 HiPRAG、A-RAG 和 RAGCap-Bench。
+  en: "Terminal output from TrendR’s Agentic RAG 2025 survey run, showing Phases 1–5 (multi-source search, reading, coverage verification, review generation, and Obsidian archiving) and the TL;DR comparison table."
+  zh: TrendR 的 Agentic RAG 2025 实测终端输出截图，展示 Phase 1–5 全流程执行结果与核心发现对比表。
 resources:
   - { en: Source code, zh: 源代码, url: "https://github.com/gy-hou/trendr" }
   - {
@@ -27,8 +27,37 @@ resources:
 english_notes:
   en: Architecture and installation notes (English)
   zh: 架构与安装说明（英文原文）
-importance: 1
-category: research-agent-projects
+importance: 2
+category: research-systems
+card:
+  id: trendr
+  variant: research
+  title:
+    en: TrendR
+    zh: TrendR
+  subtitle:
+    en: Literature review workflows
+    zh: 文献综述工作流
+  type:
+    en: Research system
+    zh: 研究系统
+  status:
+    en: Code available
+    zh: 代码已公开
+  description:
+    en: An agent workflow for literature review, trend monitoring, and research notes.
+    zh: 面向文献综述、趋势追踪与研究笔记整理的智能体工作流。
+  my_contribution:
+    en: Built the review workflow and command-line tools for saving and resuming work.
+    zh: 构建综述工作流，以及保存进度和从中断处恢复的命令行工具。
+  selected_output:
+    en: Paper notes, comparison matrices, review drafts, and BibTeX.
+    zh: 论文笔记、比较矩阵、综述草稿与 BibTeX 参考文献。
+  preview:
+    kind: document-stack
+  links:
+    - { kind: primary, en: View project, zh: 查看项目, href: /projects/trendr/, external: false }
+    - { kind: secondary, en: Code, zh: 代码, href: "https://github.com/gy-hou/trendr", external: true }
 giscus_comments: true
 related_publications: false
 toc:
@@ -80,6 +109,8 @@ Inspired by [karpathy/autoresearch](https://github.com/karpathy/autoresearch) �
 | BibTeX references           | 1–2 hrs        | Automatic                                                      |
 | Archive to knowledge base   | 1 hr           | Auto-sync to Obsidian                                          |
 | **Total**                   | **~20–30 hrs** | **~30 min wait**                                               |
+
+_Note: These durations are illustrative workflow estimates for an initial ~80-candidate / ~10-paper survey pass (pipeline wall-clock execution versus manual first-draft compilation). They do not include subsequent researcher verification of primary sources or manuscript revision._
 
 ---
 

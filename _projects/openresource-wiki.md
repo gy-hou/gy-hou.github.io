@@ -15,13 +15,36 @@ status:
   zh: 已在 GitHub Pages 上线，欢迎贡献内容。
 preview: /assets/img/projects/openresource-wiki.webp
 preview_alt:
-  en: The Wiki prompt library directory groups resources into research, work, study, and everyday life.
-  zh: Wiki 工具库中的提示词目录分为科研、工作、学习和生活四类。
+  en: Homepage of OpenResource Wiki in Cosmos mode, featuring the glowing eclipse emblem and navigation across articles, projects, ideas, and the toolbox.
+  zh: OpenResource Wiki 宇宙模式首页截图，展示日食环形 G 标识及文章、项目、想法与工具库导航。
 resources:
   - { en: Open the wiki, zh: 浏览知识库, url: "https://gy-hou.github.io/openresource-wiki/" }
   - { en: Source code, zh: 源代码, url: "https://github.com/gy-hou/openresource-wiki" }
-importance: 2
-category: research-agent-projects
+importance: 1
+category: tools-resources
+card:
+  id: openresource-wiki
+  variant: tool
+  title:
+    en: OpenResource Wiki
+    zh: OpenResource Wiki
+  type:
+    en: Open resource
+    zh: 开放资源
+  status:
+    en: Public wiki
+    zh: 公开知识库
+  description:
+    en: Practical guides, prompts, and reusable agent skills in one place.
+    zh: 集中整理实用指南、提示词与可复用的智能体技能。
+  selected_output:
+    en: Public guides and reusable automation templates.
+    zh: 公开实操指南与可复用的自动化模板。
+  preview:
+    kind: resource-index
+  links:
+    - { kind: primary, en: Open wiki, zh: 浏览知识库, href: "https://gy-hou.github.io/openresource-wiki/", external: true }
+    - { kind: secondary, en: Details, zh: 详情, href: /projects/openresource-wiki/, external: false }
 giscus_comments: true
 related_publications: false
 repository:
@@ -41,7 +64,7 @@ repository:
 
 <p id="contributing">{% include bilingual.liquid en='Contributors can suggest a tool, improve a prompt, or add a skill through an issue or pull request.' zh='欢迎通过 GitHub 议题或拉取请求推荐工具、改进提示词或补充技能。' %}</p>
 <p class="project-preview-credit">
-  {% include bilingual.liquid en='Directory screenshot cropped from' zh='目录截图裁自' %}
-  <a href="https://gy-hou.github.io/openresource-wiki/toolbox/">OpenResource Wiki · {% include bilingual.liquid en='Toolbox' zh='工具库' %}</a> · © gy-hou ·
+  {% include bilingual.liquid en='Homepage screenshot from' zh='首页截图来自' %}
+  <a href="https://gy-hou.github.io/openresource-wiki/">OpenResource Wiki</a> · © gy-hou ·
   <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
 </p>

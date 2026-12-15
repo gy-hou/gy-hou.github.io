@@ -1,0 +1,88 @@
+{% assign kind = include.preview.kind %}
+<div class="pr-preview" aria-hidden="true">
+  {% case kind %}
+    {% when 'game-role-tiles' %}
+      <svg viewBox="0 0 460 180" fill="none" aria-hidden="true" focusable="false">
+        <g stroke="var(--pr-svg-dash, #759E88)" stroke-width="2" stroke-dasharray="5 7">
+          <path d="M125 125 Q155 54 225 50"/>
+          <path d="M235 50 Q313 56 341 125"/>
+          <path d="M130 135 Q230 162 335 135"/>
+        </g>
+        <g stroke="var(--pr-green)" stroke-width="3">
+          <rect x="195" y="32" width="70" height="48" rx="18" fill="var(--pr-svg-tile, #F7FBF8)"/>
+          <path d="M230 32V20"/>
+          <circle cx="230" cy="16" r="5" fill="var(--pr-svg-accent, #C0D8C8)"/>
+          <rect x="84" y="112" width="70" height="48" rx="18" fill="var(--pr-svg-tile, #F7FBF8)"/>
+          <path d="M119 112v-12"/>
+          <circle cx="119" cy="96" r="5" fill="var(--pr-svg-accent, #C0D8C8)"/>
+          <rect x="306" y="112" width="70" height="48" rx="18" fill="var(--pr-svg-tile, #F7FBF8)"/>
+          <path d="M341 112v-12"/>
+          <circle cx="341" cy="96" r="5" fill="var(--pr-svg-accent, #C0D8C8)"/>
+        </g>
+        <g fill="var(--pr-green)">
+          <circle cx="217" cy="56" r="4"/><circle cx="243" cy="56" r="4"/>
+          <circle cx="106" cy="137" r="4"/><circle cx="132" cy="137" r="4"/>
+          <circle cx="328" cy="137" r="4"/><circle cx="354" cy="137" r="4"/>
+        </g>
+        <path d="M209 103h42a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-21l-12 9v-9h-9a8 8 0 0 1-8-8v-22a8 8 0 0 1 8-8Z" fill="var(--pr-surface)" stroke="var(--pr-svg-stroke, #91B19E)" stroke-width="2"/>
+        <g fill="var(--pr-svg-dot, #638A74)">
+          <circle cx="218" cy="122" r="3"/><circle cx="230" cy="122" r="3"/><circle cx="242" cy="122" r="3"/>
+        </g>
+      </svg>
+    {% when 'document-stack' %}
+      <svg viewBox="0 0 460 180" fill="none" aria-hidden="true" focusable="false">
+        <rect x="94" y="51" width="152" height="110" rx="10" fill="var(--pr-svg-back, #D4E4DA)" stroke="var(--pr-svg-line, #B0CCBB)" stroke-width="2"/>
+        <rect x="151" y="24" width="174" height="124" rx="10" fill="var(--pr-svg-mid, #F0F6F2)" stroke="var(--pr-svg-stroke, #A3C3AF)" stroke-width="2"/>
+        <rect x="194" y="43" width="174" height="126" rx="10" fill="var(--pr-surface)" stroke="var(--pr-svg-stroke, #91B49F)" stroke-width="2"/>
+        <g stroke="var(--pr-svg-line, #BDD4C5)" stroke-width="5" stroke-linecap="round">
+          <path d="M215 68h77M215 88h54M215 108h70M215 129h45M215 149h81"/>
+        </g>
+        <g fill="var(--pr-pale)" stroke="var(--pr-svg-stroke, #A1BFAE)" stroke-width="1.6">
+          <rect x="332" y="82" width="17" height="17" rx="3"/>
+          <rect x="332" y="111" width="17" height="17" rx="3"/>
+          <rect x="332" y="140" width="17" height="17" rx="3"/>
+        </g>
+        <g stroke="var(--pr-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m336 90 3 3 6-7M336 119l3 3 6-7M336 148l3 3 6-7"/>
+        </g>
+      </svg>
+    {% when 'resource-index' %}
+      <svg viewBox="0 0 360 125" fill="none" aria-hidden="true" focusable="false">
+        <g fill="var(--pr-surface)" stroke="var(--pr-svg-stroke, #A2BFAD)" stroke-width="2">
+          <rect x="48" y="24" width="72" height="82" rx="8"/>
+          <rect x="144" y="24" width="72" height="82" rx="8"/>
+          <rect x="240" y="24" width="72" height="82" rx="8"/>
+        </g>
+        <g stroke="var(--pr-svg-line, #B6CFBF)" stroke-width="4" stroke-linecap="round">
+          <path d="M63 42h37M63 54h41M63 66h32M63 78h39M63 90h25M159 42h37M159 54h41M159 66h32M159 78h39M159 90h25M255 42h37M255 54h41M255 66h32M255 78h39M255 90h25"/>
+        </g>
+      </svg>
+    {% when 'knowledge-library' %}
+      <svg viewBox="0 0 360 125" fill="none" aria-hidden="true" focusable="false">
+        <path d="M94 64h54M213 64h53" stroke="var(--pr-svg-dash, #83A491)" stroke-width="2" stroke-dasharray="5 5"/>
+        <g stroke-width="2">
+          <rect x="38" y="32" width="60" height="65" rx="7" fill="var(--pr-surface)" stroke="var(--pr-svg-stroke, #A9C7B5)"/>
+          <rect x="144" y="19" width="72" height="87" rx="8" fill="var(--pr-surface)" stroke="var(--pr-green)"/>
+          <rect x="262" y="32" width="60" height="65" rx="7" fill="var(--pr-surface)" stroke="var(--pr-svg-stroke, #A9C7B5)"/>
+        </g>
+        <g stroke="var(--pr-svg-line, #AAC8B7)" stroke-width="4" stroke-linecap="round">
+          <path d="M51 48h31M51 59h31M51 70h24M51 81h29M158 36h42M158 49h42M158 62h34M158 75h42M158 88h26M275 48h31M275 59h31M275 70h24M275 81h29"/>
+        </g>
+      </svg>
+    {% when 'language-notes' %}
+      <svg viewBox="0 0 360 125" fill="none" aria-hidden="true" focusable="false">
+        <path d="M80 20h104a10 10 0 0 1 10 10v45a10 10 0 0 1-10 10h-52l-17 14V85H80a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10Z" fill="var(--pr-svg-back, #D9E8DF)" stroke="var(--pr-svg-stroke, #91B19D)" stroke-width="2"/>
+        <path d="M162 42h115a10 10 0 0 1 10 10v43a10 10 0 0 1-10 10h-15v12l-18-12h-82a10 10 0 0 1-10-10V52a10 10 0 0 1 10-10Z" fill="var(--pr-surface)" stroke="var(--pr-green)" stroke-width="2"/>
+        <g stroke="var(--pr-svg-line, #A9C6B4)" stroke-width="4" stroke-linecap="round">
+          <path d="M87 39h76M87 51h49M173 61h89M173 75h68M173 89h81"/>
+        </g>
+      </svg>
+  {% endcase %}
+  {% if include.preview.labels %}
+    <div class="pr-preview-labels">
+      {% for label in include.preview.labels %}
+        <span>{% include bilingual.liquid en=label.en zh=label.zh %}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

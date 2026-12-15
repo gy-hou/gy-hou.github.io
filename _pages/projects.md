@@ -1,33 +1,40 @@
 ---
-layout: page
+layout: default
 title: Projects
 title_zh: 项目
 permalink: /projects/
-description: Workshop contributions, independent study projects, and tools, skills, and prompts for AI agents.
-description_zh: 学术工作坊、自主研修项目，以及面向 AI 智能体的工具、技能与提示词。
+description: Research systems, agent tools, and open resources I build.
+description_zh: 我参与构建的研究系统、智能体工具与开放资源。
 nav: true
-nav_order: 3
+nav_order: 2
 ---
 
-<div class="projects">
+<div class="projects projects-redesign">
+  <header class="pr-intro">
+    <h1>{% include bilingual.liquid en=page.title zh=page.title_zh %}</h1>
+    <p>{% include bilingual.liquid en=page.description zh=page.description_zh %}</p>
+  </header>
+
 {% if site.enable_project_categories %}
-  {% for section in site.data.project_sections %}
-    {% assign entries = site.projects | where: "category", section.id | sort: "importance" %}
-    {% if entries.size > 0 or site.preview_empty_projects %}
-      <section aria-labelledby="{{ section.id }}">
-        {% assign labels = site.data.homepage[section.id] %}
-        {% assign section_zh = labels.zh | default: section.title_zh %}
-        <h2 class="category" id="{{ section.id }}">{% include bilingual.liquid en=section.title zh=section_zh %}</h2>
-        {% if entries.size > 0 %}
-          {% include project_cards.liquid entries=entries %}
-        {% else %}
-          <p class="project-empty">{% include bilingual.liquid en='No projects published yet.' zh='暂无公开项目。' %}</p>
-        {% endif %}
-      </section>
-    {% endif %}
-  {% endfor %}
+{% for section in site.data.project_sections %}
+{% assign entries = site.projects | where: "category", section.id | sort: "importance" %}
+{% if entries.size > 0 or site.preview_empty_projects %}
+<section class="pr-section" aria-labelledby="{{ section.id }}">
+{% if forloop.first %}<span id="workshops" class="pr-anchor"></span>{% endif %}
+{% assign labels = site.data.homepage[section.id] %}
+{% assign section_zh = labels.zh | default: section.title_zh %}
+<h2 id="{{ section.id }}">{% include bilingual.liquid en=section.title zh=section_zh %}</h2>
+{% if entries.size > 0 %}
+{% include project_cards.liquid entries=entries variant=section.variant %}
 {% else %}
-  {% assign entries = site.projects | sort: "importance" %}
-  {% include project_cards.liquid entries=entries %}
+<p class="project-empty">{% include bilingual.liquid en='No projects published yet.' zh='暂无公开项目。' %}</p>
 {% endif %}
+</section>
+{% endif %}
+{% endfor %}
+{% else %}
+{% assign entries = site.projects | sort: "importance" %}
+{% include project_cards.liquid entries=entries %}
+{% endif %}
+
 </div>
