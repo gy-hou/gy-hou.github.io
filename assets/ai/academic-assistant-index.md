@@ -82,8 +82,7 @@ Independent Study pairs a self-directed course with a project. Its first public 
 
 ## Contact
 
-- Personal email and research collaborations: houguangyu@ustc.edu
-- Assistant agent Gary: garyofhou@gmail.com
+- For research collaborations or other enquiries, use Get in touch on the homepage. To email Guangyu’s assistant, choose Email Gary.
 - GitHub: https://github.com/gy-hou
 - Rednote (小红书): https://www.rednote.com/user/profile/620828cf000000000202529c
 - X: https://x.com/lucas_xmind
