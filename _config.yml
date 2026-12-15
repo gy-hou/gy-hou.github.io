@@ -6,12 +6,13 @@ title: blank # renders as bold first_name + last_name
 first_name: Guangyu
 middle_name:
 last_name: Hou
-email: houguangyu@ustc.edu
+email: garyofhou@gmail.com
 github_username: gy-hou
 
 assistant:
   worker_url: https://academic-ai-chat.hougarry.workers.dev
-  turnstile_site_key: # Public widget key for the production contact form.
+  contact_url: https://bot-gary-contact.garyofhou.workers.dev/contact # Full HTTPS endpoint for visitor messages, including /contact.
+  turnstile_site_key: 0x4AAAAAAGtKjUS1SfYkEmBG # Public widget key for the production contact form.
 
 contact_note: >
 description: >

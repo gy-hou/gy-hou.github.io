@@ -10,7 +10,7 @@ Purpose: the AI assistant's only source of personal facts about Guangyu Hou. The
 
 ## About (homepage text)
 
-My research interests lie broadly in LLM-based agents and multi-agent systems. I am currently exploring how agents reason, make decisions, and interact in complex environments, particularly in economic and financial settings.
+My research interests lie broadly in LLM-based agents and multi-agent systems. I am currently exploring how agents reason, make decisions, and interact in complex environments, particularly in economic and financial settings. Together with collaborators, I initiated Agent Ecology Lab (https://agent-ecology-lab.github.io/; Chinese site: https://agent-ecology-lab.github.io/zh/; GitHub: https://github.com/Agent-Ecology-Lab), an independent, student-led research group studying LLM agents, multi-agent systems, and simulated economies.
 
 My academic background spans computer science at the University of Sydney and finance at the University of Science and Technology of China (USTC).
 
@@ -79,18 +79,18 @@ Independent Study pairs a self-directed course with a project. Its first public 
 
 - December 2026: The paper on agent loyalty was accepted as a Contributed Talk at the AAAI 2027 Workshop on Loyal Agents in Montréal, Canada.
 - 2026-12-08: Guangyu will be attending NeurIPS 2026 in Sydney and welcomes discussions and potential research collaborations.
+- October 2026: Together with collaborators, Guangyu founded Agent Ecology Lab (https://agent-ecology-lab.github.io/), an independent, student-led research group on LLM agents, multi-agent systems, and simulated economies.
 
 ## Contact
 
-- Personal email and research collaborations: houguangyu@ustc.edu
-- Assistant agent Gary: garyofhou@gmail.com
+- For research collaborations or other enquiries, use Get in touch on the homepage. To email Guangyu’s assistant, choose Email Gary.
 - GitHub: https://github.com/gy-hou
 - Rednote (小红书): https://www.rednote.com/user/profile/620828cf000000000202529c
 - X: https://x.com/lucas_xmind
 
 ## Personal facts not on the site: say "not listed on the site", never guess
 
-- No PhD program, PhD advisor, lab, or employer is listed.
+- No PhD program, PhD advisor, university-affiliated faculty lab, or employer is listed (Agent Ecology Lab is an independent, student-led research group, not an official institutional laboratory).
 - Undergraduate institutions and all dates of study are not listed.
 - Only if asked whether he has finished the University of Sydney Master of Computer Science: say it isn't listed. Don't raise it otherwise, and never say he has graduated from it or holds it.
 - Citation counts and h-index are not listed.
@@ -113,3 +113,4 @@ The assistant reads this log too, so entries must not name facts that are no lon
 - 2026-11-26: updated the research interests.
 - 2026-12-04: grouped the Projects index by workshop participation, independent study, and research and agent projects.
 - 2026-12-06: synced the bilingual homepage introduction, research collaboration invitation and contact address for Gary.
+- 2026-12-15: added Agent Ecology Lab to the homepage introduction and News (October 2026 founding).

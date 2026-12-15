@@ -35,11 +35,8 @@ rednote:
   en: Rednote
   zh: 小红书
 agent_contact:
-  en: Contact My Assistant Agent “Gary”
-  zh: 联系我的智能体助手 Gary
-copy_personal_email:
-  en: Copy Guangyu Hou’s email address
-  zh: 复制侯光宇的邮箱
+  en: Email Gary
+  zh: 给 Gary 发邮件
 copy_agent_email:
   en: Copy Gary’s email address
   zh: 复制 Gary 的邮箱
@@ -47,8 +44,8 @@ copied:
   en: Email address copied.
   zh: 已复制邮箱。
 copy_failed:
-  en: Select the email address to copy it manually.
-  zh: 请选择邮箱地址并手动复制。
+  en: Open the email link to see the address in your mail app.
+  zh: 点击邮件链接，即可在邮件应用中查看地址。
 collaboration_title:
   en: Research Collaboration
   zh: 科研合作

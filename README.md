@@ -54,6 +54,8 @@ npm run purge:css
 bundle exec ruby bin/tests/site-output.rb _site
 ```
 
-The output check expects generated WebP variants. The [Pages workflow](.github/workflows/deploy.yml) builds and checks the static site on pull requests and deploys eligible branch changes. One Cloudflare Worker handles assistant questions and contact messages. [Worker setup and tests](worker/README.md) cover the mail service, recipient, spam protection, and delivery limits. Only the public Worker URL and Turnstile site key belong in the site configuration. Updating public facts only requires updating the index.
+The output check expects generated WebP variants. The [Pages workflow](.github/workflows/deploy.yml) builds and checks the static site on pull requests and deploys eligible branch changes. Updating public facts only requires updating the index.
+
+In `_config.yml`, `assistant.worker_url` receives chat questions. `assistant.contact_url` is the full HTTPS endpoint for the message form, including its path. It can belong to a separate Cloudflare account. Set it together with `assistant.turnstile_site_key` to enable the form. The email link uses the site's `email` setting. Configure the receiving inbox and private mail credentials on the contact Worker. The [Worker setup and tests](worker/README.md) describe the form submission and delivery contract. Loopback previews use `local_assistant_url`, `local_contact_url` and `local_turnstile_site_key`.
 
 Originally built on [al-folio](https://github.com/alshedivat/al-folio). See the [license](LICENSE) for attribution.

@@ -18,20 +18,8 @@ layout: default
           </summary>
           <div class="home-email-addresses">
             <div class="home-email-row">
-              <div>
-                {% include home_text.liquid key='author_name' -%}
-                <br>
-                <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-              </div>
-              {% include copy_email.liquid email=site.email label='copy_personal_email' %}
-            </div>
-            <div class="home-email-row">
-              <div>
-                {% include home_text.liquid key='agent_contact' -%}
-                <br>
-                <a href="mailto:{{ page.agent_email }}">{{ page.agent_email }}</a>
-              </div>
-              {% include copy_email.liquid email=page.agent_email label='copy_agent_email' %}
+              <a href="mailto:{{ site.email | escape }}">{% include home_text.liquid key='agent_contact' %}</a>
+              {% include copy_email.liquid email=site.email label='copy_agent_email' %}
             </div>
             <div id="email-copy-status" role="status"></div>
           </div>
@@ -67,10 +55,9 @@ layout: default
     <div class="collaboration-details">
       <p>{% include home_text.liquid key='collaboration_text' %}</p>
       <div class="collaboration-contact">
-        <a class="collaboration-button" data-open-contact href="mailto:{{ site.email }}?subject=Research%20Collaboration">
+        <a class="collaboration-button" data-open-contact href="mailto:{{ site.email | escape }}?subject=Research%20Collaboration">
           {%- include home_text.liquid key='get_in_touch' -%}
         </a>
-        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </div>
     </div>
   </section>

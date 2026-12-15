@@ -10,8 +10,19 @@ const user = (content) => ({ role: "user", content });
 const assistant = (content) => ({ role: "assistant", content });
 const publicEmail = "academic@example.org";
 const worker = "https://worker.example.org";
+const contactEndpoint = "https://mail.example.net/v2/inbox/gary?source=website";
+const localContact = "http://127.0.0.1:8790/contact";
 
-function mount({ lang = "en", hostname = "site.example.org", workerUrl = worker, key = "public-key", preview = false, override } = {}) {
+function mount({
+  lang = "en",
+  hostname = "site.example.org",
+  workerUrl = worker,
+  contactUrl = contactEndpoint,
+  key = "public-key",
+  address = publicEmail,
+  preview = false,
+  override,
+} = {}) {
   const ids = new Map();
   const all = [];
   const requests = [];
@@ -46,7 +57,7 @@ function mount({ lang = "en", hostname = "site.example.org", workerUrl = worker,
   const cta = element();
   const document = {
     documentElement: { lang },
-    currentScript: { dataset: { workerUrl, publicEmail, turnstileSiteKey: key, preview: String(preview) } },
+    currentScript: { dataset: { workerUrl, contactUrl, publicEmail: address, turnstileSiteKey: key, preview: String(preview) } },
     createElement: element,
     head: {
       appendChild(script) {
@@ -114,6 +125,9 @@ function mount({ lang = "en", hostname = "site.example.org", workerUrl = worker,
   get("ai-contact").reportValidity = () => Boolean(message.value) && (!email.value || email.value.includes("@"));
   return {
     get,
+    text: (key) => all.find((el) => el.dataset.ui === key)?.textContent,
+    includesText: (value) => all.some((el) => el.textContent.includes(value)),
+    hasChallenge: () => Boolean(challenge),
     requests,
     scripts,
     input,
@@ -163,6 +177,7 @@ test("one bilingual panel opens in the requested mode, retains both drafts and r
   assert.equal(ui.get("ai-chat-panel"), panel);
   ui.openAsk();
   assert.equal(ui.get("ai-ask").hidden, false);
+  assert.equal(ui.get("ai-contact-mode").textContent, "Leave information");
   assert.match(ui.transcript()[0], /his background/);
   ui.input.value = "想讨论一个课题";
   ui.openContact();
@@ -170,6 +185,7 @@ test("one bilingual panel opens in the requested mode, retains both drafts and r
   ui.message.value = "My own draft.";
   ui.localize("zh-CN");
   assert.equal(ui.get("ai-ask-mode").textContent, "了解侯光宇");
+  assert.equal(ui.get("ai-contact-mode").textContent, "留言联系");
   assert.equal(ui.send.textContent, "发送留言");
   assert.match(ui.transcript()[0], /我是侯光宇的 AI 助手/);
   assert.equal(ui.escape(), true);
@@ -215,6 +231,12 @@ test("pending chat keeps the next question and commits only ordered, answered pa
   ui.get("ai-use-question").onclick();
   assert.equal(ui.message.value, "And workshops?");
   assert.equal(ui.requests.length, 3);
+  ui.token();
+  const contact = ui.send.onclick();
+  assert.equal(ui.requests[3].url, contactEndpoint);
+  assert.equal(ui.requests[3].body.messages, undefined);
+  ui.respond(3, 200, { accepted: true });
+  await contact;
 });
 
 test("visitors review and edit their own draft, then explicitly submit only those fields", async () => {
@@ -235,7 +257,7 @@ test("visitors review and edit their own draft, then explicitly submit only thos
   ui.send.onclick();
   assert.equal(ui.requests.length, 1);
   const req = ui.requests[0];
-  assert.equal(req.url, worker + "/contact");
+  assert.equal(req.url, contactEndpoint);
   assert.deepEqual(req.body, {
     name: "Visitor",
     replyEmail: "visitor@example.org",
@@ -247,8 +269,71 @@ test("visitors review and edit their own draft, then explicitly submit only thos
   ui.respond(0, 200, { accepted: true });
   await submission;
   assert.equal(ui.message.value, "");
-  assert.equal(ui.get("ai-contact-status").textContent, "Thanks — your message has been received.");
+  assert.equal(ui.get("ai-contact-status").textContent, "The email service accepted your message for delivery to Gary.");
   assert.equal(ui.get("ai-public-email").href, "mailto:" + publicEmail);
+  ui.localize("zh-CN");
+  assert.match(ui.get("ai-contact-status").textContent, /邮件服务商已受理/);
+});
+
+test("a successful local preview submission is explicitly marked as a demo in either language", async () => {
+  const ui = mount({ hostname: "localhost", contactUrl: localContact, preview: true });
+  ui.openContact();
+  ui.message.value = "Preview only";
+  ui.token();
+  const pending = ui.send.onclick();
+  assert.equal(ui.requests[0].url, localContact);
+  ui.respond(0, 200, { accepted: true });
+  await pending;
+  assert.equal(ui.get("ai-contact-status").textContent, "Demo complete. No email was sent.");
+  ui.localize("zh-CN");
+  assert.equal(ui.get("ai-contact-status").textContent, "演示已完成，未发送真实邮件。");
+});
+
+test("a contact-only site can submit without a chat endpoint", async () => {
+  const ui = mount({ workerUrl: "" });
+  ui.openAsk();
+  ui.input.value = "A question";
+  await ui.get("ai-chat-send").onclick();
+  assert.equal(ui.requests.length, 0);
+  ui.openContact();
+  ui.token();
+  ui.message.value = "For Gary";
+  const pending = ui.send.onclick();
+  assert.equal(ui.requests[0].url, contactEndpoint);
+  ui.respond(0, 200, { accepted: true });
+  await pending;
+});
+
+test("a missing or unusable contact endpoint never falls back to a configured chat worker", async () => {
+  const localChat = "http://127.0.0.1:8787/ask";
+  for (const config of [
+    { contactUrl: "" },
+    { contactUrl: "https://" },
+    { contactUrl: "not a url" },
+    { contactUrl: "/contact" },
+    { contactUrl: "mail.example.net/contact" },
+    { contactUrl: "http://mail.example.net/contact" },
+    { contactUrl: localContact },
+    { contactUrl: "https://localhost/contact" },
+    { contactUrl: "https://127.0.0.2/contact" },
+    { contactUrl: "https://messages.localhost./contact" },
+    { contactUrl: "https://[::ffff:127.0.0.1]/contact" },
+    { hostname: "localhost", workerUrl: localChat, contactUrl: contactEndpoint },
+  ]) {
+    const ui = mount(config);
+    ui.openContact();
+    assert.equal(ui.get("ai-contact").hidden, true);
+    assert.equal(ui.get("ai-public-email").href, "mailto:" + publicEmail);
+    assert.equal(ui.hasChallenge(), false);
+    await ui.send.onclick();
+    assert.equal(ui.requests.length, 0);
+    ui.openAsk();
+    ui.input.value = "A question";
+    const pending = ui.get("ai-chat-send").onclick();
+    assert.equal(ui.requests[0].url, config.workerUrl || worker + "/");
+    ui.respond(0, 200, { reply: "An answer" });
+    await pending;
+  }
 });
 
 test("a failed contact keeps fields, retries with the same ID and a fresh token, never treats plain model text as a receipt", async () => {
@@ -282,8 +367,9 @@ test("a failed contact keeps fields, retries with the same ID and a fresh token,
   assert.match(ui.get("ai-contact-status").textContent, /暂时不可用/);
 });
 
-test("without a site key the email link keeps its native action and the assistant offers chat only", async () => {
-  const missing = mount({ key: "" });
+test("without a configured email address or form the contact link keeps its native action and the assistant offers chat only", async () => {
+  const missing = mount({ key: "", address: "" });
+  assert.equal(missing.get("ai-public-email").hidden, true);
   assert.equal(missing.cta.onclick, undefined);
   missing.openAsk();
   assert.equal(missing.get("ai-chat-modes").hidden, true);
@@ -303,8 +389,41 @@ test("without a site key the email link keeps its native action and the assistan
   assert.equal(missing.scripts.length, 0);
 });
 
+test("contact offers one localized native email link without displaying the address", async () => {
+  for (const key of ["", "public-key"]) {
+    const ui = mount({ key });
+    ui.openContact();
+    assert.equal(ui.get("ai-contact-pane").hidden, false);
+    assert.equal(ui.get("ai-contact").hidden, !key);
+    assert.equal(ui.get("ai-chat-modes").hidden, false);
+    assert.equal(ui.get("ai-contact-mode").attrs["aria-pressed"], "true");
+    const link = ui.get("ai-public-email");
+    assert.equal(ui.active(), key ? ui.name : link);
+    assert.equal(link.hidden, false);
+    assert.equal(link.href, "mailto:" + publicEmail);
+    assert.equal(link.onclick, undefined);
+    assert.equal(link.textContent, "Email Gary");
+    assert.equal(ui.includesText(publicEmail), false);
+    assert.match(ui.text("explanation"), /Gary.*email address/);
+    ui.localize("zh-CN");
+    assert.equal(link.textContent, "给 Gary 发邮件");
+    assert.equal(ui.includesText(publicEmail), false);
+    assert.match(ui.text("explanation"), /助手 Gary 留言.*回复.*邮箱/);
+    assert.equal(ui.hasChallenge(), Boolean(key));
+    ui.get("ai-ask-mode").onclick();
+    ui.input.value = "A draft";
+    ui.input.oninput();
+    assert.equal(ui.get("ai-use-question").hidden, !key);
+    ui.get("ai-contact-mode").onclick();
+    await ui.send.onclick();
+    assert.equal(ui.requests.length, 0);
+    assert.equal(ui.escape(), true);
+    assert.equal(ui.active(), ui.cta);
+  }
+});
+
 test("missing services, unavailable proofs and invalid fields cannot dispatch contact", async () => {
-  const local = mount({ hostname: "localhost", preview: true });
+  const local = mount({ hostname: "localhost", address: "", preview: true });
   local.openAsk();
   local.input.value = "Will not leave localhost";
   await local.get("ai-chat-send").onclick();
@@ -313,7 +432,7 @@ test("missing services, unavailable proofs and invalid fields cannot dispatch co
   assert.equal(local.requests.length, 0);
   assert.equal(local.send.disabled, true);
   assert.equal(local.get("ai-chat-preview").hidden, false);
-  const ui = mount({ hostname: "localhost", workerUrl: "http://127.0.0.1:8787/" });
+  const ui = mount({ hostname: "localhost", contactUrl: localContact });
   ui.openContact();
   ui.token();
   ui.message.value = "  ";

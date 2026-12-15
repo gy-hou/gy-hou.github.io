@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
-import worker, { ContactLedger } from "../src/index.js";
+import worker, { ContactLedger } from "../src/contact-worker.js";
+import combinedWorker from "../src/index.js";
 
 const origin = "https://gy-hou.github.io";
 const form = () => ({ requestId: crypto.randomUUID(), message: "  Project idea\nNext step.  ", turnstileToken: "mock-challenge" });
+const scriptUrl = "https://script.google.com/macros/s/test_deployment-1/exec";
+const google = { CONTACT_MAIL_WEBHOOK_URL: scriptUrl, CONTACT_MAIL_WEBHOOK_SECRET: "a7".repeat(32) };
+const resultUrl = "https://script.googleusercontent.com/macros/echo?user_content_key=test";
 
-function fixture(t, settings = {}, db = new DatabaseSync(":memory:")) {
+function fixture(t, settings = {}, entry = worker) {
+  const db = new DatabaseSync(":memory:");
   const env = {
     CONTACT_FROM: "form@example.test",
     CONTACT_TO: "private@example.test",
@@ -56,6 +62,8 @@ function fixture(t, settings = {}, db = new DatabaseSync(":memory:")) {
   const api = {
     mails: [],
     checks: [],
+    googleCalls: [],
+    googleResponse: () => Response.json({ accepted: true }),
     clock: Date.parse("2026-12-04T01:00:00Z"),
     send: () => Response.json({ id: "mock-provider-id" }),
     verify: () => Response.json({ success: true, hostname: "gy-hou.github.io", action: "contact" }),
@@ -64,7 +72,7 @@ function fixture(t, settings = {}, db = new DatabaseSync(":memory:")) {
     },
     post(body, overrides = {}) {
       const h = { Origin: origin, "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2.1", ...overrides };
-      return worker.fetch(new Request("https://worker.example/contact", { method: "POST", headers: h, body: JSON.stringify(body) }), env);
+      return entry.fetch(new Request("https://worker.example/contact", { method: "POST", headers: h, body: JSON.stringify(body) }), env);
     },
   };
   t.mock.method(Date, "now", () => api.clock);
@@ -77,6 +85,10 @@ function fixture(t, settings = {}, db = new DatabaseSync(":memory:")) {
       api.mails.push({ headers: init.headers, body: JSON.parse(init.body) });
       return api.send();
     }
+    if (url === scriptUrl || url === resultUrl) {
+      api.googleCalls.push({ url, ...init });
+      return api.googleResponse(url);
+    }
     throw new Error("Unexpected network request during offline test");
   });
   t.after(() => db.close());
@@ -87,6 +99,109 @@ async function expectError(response, status, code) {
   assert.equal(response.status, status);
   assert.deepEqual(await response.json(), { error: code });
 }
+
+test("the standalone Worker serves only /contact and supports its browser preflight", async () => {
+  const headers = { Origin: origin, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "Content-Type" };
+  const request = (path, method) => new Request("https://contact.example" + path, { method, headers });
+  const preflight = await worker.fetch(request("/contact", "OPTIONS"), {});
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), origin);
+  assert.equal(preflight.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
+  assert.equal(preflight.headers.get("Access-Control-Allow-Headers"), "Content-Type");
+  assert.equal(preflight.headers.get("Vary"), "Origin");
+  await expectError(await worker.fetch(request("/contact", "GET"), {}), 405, "POST only");
+  await expectError(await worker.fetch(request("/", "POST"), {}), 404, "Not found");
+  await expectError(await worker.fetch(request("/chat", "OPTIONS"), {}), 404, "Not found");
+});
+
+test("the original combined Worker keeps its existing contact and chat routes", async (t) => {
+  const api = fixture(t, {}, combinedWorker);
+  assert.deepEqual(await (await api.post(form())).json(), { accepted: true });
+  assert.equal(api.mails.length, 1);
+  const incompleteChat = new Request("https://chat.example/", {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: [] }),
+  });
+  await expectError(await combinedWorker.fetch(incompleteChat, {}), 400, "messages must end with a visitor message");
+});
+
+test("Apps Script receives the signed fixed-recipient message and returns its receipt by GET", async (t) => {
+  const api = fixture(t, { ...google, CONTACT_FROM: undefined, RESEND_API_KEY: undefined });
+  api.googleResponse = (url) => (url === scriptUrl ? Response.redirect(resultUrl, 302) : Response.json({ accepted: true }));
+  const data = { ...form(), name: "访客", replyEmail: "visitor@example.test", message: " 你好\nProject idea 💡 " };
+  assert.deepEqual(await (await api.post(data)).json(), { accepted: true });
+  assert.equal(api.googleCalls.length, 2);
+  const [post, get] = api.googleCalls;
+  const payload = JSON.stringify({
+    id: data.requestId,
+    name: data.name,
+    replyEmail: data.replyEmail,
+    message: data.message,
+    to: "private@example.test",
+  });
+  const timestamp = Math.floor(api.clock / 1000);
+  const signature = createHmac("sha256", google.CONTACT_MAIL_WEBHOOK_SECRET)
+    .update(timestamp + "\n" + payload)
+    .digest("hex");
+  assert.deepEqual(JSON.parse(post.body), { timestamp, payload, signature });
+  assert.equal(post.method, "POST");
+  assert.equal(post.redirect, "manual");
+  assert.deepEqual(post.headers, { "Content-Type": "application/json" });
+  assert.equal(get.url, resultUrl);
+  assert.equal(get.method, "GET");
+  assert.equal(get.redirect, "manual");
+  assert.equal(get.body, undefined);
+  assert.equal(get.headers, undefined);
+  api.restart();
+  assert.equal((await api.post(data)).status, 200);
+  assert.equal(api.googleCalls.length, 2);
+  assert.equal(api.mails.length, 0);
+});
+
+test("Google rejection requires an explicit receipt; incomplete replies retry the same message ID", async (t) => {
+  const api = fixture(t, { ...google, CONTACT_GLOBAL_DAILY_LIMIT: "1" });
+  api.googleResponse = () => Response.json({ accepted: false, rejected: true });
+  await expectError(await api.post(form()), 503, "unavailable");
+  const draft = form();
+  for (const response of [
+    Response.json({ accepted: false }),
+    Response.json({ id: "resend-style acknowledgement" }),
+    Response.json({ accepted: true, rejected: true }),
+    Response.json({ accepted: true }, { status: 503 }),
+    Response.redirect("https://other.example/test", 302),
+    new Response("Login required", { status: 403 }),
+  ]) {
+    api.googleResponse = () => response;
+    await expectError(await api.post(draft), 503, "delivery_uncertain");
+    await expectError(await api.post(form()), 429, "rate_limited");
+    api.clock += 1500;
+  }
+  api.googleResponse = () => Response.json({ accepted: true });
+  assert.equal((await api.post(draft)).status, 200);
+  const retries = api.googleCalls.slice(1).map((call) => JSON.parse(call.body));
+  assert.equal(new Set(retries.map((r) => r.payload)).size, 1);
+  assert.equal(JSON.parse(retries[0].payload).id, draft.requestId);
+  assert.notEqual(retries[0].signature, retries.at(-1).signature);
+  assert.equal(api.mails.length, 0);
+});
+
+test("incomplete or malformed Google configuration cannot fall back to a configured Resend key", async (t) => {
+  const settings = [
+    { ...google, CONTACT_MAIL_WEBHOOK_SECRET: undefined },
+    { ...google, CONTACT_MAIL_WEBHOOK_SECRET: "x".repeat(64) },
+    { ...google, CONTACT_MAIL_WEBHOOK_URL: "" },
+    { ...google, CONTACT_MAIL_WEBHOOK_URL: scriptUrl.replace("/exec", "/dev") },
+    { ...google, CONTACT_MAIL_WEBHOOK_URL: scriptUrl.replace("script.google.com", "example.test") },
+  ];
+  for (const [i, config] of settings.entries()) {
+    await t.test("configuration " + (i + 1), async (subtest) => {
+      const api = fixture(subtest, config);
+      await expectError(await api.post(form()), 503, "unavailable");
+      assert.equal(api.checks.length + api.mails.length + api.googleCalls.length, 0);
+    });
+  }
+});
 
 test("uses only fixed server addresses, retains visitor text, verifies Cloudflare IP and sends independently of chat", async (t) => {
   const api = fixture(t),

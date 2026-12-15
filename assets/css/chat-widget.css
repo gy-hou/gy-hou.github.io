@@ -215,14 +215,29 @@
   border-radius: 7px;
 }
 
+#ai-contact-pane {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#ai-chat-panel:has(#ai-contact-pane:not([hidden]) form[hidden]) {
+  height: auto;
+}
+
+#ai-public-email {
+  display: inline-block;
+  margin: 0.6rem 1rem;
+  color: var(--global-theme-color);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 #ai-contact {
   display: flex;
-  flex: 1;
-  min-height: 0;
   flex-direction: column;
   align-items: stretch;
   gap: 0.35rem;
-  overflow-y: auto;
   padding: 0.8rem 1rem 1rem;
 }
 
@@ -250,19 +265,6 @@
 #ai-contact p:empty,
 #ai-verification:empty {
   display: none;
-}
-
-#ai-contact-fallback {
-  flex: none;
-  margin: 0;
-  padding: 0.55rem 1rem;
-  border-top: 1px solid var(--global-divider-color);
-  color: var(--global-text-color-light);
-  overflow-wrap: anywhere;
-}
-
-#ai-contact-fallback a {
-  text-decoration: underline;
 }
 
 @media (max-width: 576px) {

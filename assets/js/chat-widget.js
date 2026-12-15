@@ -2,19 +2,32 @@
 (function () {
   if (document.getElementById("ai-chat-wrapper")) return;
   const config = document.currentScript.dataset;
-  const isLocal = (hostname) => ["localhost", "127.0.0.1", "[::1]"].includes(hostname);
+  function isLocal(hostname) {
+    const host = hostname.toLowerCase().replace(/\.$/, "");
+    if (host === "localhost" || host.endsWith(".localhost") || host === "[::1]") return true;
+    // URL hostnames are normalized, including IPv4-mapped IPv6 addresses.
+    return /^127(?:\.\d+){3}$/.test(host) || /^\[::ffff:7f[\da-f]{2}:[\da-f]{1,4}\]$/.test(host);
+  }
   const localPage = isLocal(location.hostname);
-  let workerUrl;
-  const configuredWorker = window.__AI_CHAT_WORKERS__?.academic || config.workerUrl;
-  if (configuredWorker) {
-    const url = new URL(configuredWorker, location.href);
-    if ((url.protocol === "https:" || (isLocal(url.hostname) && url.protocol === "http:")) && (!localPage || isLocal(url.hostname))) {
-      workerUrl = url.href;
+  const isPreview = localPage && config.preview === "true";
+  function endpoint(value, service) {
+    if (!value?.trim()) return;
+    try {
+      const url = service === "chat" ? new URL(value, location.href) : new URL(value);
+      const localTarget = isLocal(url.hostname);
+      if (localPage && !localTarget) return;
+      if (service === "contact" && !localPage && localTarget) return;
+      if (url.protocol === "https:" || (url.protocol === "http:" && localTarget)) return url.href;
+    } catch {
+      // Leave this service unavailable when its URL is invalid.
     }
   }
-  const publicEmail = config.publicEmail;
+  const chatUrl = endpoint(window.__AI_CHAT_WORKERS__?.academic || config.workerUrl, "chat");
+  const contactUrl = endpoint(config.contactUrl, "contact");
+  const publicEmail = config.publicEmail?.trim();
   const siteKey = config.turnstileSiteKey?.trim();
-  const contactEnabled = Boolean(workerUrl && siteKey);
+  const formEnabled = Boolean(contactUrl && siteKey);
+  const contactAvailable = Boolean(publicEmail || formEnabled);
   const messages = [];
   let lastQuestion = "";
   let opener;
@@ -27,12 +40,12 @@
     close: ["Close assistant", "关闭助手"],
     preview: ["Local preview · Demo replies and messages. No email is sent.", "本地预览 · 问答和留言均为演示，不会发送邮件。"],
     ask: ["Ask about Guangyu", "了解侯光宇"],
-    contact: ["Leave a message", "留言联系"],
+    contact: ["Leave information", "留言联系"],
     modes: ["Assistant mode", "助手模式"],
-    welcome: contactEnabled
+    welcome: formEnabled
       ? [
-          "Hi, I’m Guangyu’s AI assistant. I can help you explore his background, research and projects, or leave him a message.",
-          "你好，我是侯光宇的 AI 助手。你可以向我了解他的背景、研究与项目，也可以在这里给他留言。",
+          "Hi, I’m Guangyu’s AI assistant. I can help you explore his background, research and projects, or leave information for his assistant Gary.",
+          "你好，我是侯光宇的 AI 助手。你可以向我了解他的背景、研究与项目，也可以在这里给他的助手 Gary 留言。",
         ]
       : [
           "Hi, I’m Guangyu’s AI assistant. I can help you explore his background, research and projects.",
@@ -46,24 +59,26 @@
     draft: ["Use my question as a message draft", "将我的问题用作留言草稿"],
     reviewDraft: ["Review my message draft", "查看我的留言草稿"],
     explanation: [
-      "Leave a message for Guangyu below. Please include your email address if you’d like a reply.",
-      "你可以在这里给侯光宇留言。如果希望收到回复，请留下你的邮箱。",
+      "Leave information for Gary, Guangyu’s AI assistant. Include your email address if you’d like a reply.",
+      "你可以在这里给侯光宇的 AI 助手 Gary 留言。如果希望收到回复，请留下你的邮箱。",
     ],
     name: ["Name (optional)", "姓名（选填）"],
     email: ["Reply email (optional)", "回复邮箱（选填）"],
     message: ["Message", "留言"],
     sendMessage: ["Send message", "发送留言"],
     sending: ["Sending…", "发送中…"],
-    accepted: ["Thanks — your message has been received.", "谢谢，你的留言已收到。"],
-    direct: ["Contact by email", "直接邮件联系"],
+    accepted: isPreview
+      ? ["Demo complete. No email was sent.", "演示已完成，未发送真实邮件。"]
+      : ["The email service accepted your message for delivery to Gary.", "邮件服务商已受理，会向 Gary 投递你的留言。"],
+    emailGary: ["Email Gary", "给 Gary 发邮件"],
     verifying: ["Verifying…", "正在验证…"],
     verifyError: ["Verification failed. Please try again.", "验证失败，请重试。"],
     retryVerify: ["Retry verification", "重新验证"],
     invalid: ["Please check your details and enter a message.", "请核对表单并填写留言。"],
-    unavailable: ["Message delivery is unavailable. You can use the email address below.", "留言服务暂时不可用，你可以使用下方邮箱联系。"],
+    unavailable: ["Message delivery is unavailable. You can contact us by email.", "留言服务暂时不可用，你可以通过邮件联系。"],
     uncertain: [
-      "Delivery could not be confirmed. Retry the same message or contact Guangyu by email.",
-      "暂时无法确认是否收到。可重试同一条留言，或通过下方邮箱联系。",
+      "Delivery could not be confirmed. Retry the same message or follow up by email.",
+      "暂时无法确认投递状态。可重试同一条留言，或通过邮件联系。",
     ],
     rateLimit: ["The message limit has been reached. Please try again later or use email.", "留言已达到频率或数量限制，请稍后重试或使用邮箱。"],
     expired: ["This submission can no longer be retried. Please follow up by email.", "这次提交已无法重试，请通过邮箱联系。"],
@@ -84,24 +99,26 @@
       <p id="ai-chat-preview" data-ui="preview" hidden></p>
       <div id="ai-chat-modes" role="group">
         <button type="button" id="ai-ask-mode" aria-controls="ai-ask" aria-pressed="true" data-ui="ask"></button>
-        <button type="button" id="ai-contact-mode" aria-controls="ai-contact" aria-pressed="false" data-ui="contact"></button>
+        <button type="button" id="ai-contact-mode" aria-controls="ai-contact-pane" aria-pressed="false" data-ui="contact"></button>
       </div>
       <div id="ai-ask">
         <div id="ai-chat-messages" role="log" aria-live="polite"><div class="ai-chat-msg ai-chat-assistant" data-ui="welcome"></div></div>
         <button type="button" id="ai-use-question" data-ui="draft" hidden></button>
         <div id="ai-chat-input-row"><input id="ai-chat-input" type="text" maxlength="200"><button type="button" id="ai-chat-send" data-ui="send"></button></div>
       </div>
-      <form id="ai-contact" hidden>
-        <p data-ui="explanation"></p>
-        <label for="ai-contact-name" data-ui="name"></label><input id="ai-contact-name" autocomplete="name" maxlength="100">
-        <label for="ai-contact-email" data-ui="email"></label><input id="ai-contact-email" type="email" autocomplete="email" maxlength="254">
-        <label for="ai-contact-message" data-ui="message"></label><textarea id="ai-contact-message" rows="4" maxlength="4000" required></textarea>
-        <div id="ai-verification"></div><p id="ai-verify-status" role="status"></p>
-        <button type="button" id="ai-verify-retry" data-ui="retryVerify" hidden></button>
-        <button type="button" id="ai-contact-send" data-ui="sendMessage" disabled></button>
-        <p id="ai-contact-status" role="status"></p>
-      </form>
-      <p id="ai-contact-fallback" hidden><span data-ui="direct"></span> · <a id="ai-public-email"></a></p>
+      <div id="ai-contact-pane" hidden>
+        <a id="ai-public-email" data-ui="emailGary" hidden></a>
+        <form id="ai-contact" hidden>
+          <p data-ui="explanation"></p>
+          <label for="ai-contact-name" data-ui="name"></label><input id="ai-contact-name" autocomplete="name" maxlength="100">
+          <label for="ai-contact-email" data-ui="email"></label><input id="ai-contact-email" type="email" autocomplete="email" maxlength="254">
+          <label for="ai-contact-message" data-ui="message"></label><textarea id="ai-contact-message" rows="4" maxlength="4000" required></textarea>
+          <div id="ai-verification"></div><p id="ai-verify-status" role="status"></p>
+          <button type="button" id="ai-verify-retry" data-ui="retryVerify" hidden></button>
+          <button type="button" id="ai-contact-send" data-ui="sendMessage" disabled></button>
+          <p id="ai-contact-status" role="status"></p>
+        </form>
+      </div>
     </section>`;
   document.body.appendChild(wrapper);
   const el = (id) => document.getElementById(id);
@@ -120,10 +137,12 @@
   const verifyStatus = el("ai-verify-status");
   const retryVerify = el("ai-verify-retry");
   const publicLink = el("ai-public-email");
-  el("ai-chat-preview").hidden = !(localPage && config.preview === "true");
-  el("ai-chat-modes").hidden = !contactEnabled;
-  publicLink.textContent = publicEmail;
-  publicLink.href = "mailto:" + publicEmail;
+  if (publicEmail) {
+    publicLink.href = "mailto:" + publicEmail;
+    publicLink.hidden = false;
+  }
+  el("ai-chat-preview").hidden = !isPreview;
+  el("ai-chat-modes").hidden = !contactAvailable;
 
   const lang = () => (document.documentElement.lang.toLowerCase().startsWith("zh") ? "zh" : "en");
   const t = (key) => strings[key][lang() === "zh" ? 1 : 0];
@@ -145,7 +164,7 @@
   new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   function updateDraftButton() {
-    draftButton.hidden = !contactEnabled || !(input.value.trim() || lastQuestion);
+    draftButton.hidden = !formEnabled || !(input.value.trim() || lastQuestion);
     setText(draftButton, message.value ? "reviewDraft" : "draft");
   }
   function openMode(contact, trigger) {
@@ -154,13 +173,17 @@
     launcher.hidden = true;
     launcher.setAttribute("aria-expanded", "true");
     ask.hidden = contact;
-    form.hidden = !contact;
-    el("ai-contact-fallback").hidden = !contact;
+    el("ai-contact-pane").hidden = !contact;
+    form.hidden = !contact || !formEnabled;
     el("ai-ask-mode").setAttribute("aria-pressed", String(!contact));
     el("ai-contact-mode").setAttribute("aria-pressed", String(contact));
     if (contact) {
-      prepareVerification();
-      (message.value ? message : name).focus();
+      if (formEnabled) {
+        prepareVerification();
+        (message.value ? message : name).focus();
+      } else {
+        publicLink.focus();
+      }
     } else {
       updateDraftButton();
       input.focus();
@@ -173,7 +196,7 @@
     (opener || launcher).focus();
   }
   launcher.onclick = () => openMode(false, launcher);
-  if (contactEnabled) {
+  if (contactAvailable) {
     document.querySelectorAll("[data-open-contact]").forEach((trigger) => {
       trigger.onclick = (event) => {
         event.preventDefault();
@@ -182,6 +205,8 @@
     });
     el("ai-ask-mode").onclick = () => openMode(false);
     el("ai-contact-mode").onclick = () => openMode(true);
+  }
+  if (formEnabled) {
     draftButton.onclick = () => {
       if (!message.value && !message.readOnly) message.value = input.value.trim() ? input.value : lastQuestion;
       openMode(true);
@@ -231,8 +256,8 @@
     const question = { role: "user", content: text };
     let errorKey = "chatUnavailable";
     try {
-      if (workerUrl) {
-        const response = await post(workerUrl, { messages: messages.concat(question) });
+      if (chatUrl) {
+        const response = await post(chatUrl, { messages: messages.concat(question) });
         if (response.ok) {
           const { reply } = await response.json();
           if (typeof reply === "string" && reply.trim()) {
@@ -349,7 +374,7 @@
     updateSend();
     setText(status, "sending");
     try {
-      const response = await post(new URL("/contact", workerUrl).href, { ...fields, requestId, turnstileToken: verificationToken });
+      const response = await post(contactUrl, { ...fields, requestId, turnstileToken: verificationToken });
       const data = await response.json();
       if (response.status === 200 && data.accepted === true) {
         name.value = email.value = message.value = "";

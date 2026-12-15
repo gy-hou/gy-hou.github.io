@@ -10,7 +10,8 @@
  * - How the assistant behaves (rules, model, limits): CONFIG and RULES below, then redeploy.
  */
 
-import { contact } from "./contact.js";
+import contactWorker from "./contact-worker.js";
+import { checkPost, corsHeaders, json } from "./http.js";
 export { ContactLedger } from "./contact.js";
 
 const CONFIG = {
@@ -22,7 +23,6 @@ const CONFIG = {
   maxMessageChars: 1000, // longer visitor messages are cut
   rateLimitPerMinute: 20, // per visitor IP; best effort, counted per worker instance
   upstreamTimeoutMs: 30000,
-  allowedOrigins: ["https://gy-hou.github.io"], // http://localhost and 127.0.0.1 are always allowed
   indexUrl: "https://raw.githubusercontent.com/gy-hou/gy-hou.github.io/main/assets/ai/academic-assistant-index.md",
   indexCacheMs: 5 * 60 * 1000,
   maxIndexChars: 30000,
@@ -37,7 +37,7 @@ How to answer:
 - Everything else is open: universities and their programs, research fields, methods (e.g. PPO, Actor-Critic), finance and AI concepts, career questions. Answer from your own knowledge and connect it to his work when relevant.
 - If general knowledge may be outdated or uncertain (e.g. a university's current programs), say so briefly and suggest the official source.
 - Only give links that appear in the site index. Name other sources without a URL.
-- When a visitor wants to contact Guangyu, help them draft a message for the widget's Leave a message form. Only the form's delivery service can confirm acceptance. You have no access to send mail, confirm a delivery, or see private mail settings.
+- When asked how to get in touch, direct visitors to Get in touch or Email Gary on the homepage. Visitors can include their own address in the Leave information form for a reply. You can help draft a message. Only the visitor submits it, and only the delivery service can confirm acceptance.
 - Keep answers concise and practical (under 200 words).`;
 
 const REPLIES = {
@@ -47,21 +47,12 @@ const REPLIES = {
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname === "/contact") return contactWorker.fetch(request, env);
+
     const origin = request.headers.get("Origin") || "";
     const cors = corsHeaders(origin);
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method !== "POST") return json({ error: "POST only" }, 405, cors);
-    // Blocks other sites and bare scripts. A determined caller can fake Origin; the rate limit is the backstop.
-    if (!isAllowedOrigin(origin)) return json({ error: "Origin not allowed" }, 403, cors);
-
-    if (new URL(request.url).pathname === "/contact") {
-      try {
-        const response = await contact(request, env, new URL(origin).hostname);
-        return new Response(response.body, { status: response.status, headers: { ...Object.fromEntries(response.headers), ...cors } });
-      } catch {
-        return json({ error: "unavailable" }, 503, cors);
-      }
-    }
+    const earlyResponse = checkPost(request, origin, cors);
+    if (earlyResponse) return earlyResponse;
 
     let body;
     try {
@@ -167,22 +158,4 @@ function isRateLimited(ip) {
   recentRequests.set(ip, hits);
   if (recentRequests.size > 10_000) recentRequests.clear();
   return hits.length > CONFIG.rateLimitPerMinute;
-}
-
-function isAllowedOrigin(origin) {
-  return CONFIG.allowedOrigins.includes(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-}
-
-function corsHeaders(origin) {
-  return {
-    "Access-Control-Allow-Origin": isAllowedOrigin(origin) ? origin : CONFIG.allowedOrigins[0],
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Max-Age": "86400",
-    Vary: "Origin",
-  };
-}
-
-function json(data, status, cors) {
-  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", ...cors } });
 }

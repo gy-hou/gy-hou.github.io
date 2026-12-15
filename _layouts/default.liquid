@@ -78,19 +78,22 @@
     {% include scripts/search.liquid %}
     {% if jekyll.environment == 'production' %}
       {% assign assistant_endpoint = site.assistant.worker_url %}
+      {% assign contact_endpoint = site.assistant.contact_url %}
       {% assign challenge_key = site.assistant.turnstile_site_key %}
     {% else %}
       {% assign assistant_endpoint = site.local_assistant_url %}
+      {% assign contact_endpoint = site.local_contact_url %}
       {% assign challenge_key = site.local_turnstile_site_key %}
     {% endif %}
     <script
       src="{{ '/assets/js/chat-widget.js' | relative_url | bust_file_cache }}"
       data-icons-url="{{ '/assets/img/ui-icons.svg' | relative_url }}"
       data-worker-url="{{ assistant_endpoint | escape }}"
+      data-contact-url="{{ contact_endpoint | escape }}"
       data-turnstile-site-key="{{ challenge_key | escape }}"
       data-public-email="{{ site.email | escape }}"
-      {% if jekyll.environment != 'production' and site.local_assistant_url %}
-        data-preview="true"
+      {% if jekyll.environment != 'production' %}
+        {% if assistant_endpoint or contact_endpoint %}data-preview="true"{% endif %}
       {% endif %}
       defer
     ></script>

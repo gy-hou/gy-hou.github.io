@@ -5,6 +5,15 @@ const sydneyDay = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Sydney
 const fieldNames = new Set(["name", "replyEmail", "message", "requestId", "turnstileToken"]);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const mailbox = /^[A-Z0-9_+'%=-]+(?:\.[A-Z0-9_+'%=-]+)*@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i;
+const appsScriptExec = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+function mailConfigured(env) {
+  if (!mailbox.test(env.CONTACT_TO || "")) return false;
+  if (env.CONTACT_MAIL_WEBHOOK_URL !== undefined || env.CONTACT_MAIL_WEBHOOK_SECRET !== undefined) {
+    return appsScriptExec.test(env.CONTACT_MAIL_WEBHOOK_URL || "") && /^[0-9a-f]{64}$/i.test(env.CONTACT_MAIL_WEBHOOK_SECRET || "");
+  }
+  return Boolean(env.RESEND_API_KEY) && mailbox.test(env.CONTACT_FROM || "") && env.CONTACT_FROM.toLowerCase() !== env.CONTACT_TO.toLowerCase();
+}
 
 function reply(status, error) {
   return Response.json(error ? { error } : { accepted: true }, { status, headers: { "Cache-Control": "no-store" } });
@@ -79,7 +88,8 @@ async function contactTags(env, ip, fields) {
     const bytes = await crypto.subtle.sign("HMAC", key, encoder.encode(JSON.stringify(fields)));
     return btoa(String.fromCharCode(...new Uint8Array(bytes)));
   };
-  return Promise.all([tag(["ip", ip]), tag(["mail", env.CONTACT_FROM, env.CONTACT_TO, fields.name, fields.replyEmail, fields.message])]);
+  const sender = env.CONTACT_MAIL_WEBHOOK_URL || env.CONTACT_FROM;
+  return Promise.all([tag(["ip", ip]), tag(["mail", sender, env.CONTACT_TO, fields.name, fields.replyEmail, fields.message])]);
 }
 
 export async function contact(request, env, hostname) {
@@ -87,16 +97,7 @@ export async function contact(request, env, hostname) {
   if (fields instanceof Response) return fields;
   const ip = request.headers.get("CF-Connecting-IP");
   if (!ip || ip.length > 45 || !/^[0-9a-f:.]+$/i.test(ip)) return reply(503, "unavailable");
-  if (
-    !env.CONTACT_LEDGER ||
-    !env.TURNSTILE_SECRET_KEY ||
-    !env.RESEND_API_KEY ||
-    !env.CONTACT_HASH_KEY ||
-    !mailbox.test(env.CONTACT_FROM || "") ||
-    !mailbox.test(env.CONTACT_TO || "") ||
-    env.CONTACT_FROM.toLowerCase() === env.CONTACT_TO.toLowerCase()
-  )
-    return reply(503, "unavailable");
+  if (!env.CONTACT_LEDGER || !env.TURNSTILE_SECRET_KEY || !env.CONTACT_HASH_KEY || !mailConfigured(env)) return reply(503, "unavailable");
   const verificationError = await verifyToken(fields.turnstileToken, ip, hostname, env.TURNSTILE_SECRET_KEY);
   if (verificationError) return verificationError;
   const [ipTag, payloadTag] = await contactTags(env, ip, fields);
@@ -111,6 +112,54 @@ function limit(setting, fallback) {
   const n = Number(setting ?? fallback);
   if (!Number.isSafeInteger(n) || n < 1) throw new Error("Invalid contact limit");
   return n;
+}
+
+async function sendWithAppsScript(env, { id, name, replyEmail, message }) {
+  const timestamp = Math.floor(Date.now() / 1000);
+  const payload = JSON.stringify({ id, name, replyEmail, message, to: env.CONTACT_TO });
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(env.CONTACT_MAIL_WEBHOOK_SECRET), { name: "HMAC", hash: "SHA-256" }, false, [
+    "sign",
+  ]);
+  const digest = await crypto.subtle.sign("HMAC", key, encoder.encode(timestamp + "\n" + payload));
+  const signature = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const signal = AbortSignal.timeout(20000);
+  let response = await fetch(env.CONTACT_MAIL_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ timestamp, payload, signature }),
+    redirect: "manual",
+    signal,
+  });
+  // ContentService returns its result through a one-time GET. Keep the signed message on the original POST.
+  if (response.status === 302 || response.status === 303) {
+    const location = new URL(response.headers.get("Location"));
+    if (location.origin !== "https://script.googleusercontent.com" || location.username || location.password) return "uncertain";
+    response = await fetch(location.href, { method: "GET", redirect: "manual", signal });
+  }
+  const result = await response.json();
+  if (response.ok && result?.accepted === true && result.rejected !== true) return "accepted";
+  return result?.accepted === false && result.rejected === true ? "rejected" : "uncertain";
+}
+
+async function sendWithResend(env, mail) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json", "Idempotency-Key": "contact/" + mail.id },
+    body: JSON.stringify({
+      from: env.CONTACT_FROM,
+      to: [env.CONTACT_TO],
+      subject: "A message from the academic homepage",
+      ...(mail.replyEmail && { reply_to: mail.replyEmail }),
+      text: ["Message from the homepage", ...(mail.name ? ["Name: " + mail.name] : []), "", mail.message].join("\n"),
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (response.ok) {
+    const { id } = await response.json();
+    if (typeof id === "string" && id.trim()) return "accepted";
+  }
+  return [400, 401, 403, 422, 429].includes(response.status) ? "rejected" : "uncertain";
 }
 
 export class ContactLedger {
@@ -170,31 +219,17 @@ export class ContactLedger {
     const attempt = this.claim(mail, Date.now());
     if (attempt instanceof Response) return attempt;
 
-    let rejected = false;
+    let outcome = "uncertain";
     try {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + this.env.RESEND_API_KEY, "Content-Type": "application/json", "Idempotency-Key": "contact/" + mail.id },
-        body: JSON.stringify({
-          from: this.env.CONTACT_FROM,
-          to: [this.env.CONTACT_TO],
-          subject: "A message from the academic homepage",
-          ...(mail.replyEmail && { reply_to: mail.replyEmail }),
-          text: ["Message from the homepage", ...(mail.name ? ["Name: " + mail.name] : []), "", mail.message].join("\n"),
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (response.ok) {
-        const { id } = await response.json();
-        if (typeof id === "string" && id.trim()) {
-          this.sql.exec("UPDATE receipt SET accepted=1, lease_until=0 WHERE id=?", mail.id);
-          return reply(200);
-        }
-      }
-      rejected = [400, 401, 403, 422, 429].includes(response.status);
+      outcome = this.env.CONTACT_MAIL_WEBHOOK_URL ? await sendWithAppsScript(this.env, mail) : await sendWithResend(this.env, mail);
     } catch {
       // Timeouts and incomplete responses can follow a successful delivery.
     }
+    if (outcome === "accepted") {
+      this.sql.exec("UPDATE receipt SET accepted=1, lease_until=0 WHERE id=?", mail.id);
+      return reply(200);
+    }
+    const rejected = outcome === "rejected";
     this.storage.transactionSync(() => {
       if (attempt === 1 && rejected) {
         // A confirmed first-attempt rejection can safely release its quota slot.

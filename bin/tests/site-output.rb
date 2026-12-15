@@ -29,8 +29,16 @@ unless ENV["JEKYLL_ENV"] == "development"
   end
 end
 abort "Worker files appeared in the public site" if site.join("worker").exist?
-abort "Collaboration contact entry missing" unless home.at_css('.home-collaboration a[data-open-contact][href^="mailto:"]')
-abort "Assistant binding missing" unless home.at_css('script[data-worker-url][data-public-email]')
+site_config = YAML.safe_load_file("_config.yml")
+default_email = site_config.fetch("email")
+assistant = home.at_css('script[data-worker-url][data-contact-url][data-public-email]') or abort "Assistant contact settings missing"
+if ENV["JEKYLL_ENV"] == "production"
+  abort "Incorrect chat endpoint" unless assistant["data-worker-url"] == site_config.dig("assistant", "worker_url").to_s
+  abort "Incorrect contact endpoint" unless assistant["data-contact-url"].to_s == site_config.dig("assistant", "contact_url").to_s
+end
+abort "Assistant email differs from site default" unless assistant["data-public-email"] == default_email
+contact_entry = home.at_css(".home-collaboration a[data-open-contact]") or abort "Contact entry missing"
+abort "Contact fallback differs from site default" unless contact_entry["href"].split("?").first == "mailto:#{default_email}"
 # Check the language selector and translation keys on every navigable page.
 site.glob("**/*.html").each do |file|
   page = Nokogiri::HTML(file.read)
@@ -51,13 +59,9 @@ site.glob("**/*.html").each do |file|
     abort "Missing shared particle background on #{file}" unless page.css("body > #intro-particles").size == 1
   end
 end
-contacts = home.css(".home-email-row")
-abort "Personal or assistant email missing" unless contacts.size == 2
-contacts.each do |row|
-  email = row.at_css("[data-copy-email]")["data-copy-email"]
-  link = row.at_css("a[href]")
-  abort "Email copy button and link disagree" unless link["href"] == "mailto:#{email}" && link.text.strip == email
-end
+abort "Unexpected email choices" unless home.css("#hero-email a").map { |a| a["href"] } == ["mailto:#{default_email}"]
+abort "Email copy button differs from site default" unless home.at_css("#hero-email [data-copy-email]")&.[]("data-copy-email") == default_email
+abort "Mailbox shown in homepage contacts" if home.css("#hero-email, .collaboration-contact").any? { |part| part.text.match?(/\S+@\S+\.\S+/) }
 portrait = home.at_css(".profile picture") or abort "Home portrait missing"
 fallback = portrait.at_css("img[src][alt]") or abort "Portrait fallback missing"
 source = portrait.at_css('source[type="image/webp"]') or abort "WebP variants missing. Check ImageMagick and rebuild."
