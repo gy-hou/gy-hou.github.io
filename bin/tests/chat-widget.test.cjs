@@ -62,6 +62,7 @@ function mount({
     head: {
       appendChild(script) {
         scripts.push(script);
+        script.remove = () => scripts.splice(scripts.indexOf(script), 1);
       },
     },
     body: {
@@ -448,6 +449,48 @@ test("missing services, unavailable proofs and invalid fields cannot dispatch co
   ui.get("ai-verify-retry").onclick();
   ui.token("new");
   assert.equal(ui.send.disabled, false);
+});
+
+test("the async verification script retries a failed download and renders through its explicit onload callback", () => {
+  const ui = mount();
+  const api = ui.window.turnstile;
+  delete ui.window.turnstile;
+  Object.defineProperty(api, "ready", {
+    get() {
+      assert.fail("An asynchronously loaded Turnstile script cannot use turnstile.ready()");
+    },
+  });
+
+  ui.openContact();
+  ui.openContact();
+  assert.equal(ui.scripts.length, 1);
+  const first = ui.scripts[0];
+  const url = new URL(first.src);
+  assert.equal(url.origin + url.pathname, "https://challenges.cloudflare.com/turnstile/v0/api.js");
+  assert.equal(url.searchParams.get("render"), "explicit");
+  const callback = url.searchParams.get("onload");
+  assert.equal(callback, "academicContactTurnstileReady");
+  assert.equal(typeof ui.window[callback], "function");
+  assert.equal(first.async, true);
+  assert.equal(ui.send.disabled, true);
+  first.onerror();
+  assert.equal(ui.scripts.length, 0);
+  assert.equal(ui.window[callback], undefined);
+  assert.equal(ui.get("ai-verify-retry").hidden, false);
+
+  ui.get("ai-verify-retry").onclick();
+  assert.equal(ui.scripts.length, 1);
+  assert.notEqual(ui.scripts[0], first);
+  assert.equal(ui.scripts[0].src, first.src);
+  assert.equal(ui.hasChallenge(), false);
+  ui.window.turnstile = api;
+  ui.window[callback]();
+  assert.equal(ui.window[callback], undefined);
+  assert.equal(ui.hasChallenge(), true);
+  assert.equal(ui.send.disabled, true);
+  ui.token();
+  assert.equal(ui.send.disabled, false);
+  assert.equal(ui.get("ai-verify-retry").hidden, true);
 });
 
 test("Escape after a disabled send restores the opener and a late receipt does not steal focus", async () => {
